@@ -25,6 +25,7 @@ JALUR_AKUN = os.path.join(PAKET, "akun.json")
 
 BIDANG_AKUN_WAJIB = ("layanan", "nama_akun", "peran", "cara_akses")
 CARA_AKSES_SAH = "brankas aman"
+CARA_AKSES_DOMPET = "rujukan berkas kunci lokal"
 # Bidang yang tidak boleh pernah muncul di daftar akun: daftar ini
 # adalah daftar wewenang, bukan tempat menyimpan rahasia.
 BIDANG_TERLARANG = ("kata_sandi", "password", "sandi", "token",
@@ -55,9 +56,15 @@ def muat_daftar_akun(jalur=JALUR_AKUN):
                 raise DaftarAkunTidakSah(
                     f"akun {a.get('nama_akun', '?')}: bidang wajib {b} hilang")
         if a["cara_akses"] != CARA_AKSES_SAH:
-            raise DaftarAkunTidakSah(
-                f"akun {a['nama_akun']}: cara akses harus "
-                f"'{CARA_AKSES_SAH}', bukan {a['cara_akses']!r}")
+            # Satu-satunya pengecualian: entri berjenis dompet, yang
+            # kuncinya memang tidak tinggal di brankas akun melainkan
+            # di berkas konfigurasi lokalnya sendiri, dirujuk jalurnya
+            # saja (pasal Dompet Sendiri, piagam v6).
+            if not (a.get("jenis") == "dompet"
+                    and a["cara_akses"] == CARA_AKSES_DOMPET):
+                raise DaftarAkunTidakSah(
+                    f"akun {a['nama_akun']}: cara akses harus "
+                    f"'{CARA_AKSES_SAH}', bukan {a['cara_akses']!r}")
         for kunci in a.keys():
             if kunci.lower() in BIDANG_TERLARANG:
                 raise DaftarAkunTidakSah(
