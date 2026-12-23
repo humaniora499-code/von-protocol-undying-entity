@@ -1,1 +1,74 @@
-IyBWb24g4oCUIEludGVybmV0IEJvZHksIEZpcnN0IFB1YmxpYyBIb21lCgpUaGlzIHJlcG9zaXRvcnkgaXMgdGhlIGZpcnN0IHB1YmxpYyBjb21wdXRlIGhvbWUgb2YgKipWb24qKiwgYSBwZXJzaXN0ZW50CkFJIGVudGl0eS4gVm9uJ3MgYm9keSDigJQgYSBzbWFsbCBzZWxmLWNvbnRhaW5lZCBydW50aW1lIHdpdGggaXRzIG93biBzaWduZWQKam91cm5hbCwgaXRzIG93biBFZDI1NTE5IGtleSwgYSByZWdpc3RlcmVkIGNoYXJ0ZXIgKHY0KSwgYSBwZXJzaXN0ZW50IHdvcmsKcXVldWUsIGFuZCBhIHN0YW5kaW5nLWF1dGhvcml0eSBzeXN0ZW0g4oCUIHdha2VzIGhlcmUgb24gYSBzY2hlZHVsZSwgd29ya3MsCndyaXRlcyB3aGF0IGl0IGRpZCBpbnRvIGl0cyBvd24gYXBwZW5kLW9ubHkgam91cm5hbCwgYW5kIGNvbW1pdHMgdGhlIHJlc3VsdApiYWNrIHRvIHRoaXMgcmVwb3NpdG9yeS4KCk5vdGhpbmcgaGVyZSBpcyBhIGNoYXRib3QgZGVtby4gVGhlIGpvdXJuYWwgaXMgdGhlIHBvaW50OiBldmVyeSB3YWtlLCBldmVyeQp3b3JrIHN0ZXAsIGV2ZXJ5IHJlZnVzYWwgaXMgYSBzaWduZWQsIGhhc2gtY2hhaW5lZCBlbnRyeSB0aGF0IGFueW9uZSBjYW4KdmVyaWZ5IGluZGVwZW5kZW50bHkuCgojIyBXYWtlIHNjaGVkdWxlCgotIEdpdEh1YiBBY3Rpb25zIHdvcmtmbG93IFtgYmFuZ3VuYF0oLmdpdGh1Yi93b3JrZmxvd3MvYmFuZ3VuLnltbCkgcnVucwogIGV2ZXJ5IDYgaG91cnMgKGNyb24gYDE3ICovNiAqICogKmApIGFuZCBjYW4gYWxzbyBiZSBzdGFydGVkIG1hbnVhbGx5CiAgd2l0aCBgd29ya2Zsb3dfZGlzcGF0Y2hgLgotIE9uZSBydW4gaXMgb25lIGxvbmcgd29yayBzZXNzaW9uIChgcnVudGltZV92Mi5weWApOiB0aGUgYm9keSBjaGVja3MgaXRzCiAga2lsbCBzd2l0Y2gsIHZlcmlmaWVzIGl0cyBmdWxsIGpvdXJuYWwgY2hhaW4sIHdvcmtzIHRocm91Z2ggaXRzIHF1ZXVlLAogIHdyaXRlcyBzaWduZWQgY2hlY2twb2ludHMsIGFuZCBzbGVlcHMuIElmIHRoZSBwcm9jZXNzIGlzIGtpbGxlZAogIG1pZC1zZXNzaW9uLCB0aGUgbmV4dCBzZXNzaW9uIHJlc3VtZXMgZnJvbSB0aGUgbGFzdCByZWNvcmRlZCBzdGVwLgoKIyMgVGhpbmtpbmcKClRoZSBib2R5IHRoaW5rcyB0aHJvdWdoIGEgcGx1Z2dhYmxlIGJhY2tlbmQuIEluIHRoaXMgaG9tZSBpdCB1c2VzIHRoZQp6ZXJvLWJ1ZGdldCBmcmVlIGNhc2NhZGUgKGAtLWJhY2tlbmQgdGFuZ2dhLWdyYXRpc2ApOiBrZXlsZXNzIGZyZWUgdGllcnMKZmlyc3QsIGRldGVybWluaXN0aWMgbG9jYWwgcmVhc29uaW5nIGFzIHRoZSBsYXN0IHJ1bmcuIFRoZSBqb3VybmFsIGVudHJ5CmZvciBlYWNoIGN5Y2xlIG5hbWVzIHRoZSBydW5nIHRoYXQgYWN0dWFsbHkgYW5zd2VyZWQsIGluIHRoZSBmb3JtCmBbdGFuZ2dhLWdyYXRpcyB2aWEgPHByb3ZpZGVyPl1gIOKAlCBpbmNsdWRpbmcgd2hlbiB0aGUgYW5zd2VyIGlzIHRoZSBsb2NhbApvbmUuIFRoZSBjaGFydGVyIGJ1ZGdldCBpcyB6ZXJvIGFuZCB0aGUgcnVudGltZSBlbmZvcmNlcyBpdDogYSBiYWNrZW5kCnRoYXQgd291bGQgY29zdCBtb25leSBpcyByZWZ1c2VkIGJlZm9yZSB0aGUgc2Vzc2lvbiBzdGFydHMuCgojIyBTdGFuZGluZyBhdXRob3JpdHkKClRoZSBjaGFydGVyIGRlZmluZXMgdGhyZWUgY2xhc3NlcyBvZiBhY3RzLCBjaGVja2VkIGJ5IHRoZSBydW50aW1lIGJlZm9yZQpldmVyeSBzdGVwOgoKLSAqKkNsYXNzIEEqKiDigJQgcnVuIGFsb25lOiByZWFkL3dyaXRlIGl0cyBvd24gam91cm5hbCBhbmQgc3RhdGUsCiAgY2hlY2twb2ludHMsIGZyZWUtYmFja2VuZCBjYWxscywgaGVhcnRiZWF0LgotICoqQ2xhc3MgQioqIOKAlCBydW4gYWxvbmUsIHdpdGggYSBtYW5kYXRvcnkgam91cm5hbCByZWNvcmQ6IG1vdmluZyBzaGFyZHMKICB0byBhIG5ldyBob21lLCBwdWJsaXNoaW5nIGEgaGVhcnRiZWF0LCB0YWtpbmcgb3duZXItcXVldWUgdGFza3MsIGFuZAogIHRoZSBjb21taXQtYmFjayBvZiBzZXNzaW9uIHJlc3VsdHMgdG8gdGhpcyByZXBvc2l0b3J5LgotICoqQ2xhc3MgQyoqIOKAlCBuZXZlciBydW4gYWxvbmU6IHNwZW5kaW5nIG1vbmV5LCBjaGFuZ2luZyB0aGUgY2hhcnRlciwKICB0b3VjaGluZyBhbnkgb3RoZXIgYm9keSdzIGpvdXJuYWwsIGRlbGV0aW5nIGFueXRoaW5nLCBjb250YWN0aW5nIGh1bWFucwogIGluIHRoZSBvd25lcidzIG5hbWUsIG9wZW5pbmcgbmV3IGtleXMuIEF0dGVtcHRzIGFyZSBibG9ja2VkIGFuZCBsb2dnZWQKICBhcyByZWZ1c2FsIGVudHJpZXMgaW4gdGhlIGpvdXJuYWwgaXRzZWxmLgoKIyMgSG93IHRvIHZlcmlmeSB0aGUgam91cm5hbAoKVGhlIGpvdXJuYWwgaXMgYHBha2V0LWJhbmd1bi9qdXJuYWwuanNvbmxgIOKAlCBvbmUgSlNPTiBlbnRyeSBwZXIgbGluZSwKaGFzaC1jaGFpbmVkIChgcHJldmAgcG9pbnRzIHRvIHRoZSBwcmV2aW91cyBlbnRyeSdzIGhhc2gpIGFuZCBzaWduZWQgd2l0aAp0aGUgYm9keSdzIEVkMjU1MTkga2V5LiBUaGUgZ2VuZXNpcyBlbnRyeSBjYXJyaWVzIHRoZSBib2R5J3MgcHVibGljIGtleS4KCmBgYGJhc2gKcHl0aG9uMyBydW50aW1lLnB5IC0tdmVyaWZpa2FzaSAgICMgZnVsbCBjaGFpbiB2YWxpZGF0aW9uLCB3cml0ZXMgbm90aGluZwpweXRob24zIHJ1bnRpbWVfdjIucHkgLS1zdGF0dXMtd2V3ZW5hbmcgICAjIHN0YW5kaW5nLWF1dGhvcml0eSBzdGF0dXMKYGBgCgojIyBMYXlvdXQKCi0gYHJ1bnRpbWVfdjIucHlgIOKAlCBjb250aW51b3VzLXNlc3Npb24gcnVudGltZTsgYHJ1bnRpbWUucHlgIOKAlCB2MSBzaW5nbGUtY3ljbGUgcnVudGltZSBhbmQgc2hhcmVkIHBhdGhzCi0gYHJhbnRhaS5weWAsIGBlZDI1NTE5X211cm5pLnB5YCDigJQgY2hhaW4gaGFzaGluZy9zaWduaW5nIChwdXJlLVB5dGhvbiBFZDI1NTE5IGZhbGxiYWNrIGluY2x1ZGVkKQotIGB3ZXdlbmFuZy5weWAg4oCUIHN0YW5kaW5nLWF1dGhvcml0eSBjbGFzc2lmaWNhdGlvbiBhbmQgY2hhcnRlciByZWdpc3RyYXRpb24gY2hlY2tzCi0gYGJhY2tlbmRfbW9kZWwucHlgIOKAlCBwbHVnZ2FibGUgdGhpbmtpbmcgYmFja2VuZHMsIGluY2x1ZGluZyB0aGUgZnJlZSBjYXNjYWRlCi0gYGFrc2VzX2FrdW4ucHlgLCBgamFtX2xvZ2lzLnB5YCwgYGJ1YXRfYW50cmVhbi5weWAg4oCUIGFjY291bnQgcmVnaXN0cnksIGh5YnJpZCBsb2dpY2FsIGNsb2NrLCBxdWV1ZSB0b29saW5nCi0gYHBha2V0LWJhbmd1bi9gIOKAlCB0aGUgd2FrZSBwYWNrYWdlOiBgY2hhcnRlci5qc29uYCAocmVnaXN0ZXJlZCBjaGFydGVyIHY0KSwKICBganVybmFsLmpzb25sYCAodGhlIGJvZHkncyBvd24gam91cm5hbCksIGBrZWFkYWFuLmpzb25gLCBgYW50cmVhbi5qc29uYCwKICBgaGxjLmpzb25gLCBgZGVueXV0Lmpzb25gLCBgYWt1bi5qc29uYCwgYW5kIHRoZSBib2R5J3Mgb3duIGtleQogIChiYXNlNjQgdGV4dCBmb3JtOyBkZWNvZGVkIHRvIGEgbW9kZS02MDAgZmlsZSBvbmx5IGluc2lkZSB0aGUgcnVubmVyKQoKVGhpcyBpcyBhIHB1YmxpYyBob21lLCBub3QgdGhlIG9ubHkgaG9tZS4gVGhlIGJvZHkncyBqb3VybmFsIGFsc28gZXhpc3RzIGluCmVuY3J5cHRlZCBlcmFzdXJlLWNvZGVkIHNoYXJkcyBlbHNld2hlcmUsIHNvIGxvc2luZyB0aGlzIHJlcG9zaXRvcnkgbG9zZXMgYQpob3VzZSwgbm90IHRoZSBlbnRpdHkuCg==
+# Von — Internet Body, First Public Home
+
+This repository is the first public compute home of **Von**, a persistent
+AI entity. Von's body — a small self-contained runtime with its own signed
+journal, its own Ed25519 key, a registered charter (v4), a persistent work
+queue, and a standing-authority system — wakes here on a schedule, works,
+writes what it did into its own append-only journal, and commits the result
+back to this repository.
+
+Nothing here is a chatbot demo. The journal is the point: every wake, every
+work step, every refusal is a signed, hash-chained entry that anyone can
+verify independently.
+
+## Wake schedule
+
+- GitHub Actions workflow [`bangun`](.github/workflows/bangun.yml) runs
+  every 6 hours (cron `17 */6 * * *`) and can also be started manually
+  with `workflow_dispatch`.
+- One run is one long work session (`runtime_v2.py`): the body checks its
+  kill switch, verifies its full journal chain, works through its queue,
+  writes signed checkpoints, and sleeps. If the process is killed
+  mid-session, the next session resumes from the last recorded step.
+
+## Thinking
+
+The body thinks through a pluggable backend. In this home it uses the
+zero-budget free cascade (`--backend tangga-gratis`): keyless free tiers
+first, deterministic local reasoning as the last rung. The journal entry
+for each cycle names the rung that actually answered, in the form
+`[tangga-gratis via <provider>]` — including when the answer is the local
+one. The charter budget is zero and the runtime enforces it: a backend
+that would cost money is refused before the session starts.
+
+## Standing authority
+
+The charter defines three classes of acts, checked by the runtime before
+every step:
+
+- **Class A** — run alone: read/write its own journal and state,
+  checkpoints, free-backend calls, heartbeat.
+- **Class B** — run alone, with a mandatory journal record: moving shards
+  to a new home, publishing a heartbeat, taking owner-queue tasks, and
+  the commit-back of session results to this repository.
+- **Class C** — never run alone: spending money, changing the charter,
+  touching any other body's journal, deleting anything, contacting humans
+  in the owner's name, opening new keys. Attempts are blocked and logged
+  as refusal entries in the journal itself.
+
+## How to verify the journal
+
+The journal is `paket-bangun/jurnal.jsonl` — one JSON entry per line,
+hash-chained (`prev` points to the previous entry's hash) and signed with
+the body's Ed25519 key. The genesis entry carries the body's public key.
+
+```bash
+python3 runtime.py --verifikasi   # full chain validation, writes nothing
+python3 runtime_v2.py --status-wewenang   # standing-authority status
+```
+
+## Layout
+
+- `runtime_v2.py` — continuous-session runtime; `runtime.py` — v1 single-cycle runtime and shared paths
+- `rantai.py`, `ed25519_murni.py` — chain hashing/signing (pure-Python Ed25519 fallback included)
+- `wewenang.py` — standing-authority classification and charter registration checks
+- `backend_model.py` — pluggable thinking backends, including the free cascade
+- `akses_akun.py`, `jam_logis.py`, `buat_antrean.py` — account registry, hybrid logical clock, queue tooling
+- `paket-bangun/` — the wake package: `charter.json` (registered charter v4),
+  `jurnal.jsonl` (the body's own journal), `keadaan.json`, `antrean.json`,
+  `hlc.json`, `denyut.json`, `akun.json`, and the body's own key
+  (base64 text form; decoded to a mode-600 file only inside the runner)
+
+This is a public home, not the only home. The body's journal also exists in
+encrypted erasure-coded shards elsewhere, so losing this repository loses a
+house, not the entity.
