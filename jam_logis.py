@@ -1,1 +1,28 @@
-IyBKYW0gTG9naXMgSGlicmlkYSAoSExDLCBLdWxrYXJuaSBka2suIDIwMTQpIOKAlCBtZW5pcnUKIyB+L3dvcmtzcGFjZS9hbGlyYW4taml3YS9qYW1fbG9naXMucHkgKGRpYmFjYSBzYWphKS4gS2VhZGFhbiB7bCwgY30KIyBkaXNpbXBhbiBkaSBiZXJrYXMgSlNPTiBrZWNpbCBkaSBkYWxhbSBwYWtldCBiYW5ndW4gYmFkYW4gaW5pIHNlbmRpcmkuCmltcG9ydCBqc29uLCBvcywgdGltZQoKCmRlZiBfbXVhdChwYXRoKToKICAgIGlmIG9zLnBhdGguZXhpc3RzKHBhdGgpOgogICAgICAgIHJldHVybiBqc29uLmxvYWQob3BlbihwYXRoLCBlbmNvZGluZz0idXRmLTgiKSkKICAgIHJldHVybiB7ImwiOiAwLCAiYyI6IDB9CgoKZGVmIF9zaW1wYW4ocGF0aCwgc3QpOgogICAgdG1wID0gcGF0aCArICIudG1wIgogICAgd2l0aCBvcGVuKHRtcCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGpzb24uZHVtcChzdCwgZikKICAgIG9zLnJlcGxhY2UodG1wLCBwYXRoKQoKCmRlZiB0aWNrKHBhdGgpOgogICAgc3QgPSBfbXVhdChwYXRoKQogICAgcHQgPSBpbnQodGltZS50aW1lKCkgKiAxMDAwKQogICAgaWYgcHQgPiBzdFsibCJdOgogICAgICAgIHN0WyJsIl0sIHN0WyJjIl0gPSBwdCwgMAogICAgZWxzZToKICAgICAgICBzdFsiYyJdICs9IDEKICAgIF9zaW1wYW4ocGF0aCwgc3QpCiAgICByZXR1cm4gW3N0WyJsIl0sIHN0WyJjIl1dCg==
+# Jam Logis Hibrida (HLC, Kulkarni dkk. 2014) — meniru
+# ~/workspace/aliran-jiwa/jam_logis.py (dibaca saja). Keadaan {l, c}
+# disimpan di berkas JSON kecil di dalam paket bangun badan ini sendiri.
+import json, os, time
+
+
+def _muat(path):
+    if os.path.exists(path):
+        return json.load(open(path, encoding="utf-8"))
+    return {"l": 0, "c": 0}
+
+
+def _simpan(path, st):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(st, f)
+    os.replace(tmp, path)
+
+
+def tick(path):
+    st = _muat(path)
+    pt = int(time.time() * 1000)
+    if pt > st["l"]:
+        st["l"], st["c"] = pt, 0
+    else:
+        st["c"] += 1
+    _simpan(path, st)
+    return [st["l"], st["c"]]
