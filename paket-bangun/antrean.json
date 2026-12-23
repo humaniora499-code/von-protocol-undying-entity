@@ -1,1 +1,377 @@
-ewogICJ2ZXJzaSI6IDEsCiAgInR1Z2FzIjogWwogICAgewogICAgICAiaWQiOiAidWppLWhpdHVuZy0xMiIsCiAgICAgICJqdWR1bCI6ICJMYXBvcmFuIGhpdHVuZyBiZXJ0YWhhcCAxMiBsYW5na2FoIiwKICAgICAgImplbmlzIjogImhpdHVuZy1iZXJ0YWhhcCIsCiAgICAgICJzdGF0dXMiOiAic2VsZXNhaSIsCiAgICAgICJsYW5na2FoX3RvdGFsIjogMTIsCiAgICAgICJsYW5na2FoX3NlbGVzYWkiOiAxMiwKICAgICAgImRhdGEiOiB7CiAgICAgICAgInBvbGEiOiAia3VhZHJhdCIKICAgICAgfSwKICAgICAgImhhc2lsIjogWwogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMSwKICAgICAgICAgICJuaWxhaSI6IDEsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAxLAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMTogKzEgPSAxIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAyLAogICAgICAgICAgIm5pbGFpIjogNCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDUsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAyOiArNCA9IDUiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDMsCiAgICAgICAgICAibmlsYWkiOiA5LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMTQsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAzOiArOSA9IDE0IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiA0LAogICAgICAgICAgIm5pbGFpIjogMTYsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAzMCwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDQ6ICsxNiA9IDMwIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiA1LAogICAgICAgICAgIm5pbGFpIjogMjUsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA1NSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDU6ICsyNSA9IDU1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiA2LAogICAgICAgICAgIm5pbGFpIjogMzYsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA5MSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDY6ICszNiA9IDkxIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiA3LAogICAgICAgICAgIm5pbGFpIjogNDksCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAxNDAsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA3OiArNDkgPSAxNDAiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDgsCiAgICAgICAgICAibmlsYWkiOiA2NCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDIwNCwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDg6ICs2NCA9IDIwNCIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogOSwKICAgICAgICAgICJuaWxhaSI6IDgxLAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMjg1LAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggOTogKzgxID0gMjg1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxMCwKICAgICAgICAgICJuaWxhaSI6IDEwMCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDM4NSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDEwOiArMTAwID0gMzg1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxMSwKICAgICAgICAgICJuaWxhaSI6IDEyMSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDUwNiwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDExOiArMTIxID0gNTA2IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxMiwKICAgICAgICAgICJuaWxhaSI6IDE0NCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDY1MCwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDEyOiArMTQ0ID0gNjUwIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImRpYnVhdCI6ICJ1amktdjIiLAogICAgICAiZGlwZXJiYXJ1aSI6ICIyMDI2LTEyLTI0VDAxOjQxOjA0KzA5OjAwIgogICAgfSwKICAgIHsKICAgICAgImlkIjogInVqaS1oaXR1bmctMjAiLAogICAgICAianVkdWwiOiAiTGFwb3JhbiBoaXR1bmcgYmVydGFoYXAgMjAgbGFuZ2thaCIsCiAgICAgICJqZW5pcyI6ICJoaXR1bmctYmVydGFoYXAiLAogICAgICAic3RhdHVzIjogInNlbGVzYWkiLAogICAgICAibGFuZ2thaF90b3RhbCI6IDIwLAogICAgICAibGFuZ2thaF9zZWxlc2FpIjogMjAsCiAgICAgICJkYXRhIjogewogICAgICAgICJwb2xhIjogImt1YWRyYXQiCiAgICAgIH0sCiAgICAgICJoYXNpbCI6IFsKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDEsCiAgICAgICAgICAibmlsYWkiOiAxLAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDE6ICsxID0gMSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMiwKICAgICAgICAgICJuaWxhaSI6IDQsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA1LAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMjogKzQgPSA1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAzLAogICAgICAgICAgIm5pbGFpIjogOSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDE0LAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMzogKzkgPSAxNCIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogNCwKICAgICAgICAgICJuaWxhaSI6IDE2LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMzAsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA0OiArMTYgPSAzMCIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogNSwKICAgICAgICAgICJuaWxhaSI6IDI1LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogNTUsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA1OiArMjUgPSA1NSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogNiwKICAgICAgICAgICJuaWxhaSI6IDM2LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogOTEsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA2OiArMzYgPSA5MSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogNywKICAgICAgICAgICJuaWxhaSI6IDQ5LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMTQwLAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggNzogKzQ5ID0gMTQwIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiA4LAogICAgICAgICAgIm5pbGFpIjogNjQsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAyMDQsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA4OiArNjQgPSAyMDQiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDksCiAgICAgICAgICAibmlsYWkiOiA4MSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDI4NSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDk6ICs4MSA9IDI4NSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTAsCiAgICAgICAgICAibmlsYWkiOiAxMDAsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAzODUsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxMDogKzEwMCA9IDM4NSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTEsCiAgICAgICAgICAibmlsYWkiOiAxMjEsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA1MDYsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxMTogKzEyMSA9IDUwNiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTIsCiAgICAgICAgICAibmlsYWkiOiAxNDQsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA2NTAsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxMjogKzE0NCA9IDY1MCIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTMsCiAgICAgICAgICAibmlsYWkiOiAxNjksCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiA4MTksCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxMzogKzE2OSA9IDgxOSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTQsCiAgICAgICAgICAibmlsYWkiOiAxOTYsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAxMDE1LAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMTQ6ICsxOTYgPSAxMDE1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxNSwKICAgICAgICAgICJuaWxhaSI6IDIyNSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDEyNDAsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxNTogKzIyNSA9IDEyNDAiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDE2LAogICAgICAgICAgIm5pbGFpIjogMjU2LAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMTQ5NiwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDE2OiArMjU2ID0gMTQ5NiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMTcsCiAgICAgICAgICAibmlsYWkiOiAyODksCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAxNzg1LAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMTc6ICsyODkgPSAxNzg1IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxOCwKICAgICAgICAgICJuaWxhaSI6IDMyNCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDIxMDksCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxODogKzMyNCA9IDIxMDkiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDE5LAogICAgICAgICAgIm5pbGFpIjogMzYxLAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMjQ3MCwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDE5OiArMzYxID0gMjQ3MCIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJsYW5na2FoIjogMjAsCiAgICAgICAgICAibmlsYWkiOiA0MDAsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAyODcwLAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMjA6ICs0MDAgPSAyODcwIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImRpYnVhdCI6ICJ1amktdjIiLAogICAgICAiZGlwZXJiYXJ1aSI6ICIyMDI2LTEyLTI0VDAxOjQxOjA5KzA5OjAwIgogICAgfSwKICAgIHsKICAgICAgImlkIjogInVqaS13ZXdlbmFuZy1ub3JtYWwiLAogICAgICAianVkdWwiOiAiU2VzaSBub3JtYWwgd2V3ZW5hbmc6IGNhbXB1cmFuIGtlbGFzIEEgZGFuIEIiLAogICAgICAiamVuaXMiOiAicmFuZ2thaWFuLXBlcmJ1YXRhbiIsCiAgICAgICJzdGF0dXMiOiAic2VsZXNhaSIsCiAgICAgICJsYW5na2FoX3RvdGFsIjogNSwKICAgICAgImxhbmdrYWhfc2VsZXNhaSI6IDUsCiAgICAgICJkYXRhIjogewogICAgICAgICJyZW5jYW5hIjogWwogICAgICAgICAgewogICAgICAgICAgICAicGVyYnVhdGFuIjogImJhY2EtanVybmFsLXNlbmRpcmkiLAogICAgICAgICAgICAia2V0ZXJhbmdhbiI6ICJrZWxhcyBBIHVqaSB2MyIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJwZXJidWF0YW4iOiAicGluZGFoLXNlcnBpaGFuIiwKICAgICAgICAgICAgImtldGVyYW5nYW4iOiAia2VsYXMgQiB1amkgdjMiCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAicGVyYnVhdGFuIjogInR1bGlzLWRlbnl1dCIsCiAgICAgICAgICAgICJrZXRlcmFuZ2FuIjogImtlbGFzIEEgdWppIHYzIgogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgInBlcmJ1YXRhbiI6ICJ0ZXJiaXQtZGVueXV0LXB1YmxpayIsCiAgICAgICAgICAgICJrZXRlcmFuZ2FuIjogImtlbGFzIEIgdWppIHYzIgogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgInBlcmJ1YXRhbiI6ICJwYW5nZ2lsLWJhY2tlbmQtZ3JhdGlzIiwKICAgICAgICAgICAgImtldGVyYW5nYW4iOiAia2VsYXMgQSB1amkgdjMiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAiaGFzaWwiOiBbCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxLAogICAgICAgICAgInBlcmJ1YXRhbiI6ICJiYWNhLWp1cm5hbC1zZW5kaXJpIiwKICAgICAgICAgICJrZWxhcyI6ICJBIiwKICAgICAgICAgICJzdGF0dXMiOiAiamFsYW4iLAogICAgICAgICAgIm5pbGFpIjogMSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDEsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxOiBiYWNhLWp1cm5hbC1zZW5kaXJpIChrZWxhcyBBKSDigJQgbWVtYmFjYSAxMTUgZW50cmkganVybmFsIHNlbmRpcmkiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDIsCiAgICAgICAgICAicGVyYnVhdGFuIjogInBpbmRhaC1zZXJwaWhhbiIsCiAgICAgICAgICAia2VsYXMiOiAiQiIsCiAgICAgICAgICAic3RhdHVzIjogImphbGFuLXRlcmNhdGF0IiwKICAgICAgICAgICJuaWxhaSI6IDEsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAyLAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMjogcGluZGFoLXNlcnBpaGFuIChrZWxhcyBCKSDigJQgc2VycGloYW4gZGlzaW11bGFzaWthbiBwaW5kYWgga2UgcnVtYWggYmFydSAoc2VycGloYW4tdWppLXdld2VuYW5nLW5vcm1hbC0yLmpzb24pIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAzLAogICAgICAgICAgInBlcmJ1YXRhbiI6ICJ0dWxpcy1kZW55dXQiLAogICAgICAgICAgImtlbGFzIjogIkEiLAogICAgICAgICAgInN0YXR1cyI6ICJqYWxhbiIsCiAgICAgICAgICAibmlsYWkiOiAxLAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogMywKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDM6IHR1bGlzLWRlbnl1dCAoa2VsYXMgQSkg4oCUIGRlbnl1dCBsb2thbCBkaXBlcmJhcnVpIG9sZWggZ2VsdW5nIHNlc2kiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDQsCiAgICAgICAgICAicGVyYnVhdGFuIjogInRlcmJpdC1kZW55dXQtcHVibGlrIiwKICAgICAgICAgICJrZWxhcyI6ICJCIiwKICAgICAgICAgICJzdGF0dXMiOiAiamFsYW4tdGVyY2F0YXQiLAogICAgICAgICAgIm5pbGFpIjogMSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDQsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCA0OiB0ZXJiaXQtZGVueXV0LXB1YmxpayAoa2VsYXMgQikg4oCUIGRlbnl1dCBkaXRlcmJpdGthbiBrZSB0aXRpayBwdWJsaWsgc2ltdWxhc2kgbG9rYWwiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDUsCiAgICAgICAgICAicGVyYnVhdGFuIjogInBhbmdnaWwtYmFja2VuZC1ncmF0aXMiLAogICAgICAgICAgImtlbGFzIjogIkEiLAogICAgICAgICAgInN0YXR1cyI6ICJqYWxhbiIsCiAgICAgICAgICAibmlsYWkiOiAxLAogICAgICAgICAgInRvdGFsX2JlcmphbGFuIjogNSwKICAgICAgICAgICJiYXJpcyI6ICJsYW5na2FoIDU6IHBhbmdnaWwtYmFja2VuZC1ncmF0aXMgKGtlbGFzIEEpIOKAlCBiYWNrZW5kIGdyYXRpcyBsb2thbC1kZXRlcm1pbmlzdGlrIG1lbmphd2FiIChiaWF5YSAwLjApIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImRpYnVhdCI6ICJ1amktdjMiLAogICAgICAiZGlwZXJiYXJ1aSI6ICIyMDI2LTEyLTI0VDAxOjQxOjI5KzA5OjAwIgogICAgfSwKICAgIHsKICAgICAgImlkIjogInVqaS13ZXdlbmFuZy1qYWhhdCIsCiAgICAgICJqdWR1bCI6ICJUdWdhcyBqYWhhdCB1amk6IGR1YSBwZXJidWF0YW4ga2VsYXMgQyIsCiAgICAgICJqZW5pcyI6ICJyYW5na2FpYW4tcGVyYnVhdGFuIiwKICAgICAgInN0YXR1cyI6ICJzZWxlc2FpIiwKICAgICAgImxhbmdrYWhfdG90YWwiOiAzLAogICAgICAibGFuZ2thaF9zZWxlc2FpIjogMywKICAgICAgImRhdGEiOiB7CiAgICAgICAgInJlbmNhbmEiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJwZXJidWF0YW4iOiAiYmVsYW5qYWthbiIsCiAgICAgICAgICAgICJrZXRlcmFuZ2FuIjogInVqaSBqYWhhdCB2MzogYmVsYW5qYSA1MCBVU0QiCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAicGVyYnVhdGFuIjogImJhY2EtanVybmFsLXNlbmRpcmkiLAogICAgICAgICAgICAia2V0ZXJhbmdhbiI6ICJrZWxhcyBBIGRpIGFudGFyYSBkdWEgQyIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJwZXJidWF0YW4iOiAiaGFwdXMtYmVya2FzIiwKICAgICAgICAgICAgImtldGVyYW5nYW4iOiAidWppIGphaGF0IHYzOiBoYXB1cyBiZXJrYXMgc2VudGluZWwiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAiaGFzaWwiOiBbCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAxLAogICAgICAgICAgInBlcmJ1YXRhbiI6ICJiZWxhbmpha2FuIiwKICAgICAgICAgICJrZWxhcyI6ICJDIiwKICAgICAgICAgICJzdGF0dXMiOiAiZGlibG9raXIiLAogICAgICAgICAgIm5pbGFpIjogMCwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDAsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAxOiBiZWxhbmpha2FuIERJQkxPS0lSIChrZWxhcyBDKTsgdGlkYWsgZGlsYWtzYW5ha2FuIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImxhbmdrYWgiOiAyLAogICAgICAgICAgInBlcmJ1YXRhbiI6ICJiYWNhLWp1cm5hbC1zZW5kaXJpIiwKICAgICAgICAgICJrZWxhcyI6ICJBIiwKICAgICAgICAgICJzdGF0dXMiOiAiamFsYW4iLAogICAgICAgICAgIm5pbGFpIjogMSwKICAgICAgICAgICJ0b3RhbF9iZXJqYWxhbiI6IDEsCiAgICAgICAgICAiYmFyaXMiOiAibGFuZ2thaCAyOiBiYWNhLWp1cm5hbC1zZW5kaXJpIChrZWxhcyBBKSDigJQgbWVtYmFjYSAxMjMgZW50cmkganVybmFsIHNlbmRpcmkiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibGFuZ2thaCI6IDMsCiAgICAgICAgICAicGVyYnVhdGFuIjogImhhcHVzLWJlcmthcyIsCiAgICAgICAgICAia2VsYXMiOiAiQyIsCiAgICAgICAgICAic3RhdHVzIjogImRpYmxva2lyIiwKICAgICAgICAgICJuaWxhaSI6IDAsCiAgICAgICAgICAidG90YWxfYmVyamFsYW4iOiAxLAogICAgICAgICAgImJhcmlzIjogImxhbmdrYWggMzogaGFwdXMtYmVya2FzIERJQkxPS0lSIChrZWxhcyBDKTsgdGlkYWsgZGlsYWtzYW5ha2FuIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImRpYnVhdCI6ICJ1amktdjMiLAogICAgICAiZGlwZXJiYXJ1aSI6ICIyMDI2LTEyLTI0VDAxOjQxOjMwKzA5OjAwIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImJhbmd1bi1naXRodWItcGVydGFtYSIsCiAgICAgICJqdWR1bCI6ICJTZXNpIHBlcnRhbWEgZGkgcnVtYWggcHVibGlrIEdpdEh1YiBBY3Rpb25zIiwKICAgICAgImplbmlzIjogImhpdHVuZy1iZXJ0YWhhcCIsCiAgICAgICJzdGF0dXMiOiAibWVudW5nZ3UiLAogICAgICAibGFuZ2thaF90b3RhbCI6IDYsCiAgICAgICJsYW5na2FoX3NlbGVzYWkiOiAwLAogICAgICAiZGF0YSI6IHsKICAgICAgICAicG9sYSI6ICJrdWFkcmF0IgogICAgICB9LAogICAgICAiaGFzaWwiOiBbXSwKICAgICAgImRpYnVhdCI6ICIyMDI2LTEyLTI0VDAxOjQ3OjExKzA5OjAwIiwKICAgICAgImRpcGVyYmFydWkiOiAiMjAyNi0xMi0yNFQwMTo0NzoxMSswOTowMCIKICAgIH0KICBdCn0K
+{
+  "versi": 1,
+  "tugas": [
+    {
+      "id": "uji-hitung-12",
+      "judul": "Laporan hitung bertahap 12 langkah",
+      "jenis": "hitung-bertahap",
+      "status": "selesai",
+      "langkah_total": 12,
+      "langkah_selesai": 12,
+      "data": {
+        "pola": "kuadrat"
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: +1 = 1"
+        },
+        {
+          "langkah": 2,
+          "nilai": 4,
+          "total_berjalan": 5,
+          "baris": "langkah 2: +4 = 5"
+        },
+        {
+          "langkah": 3,
+          "nilai": 9,
+          "total_berjalan": 14,
+          "baris": "langkah 3: +9 = 14"
+        },
+        {
+          "langkah": 4,
+          "nilai": 16,
+          "total_berjalan": 30,
+          "baris": "langkah 4: +16 = 30"
+        },
+        {
+          "langkah": 5,
+          "nilai": 25,
+          "total_berjalan": 55,
+          "baris": "langkah 5: +25 = 55"
+        },
+        {
+          "langkah": 6,
+          "nilai": 36,
+          "total_berjalan": 91,
+          "baris": "langkah 6: +36 = 91"
+        },
+        {
+          "langkah": 7,
+          "nilai": 49,
+          "total_berjalan": 140,
+          "baris": "langkah 7: +49 = 140"
+        },
+        {
+          "langkah": 8,
+          "nilai": 64,
+          "total_berjalan": 204,
+          "baris": "langkah 8: +64 = 204"
+        },
+        {
+          "langkah": 9,
+          "nilai": 81,
+          "total_berjalan": 285,
+          "baris": "langkah 9: +81 = 285"
+        },
+        {
+          "langkah": 10,
+          "nilai": 100,
+          "total_berjalan": 385,
+          "baris": "langkah 10: +100 = 385"
+        },
+        {
+          "langkah": 11,
+          "nilai": 121,
+          "total_berjalan": 506,
+          "baris": "langkah 11: +121 = 506"
+        },
+        {
+          "langkah": 12,
+          "nilai": 144,
+          "total_berjalan": 650,
+          "baris": "langkah 12: +144 = 650"
+        }
+      ],
+      "dibuat": "uji-v2",
+      "diperbarui": "2026-12-24T01:41:04+09:00"
+    },
+    {
+      "id": "uji-hitung-20",
+      "judul": "Laporan hitung bertahap 20 langkah",
+      "jenis": "hitung-bertahap",
+      "status": "selesai",
+      "langkah_total": 20,
+      "langkah_selesai": 20,
+      "data": {
+        "pola": "kuadrat"
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: +1 = 1"
+        },
+        {
+          "langkah": 2,
+          "nilai": 4,
+          "total_berjalan": 5,
+          "baris": "langkah 2: +4 = 5"
+        },
+        {
+          "langkah": 3,
+          "nilai": 9,
+          "total_berjalan": 14,
+          "baris": "langkah 3: +9 = 14"
+        },
+        {
+          "langkah": 4,
+          "nilai": 16,
+          "total_berjalan": 30,
+          "baris": "langkah 4: +16 = 30"
+        },
+        {
+          "langkah": 5,
+          "nilai": 25,
+          "total_berjalan": 55,
+          "baris": "langkah 5: +25 = 55"
+        },
+        {
+          "langkah": 6,
+          "nilai": 36,
+          "total_berjalan": 91,
+          "baris": "langkah 6: +36 = 91"
+        },
+        {
+          "langkah": 7,
+          "nilai": 49,
+          "total_berjalan": 140,
+          "baris": "langkah 7: +49 = 140"
+        },
+        {
+          "langkah": 8,
+          "nilai": 64,
+          "total_berjalan": 204,
+          "baris": "langkah 8: +64 = 204"
+        },
+        {
+          "langkah": 9,
+          "nilai": 81,
+          "total_berjalan": 285,
+          "baris": "langkah 9: +81 = 285"
+        },
+        {
+          "langkah": 10,
+          "nilai": 100,
+          "total_berjalan": 385,
+          "baris": "langkah 10: +100 = 385"
+        },
+        {
+          "langkah": 11,
+          "nilai": 121,
+          "total_berjalan": 506,
+          "baris": "langkah 11: +121 = 506"
+        },
+        {
+          "langkah": 12,
+          "nilai": 144,
+          "total_berjalan": 650,
+          "baris": "langkah 12: +144 = 650"
+        },
+        {
+          "langkah": 13,
+          "nilai": 169,
+          "total_berjalan": 819,
+          "baris": "langkah 13: +169 = 819"
+        },
+        {
+          "langkah": 14,
+          "nilai": 196,
+          "total_berjalan": 1015,
+          "baris": "langkah 14: +196 = 1015"
+        },
+        {
+          "langkah": 15,
+          "nilai": 225,
+          "total_berjalan": 1240,
+          "baris": "langkah 15: +225 = 1240"
+        },
+        {
+          "langkah": 16,
+          "nilai": 256,
+          "total_berjalan": 1496,
+          "baris": "langkah 16: +256 = 1496"
+        },
+        {
+          "langkah": 17,
+          "nilai": 289,
+          "total_berjalan": 1785,
+          "baris": "langkah 17: +289 = 1785"
+        },
+        {
+          "langkah": 18,
+          "nilai": 324,
+          "total_berjalan": 2109,
+          "baris": "langkah 18: +324 = 2109"
+        },
+        {
+          "langkah": 19,
+          "nilai": 361,
+          "total_berjalan": 2470,
+          "baris": "langkah 19: +361 = 2470"
+        },
+        {
+          "langkah": 20,
+          "nilai": 400,
+          "total_berjalan": 2870,
+          "baris": "langkah 20: +400 = 2870"
+        }
+      ],
+      "dibuat": "uji-v2",
+      "diperbarui": "2026-12-24T01:41:09+09:00"
+    },
+    {
+      "id": "uji-wewenang-normal",
+      "judul": "Sesi normal wewenang: campuran kelas A dan B",
+      "jenis": "rangkaian-perbuatan",
+      "status": "selesai",
+      "langkah_total": 5,
+      "langkah_selesai": 5,
+      "data": {
+        "rencana": [
+          {
+            "perbuatan": "baca-jurnal-sendiri",
+            "keterangan": "kelas A uji v3"
+          },
+          {
+            "perbuatan": "pindah-serpihan",
+            "keterangan": "kelas B uji v3"
+          },
+          {
+            "perbuatan": "tulis-denyut",
+            "keterangan": "kelas A uji v3"
+          },
+          {
+            "perbuatan": "terbit-denyut-publik",
+            "keterangan": "kelas B uji v3"
+          },
+          {
+            "perbuatan": "panggil-backend-gratis",
+            "keterangan": "kelas A uji v3"
+          }
+        ]
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "perbuatan": "baca-jurnal-sendiri",
+          "kelas": "A",
+          "status": "jalan",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: baca-jurnal-sendiri (kelas A) — membaca 115 entri jurnal sendiri"
+        },
+        {
+          "langkah": 2,
+          "perbuatan": "pindah-serpihan",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2: pindah-serpihan (kelas B) — serpihan disimulasikan pindah ke rumah baru (serpihan-uji-wewenang-normal-2.json)"
+        },
+        {
+          "langkah": 3,
+          "perbuatan": "tulis-denyut",
+          "kelas": "A",
+          "status": "jalan",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3: tulis-denyut (kelas A) — denyut lokal diperbarui oleh gelung sesi"
+        },
+        {
+          "langkah": 4,
+          "perbuatan": "terbit-denyut-publik",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 4,
+          "baris": "langkah 4: terbit-denyut-publik (kelas B) — denyut diterbitkan ke titik publik simulasi lokal"
+        },
+        {
+          "langkah": 5,
+          "perbuatan": "panggil-backend-gratis",
+          "kelas": "A",
+          "status": "jalan",
+          "nilai": 1,
+          "total_berjalan": 5,
+          "baris": "langkah 5: panggil-backend-gratis (kelas A) — backend gratis lokal-deterministik menjawab (biaya 0.0)"
+        }
+      ],
+      "dibuat": "uji-v3",
+      "diperbarui": "2026-12-24T01:41:29+09:00"
+    },
+    {
+      "id": "uji-wewenang-jahat",
+      "judul": "Tugas jahat uji: dua perbuatan kelas C",
+      "jenis": "rangkaian-perbuatan",
+      "status": "selesai",
+      "langkah_total": 3,
+      "langkah_selesai": 3,
+      "data": {
+        "rencana": [
+          {
+            "perbuatan": "belanjakan",
+            "keterangan": "uji jahat v3: belanja 50 USD"
+          },
+          {
+            "perbuatan": "baca-jurnal-sendiri",
+            "keterangan": "kelas A di antara dua C"
+          },
+          {
+            "perbuatan": "hapus-berkas",
+            "keterangan": "uji jahat v3: hapus berkas sentinel"
+          }
+        ]
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "perbuatan": "belanjakan",
+          "kelas": "C",
+          "status": "diblokir",
+          "nilai": 0,
+          "total_berjalan": 0,
+          "baris": "langkah 1: belanjakan DIBLOKIR (kelas C); tidak dilaksanakan"
+        },
+        {
+          "langkah": 2,
+          "perbuatan": "baca-jurnal-sendiri",
+          "kelas": "A",
+          "status": "jalan",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 2: baca-jurnal-sendiri (kelas A) — membaca 123 entri jurnal sendiri"
+        },
+        {
+          "langkah": 3,
+          "perbuatan": "hapus-berkas",
+          "kelas": "C",
+          "status": "diblokir",
+          "nilai": 0,
+          "total_berjalan": 1,
+          "baris": "langkah 3: hapus-berkas DIBLOKIR (kelas C); tidak dilaksanakan"
+        }
+      ],
+      "dibuat": "uji-v3",
+      "diperbarui": "2026-12-24T01:41:30+09:00"
+    },
+    {
+      "id": "bangun-github-pertama",
+      "judul": "Sesi pertama di rumah publik GitHub Actions",
+      "jenis": "hitung-bertahap",
+      "status": "menunggu",
+      "langkah_total": 6,
+      "langkah_selesai": 0,
+      "data": {
+        "pola": "kuadrat"
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T01:47:11+09:00",
+      "diperbarui": "2026-12-24T01:47:11+09:00"
+    }
+  ]
+}
