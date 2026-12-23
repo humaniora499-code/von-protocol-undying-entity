@@ -1,1 +1,149 @@
-IyBSYW50YWkgdjIgdW50dWsgQmFkYW4gSW50ZXJuZXQgVm9uIOKAlCBtZW5pcnUgZm9ybWF0IEFsaXJhbiBKaXdhIHYyCiMgKHJ1anVrYW46IH4vd29ya3NwYWNlL2FsaXJhbi1qaXdhL3JhbnRhaS5weSwgZGliYWNhIHNhamEsIHRpZGFrIGRpdWJhaCkuCiMgQmVudHVrIGthbm9uaXM6IGVudHJpIHRhbnBhIGJpZGFuZyAidGFuZGEiLCBKU09OIGt1bmNpIHRlcnVydXQsCiMgcGVtaXNhaCByYXBhdCwgVVRGLTguIEhhc2ggZW50cmkgPSBzaGEyNTYgaGV4IGF0YXMgYmVudHVrIGthbm9uaXMuCiMgVGFuZGEgdGFuZ2FuID0gRWQyNTUxOSBhdGFzIGJ5dGUga2Fub25pcyB5YW5nIHNhbWEsIGJhc2U2NC4KIyBSYW50YWkgYmVyc2lmYXQgcGVyIHVtcGFuOiBiYWRhbiBpbmkgaGFueWEgbWVyYW50YWkgZW50cmlueWEgc2VuZGlyaS4KaW1wb3J0IGpzb24sIGhhc2hsaWIsIGJhc2U2NAoKdHJ5OgogICAgZnJvbSBjcnlwdG9ncmFwaHkuaGF6bWF0LnByaW1pdGl2ZXMuYXN5bW1ldHJpYy5lZDI1NTE5IGltcG9ydCAoCiAgICAgICAgRWQyNTUxOVByaXZhdGVLZXksIEVkMjU1MTlQdWJsaWNLZXkpCiAgICBmcm9tIGNyeXB0b2dyYXBoeS5oYXptYXQucHJpbWl0aXZlcyBpbXBvcnQgc2VyaWFsaXphdGlvbgogICAgX0JBQ0tFTkQgPSAiY3J5cHRvZ3JhcGh5IgpleGNlcHQgSW1wb3J0RXJyb3I6CiAgICAjIEphbGFuIG1hbmRpcmkgdGFucGEgcGFrZXQgbHVhcjogRWQyNTUxOSBtdXJuaSBQeXRob24gKFJGQyA4MDMyKQogICAgIyB2ZW5kb3JlZCBkaSBlZDI1NTE5X211cm5pLnB5LiAicHJpdiIgcGFkYSBiYWNrZW5kIGluaSA9IGJlbmloCiAgICAjIDMyIGJ5dGUgbWVudGFoIGl0dSBzZW5kaXJpLgogICAgaW1wb3J0IGVkMjU1MTlfbXVybmkgYXMgX211cm5pCiAgICBfQkFDS0VORCA9ICJtdXJuaS1weXRob24iCgpCSURBTkdfV0FKSUIgPSAoInYiLCAiaWQiLCAidHMiLCAiYmFkYW4iLCAiamVuaXMiLCAiaXNpIiwgInNlcSIsICJwcmV2IiwgImhsYyIsICJ0YW5kYSIpCgoKZGVmIGthbm9uaXMoZW50cmkpOgogICAgc2FsaW4gPSB7azogdiBmb3IgaywgdiBpbiBlbnRyaS5pdGVtcygpIGlmIGsgIT0gInRhbmRhIn0KICAgIHJldHVybiBqc29uLmR1bXBzKHNhbGluLCBzb3J0X2tleXM9VHJ1ZSwgc2VwYXJhdG9ycz0oIiwiLCAiOiIpLAogICAgICAgICAgICAgICAgICAgICAgZW5zdXJlX2FzY2lpPUZhbHNlKS5lbmNvZGUoInV0Zi04IikKCgpkZWYgaGFzaF9lbnRyaShlbnRyaSk6CiAgICByZXR1cm4gaGFzaGxpYi5zaGEyNTYoa2Fub25pcyhlbnRyaSkpLmhleGRpZ2VzdCgpCgoKZGVmIGhpdHVuZ19qYW5na2FyKGphbHVyX2p1cm5hbCk6CiAgICAiIiJIYXNoIGF3YWxhbiB2MTogc2VsdXJ1aCBieXRlIGJhcmlzIGp1cm5hbCBzZWJlbHVtIGJhcmlzIHYyIHBlcnRhbWEuCiAgICBKdXJuYWwgYmFkYW4gaW5pIHRpZGFrIHB1bnlhIGF3YWxhbiB2MSwgamFkaSBqYW5na2FyID0gc2hhMjU2IGJ5dGUga29zb25nLiIiIgogICAgaCA9IGhhc2hsaWIuc2hhMjU2KCkKICAgIHRyeToKICAgICAgICB3aXRoIG9wZW4oamFsdXJfanVybmFsLCAicmIiKSBhcyBmOgogICAgICAgICAgICBmb3IgYmFyaXMgaW4gZjoKICAgICAgICAgICAgICAgIGlmIG5vdCBiYXJpcy5zdHJpcCgpOgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgZSA9IGpzb24ubG9hZHMoYmFyaXMuZGVjb2RlKCJ1dGYtOCIpKQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBoLnVwZGF0ZShiYXJpcykKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgaWYgZS5nZXQoInYiKSA9PSAyOgogICAgICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgICAgICBoLnVwZGF0ZShiYXJpcykKICAgIGV4Y2VwdCBGaWxlTm90Rm91bmRFcnJvcjoKICAgICAgICBwYXNzCiAgICByZXR1cm4gaC5oZXhkaWdlc3QoKQoKCmRlZiBrdW5jaV9kYXJpX2JlbmloKGJlbmloKToKICAgICIiImJlbmloOiAzMiBieXRlIG1lbnRhaC4gS2VtYmFsaWthbiAocGVnYW5nYW4ga3VuY2kgcHJpdmF0LCBieXRlCiAgICBwdWJsaWsgbWVudGFoKS4gUGVnYW5nYW4gcHJpdmF0IGJlcmdhbnR1bmcgYmFja2VuZDogb2JqZWsga3VuY2kKICAgIChjcnlwdG9ncmFwaHkpIGF0YXUgYmVuaWggbWVudGFoIGl0dSBzZW5kaXJpIChtdXJuaS1weXRob24pLiIiIgogICAgaWYgX0JBQ0tFTkQgPT0gImNyeXB0b2dyYXBoeSI6CiAgICAgICAgcHJpdiA9IEVkMjU1MTlQcml2YXRlS2V5LmZyb21fcHJpdmF0ZV9ieXRlcyhiZW5paCkKICAgICAgICBwdWIgPSBwcml2LnB1YmxpY19rZXkoKS5wdWJsaWNfYnl0ZXMoCiAgICAgICAgICAgIHNlcmlhbGl6YXRpb24uRW5jb2RpbmcuUmF3LCBzZXJpYWxpemF0aW9uLlB1YmxpY0Zvcm1hdC5SYXcpCiAgICAgICAgcmV0dXJuIHByaXYsIHB1YgogICAgcmV0dXJuIGJlbmloLCBfbXVybmkucHVibGlja2V5KGJlbmloKQoKCmRlZiB0YW5kYV9ieXRlKHBlc2FuLCBwcml2KToKICAgICIiIlRhbmRhIHRhbmdhbiBFZDI1NTE5IG1lbnRhaCAoNjQgYnl0ZSkgYXRhcyBieXRlIHBlc2FuLiIiIgogICAgaWYgX0JBQ0tFTkQgPT0gImNyeXB0b2dyYXBoeSI6CiAgICAgICAgcmV0dXJuIHByaXYuc2lnbihwZXNhbikKICAgIHJldHVybiBfbXVybmkuc2lnbmF0dXJlKHBlc2FuLCBwcml2LCBfbXVybmkucHVibGlja2V5KHByaXYpKQoKCmRlZiB2ZXJpZmlrYXNpX2J5dGUocGVzYW4sIHRhbmRhX2I2NCwga3VuY2lfcHVibGlrX2I2NCk6CiAgICAiIiJUcnVlIGhhbnlhIGJpbGEgdGFuZGEgdGFuZ2FuIHNhaCBhdGFzIHBlc2FuIGRlbmdhbiBrdW5jaSBwdWJsaWsuIiIiCiAgICB0cnk6CiAgICAgICAgdGFuZGEgPSBiYXNlNjQuYjY0ZGVjb2RlKHRhbmRhX2I2NCkKICAgICAgICBwdWIgPSBiYXNlNjQuYjY0ZGVjb2RlKGt1bmNpX3B1Ymxpa19iNjQpCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiBGYWxzZQogICAgaWYgX0JBQ0tFTkQgPT0gImNyeXB0b2dyYXBoeSI6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBFZDI1NTE5UHVibGljS2V5LmZyb21fcHVibGljX2J5dGVzKHB1YikudmVyaWZ5KHRhbmRhLCBwZXNhbikKICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICByZXR1cm4gRmFsc2UKICAgIHRyeToKICAgICAgICByZXR1cm4gYm9vbChfbXVybmkuY2hlY2t2YWxpZCh0YW5kYSwgcGVzYW4sIHB1YikpCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiBGYWxzZQoKCmRlZiB0YW5kYV9lbnRyaShlbnRyaSwgcHJpdik6CiAgICBzaWcgPSB0YW5kYV9ieXRlKGthbm9uaXMoZW50cmkpLCBwcml2KQogICAgcmV0dXJuIGJhc2U2NC5iNjRlbmNvZGUoc2lnKS5kZWNvZGUoImFzY2lpIikKCgpkZWYgdmVyaWZpa2FzaV9lbnRyaShlbnRyaSwga3VuY2lfcHVibGlrX2I2NCk6CiAgICByZXR1cm4gdmVyaWZpa2FzaV9ieXRlKGthbm9uaXMoZW50cmkpLCBlbnRyaVsidGFuZGEiXSwga3VuY2lfcHVibGlrX2I2NCkKCgpjbGFzcyBSYW50YWlSdXNhayhFeGNlcHRpb24pOgogICAgcGFzcwoKCmRlZiB2YWxpZGFzaV91bXBhbihzZW11YV9lbnRyaSwgamFsdXJfanVybmFsKToKICAgICIiIlZhbGlkYXNpIHBlbnVoIHVtcGFuIHYyIHNhdHUgYmFkYW4uIE1lbmdlbWJhbGlrYW4KICAgIChrdW5jaV9wdWJsaWtfYjY0LCAoc2VxX2Vrb3IsIGhhc2hfZWtvcikpLiBNZWxlbXBhciBSYW50YWlSdXNhawogICAgcGFkYSBwZWxhbmdnYXJhbiBwZXJ0YW1hLiIiIgogICAgamFuZ2thciA9IGhpdHVuZ19qYW5na2FyKGphbHVyX2p1cm5hbCkKICAgIGt1bmNpX3B1YmxpayA9IE5vbmUKICAgIHRlcmFraGlyID0gTm9uZQogICAgZm9yIGUgaW4gc2VtdWFfZW50cmk6CiAgICAgICAgaWYgZS5nZXQoInYiKSAhPSAyOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGZvciBiIGluIEJJREFOR19XQUpJQjoKICAgICAgICAgICAgaWYgYiBub3QgaW4gZToKICAgICAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZW50cmkge2UuZ2V0KCdpZCcpfTogYmlkYW5nIHdhamliIHtifSBoaWxhbmciKQogICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKGVbInNlcSJdLCBpbnQpIG9yIG5vdCBpc2luc3RhbmNlKGVbImhsYyJdLCBsaXN0KSBvciBsZW4oZVsiaGxjIl0pICE9IDI6CiAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZW50cmkge2VbJ2lkJ119OiBzZXEvaGxjIHRpZGFrIHNhaCIpCiAgICAgICAgaCA9IGhhc2hfZW50cmkoZSkKICAgICAgICBpZiBlWyJzZXEiXSA9PSAxOgogICAgICAgICAgICBpZiB0ZXJha2hpciBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZ2VuZXNpcyBrZWR1YSB7ZVsnaWQnXX0iKQogICAgICAgICAgICBpZiBlLmdldCgicHJldiIpIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgcmFpc2UgUmFudGFpUnVzYWsoZiJnZW5lc2lzIHtlWydpZCddfTogcHJldiBoYXJ1cyBudWxsIikKICAgICAgICAgICAgaWYgZS5nZXQoImphbmdrYXIiKSAhPSBqYW5na2FyOgogICAgICAgICAgICAgICAgcmFpc2UgUmFudGFpUnVzYWsoZiJnZW5lc2lzIHtlWydpZCddfTogamFuZ2thciB0aWRhayBjb2NvayIpCiAgICAgICAgICAgIGlmIG5vdCBlLmdldCgia3VuY2lfcHVibGlrIik6CiAgICAgICAgICAgICAgICByYWlzZSBSYW50YWlSdXNhayhmImdlbmVzaXMge2VbJ2lkJ119OiBrdW5jaV9wdWJsaWsgaGlsYW5nIikKICAgICAgICAgICAga3VuY2lfcHVibGlrID0gZVsia3VuY2lfcHVibGlrIl0KICAgICAgICAgICAgaWYgbm90IHZlcmlmaWthc2lfZW50cmkoZSwga3VuY2lfcHVibGlrKToKICAgICAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZ2VuZXNpcyB7ZVsnaWQnXX06IHRhbmRhIHRhbmdhbiB0aWRhayBzYWgiKQogICAgICAgICAgICB0ZXJha2hpciA9IChlWyJzZXEiXSwgaCkKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiB0ZXJha2hpciBpcyBOb25lOgogICAgICAgICAgICByYWlzZSBSYW50YWlSdXNhayhmImVudHJpIHtlWydpZCddfTogc2VxIHtlWydzZXEnXX0gdGFucGEgZ2VuZXNpcyIpCiAgICAgICAgc2VxX2xhbHUsIGhhc2hfbGFsdSA9IHRlcmFraGlyCiAgICAgICAgaWYgZVsic2VxIl0gIT0gc2VxX2xhbHUgKyAxOgogICAgICAgICAgICByYWlzZSBSYW50YWlSdXNhayhmImVudHJpIHtlWydpZCddfTogc2VxIG1lbG9tcGF0IHtzZXFfbGFsdX0gLT4ge2VbJ3NlcSddfSIpCiAgICAgICAgaWYgZS5nZXQoInByZXYiKSAhPSBoYXNoX2xhbHU6CiAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZW50cmkge2VbJ2lkJ119OiBwcmV2IHRpZGFrIG1lbnVuanVrIGVudHJpIHNlYmVsdW1ueWEiKQogICAgICAgIGlmIG5vdCB2ZXJpZmlrYXNpX2VudHJpKGUsIGt1bmNpX3B1Ymxpayk6CiAgICAgICAgICAgIHJhaXNlIFJhbnRhaVJ1c2FrKGYiZW50cmkge2VbJ2lkJ119OiB0YW5kYSB0YW5nYW4gdGlkYWsgc2FoIikKICAgICAgICB0ZXJha2hpciA9IChlWyJzZXEiXSwgaCkKICAgIGlmIHRlcmFraGlyIGlzIE5vbmU6CiAgICAgICAgcmFpc2UgUmFudGFpUnVzYWsoInVtcGFuIGtvc29uZzogYmVsdW0gYWRhIGdlbmVzaXMiKQogICAgcmV0dXJuIGt1bmNpX3B1YmxpaywgdGVyYWtoaXIK
+# Rantai v2 untuk Badan Internet Von — meniru format Aliran Jiwa v2
+# (rujukan: ~/workspace/aliran-jiwa/rantai.py, dibaca saja, tidak diubah).
+# Bentuk kanonis: entri tanpa bidang "tanda", JSON kunci terurut,
+# pemisah rapat, UTF-8. Hash entri = sha256 hex atas bentuk kanonis.
+# Tanda tangan = Ed25519 atas byte kanonis yang sama, base64.
+# Rantai bersifat per umpan: badan ini hanya merantai entrinya sendiri.
+import json, hashlib, base64
+
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey, Ed25519PublicKey)
+    from cryptography.hazmat.primitives import serialization
+    _BACKEND = "cryptography"
+except ImportError:
+    # Jalan mandiri tanpa paket luar: Ed25519 murni Python (RFC 8032)
+    # vendored di ed25519_murni.py. "priv" pada backend ini = benih
+    # 32 byte mentah itu sendiri.
+    import ed25519_murni as _murni
+    _BACKEND = "murni-python"
+
+BIDANG_WAJIB = ("v", "id", "ts", "badan", "jenis", "isi", "seq", "prev", "hlc", "tanda")
+
+
+def kanonis(entri):
+    salin = {k: v for k, v in entri.items() if k != "tanda"}
+    return json.dumps(salin, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False).encode("utf-8")
+
+
+def hash_entri(entri):
+    return hashlib.sha256(kanonis(entri)).hexdigest()
+
+
+def hitung_jangkar(jalur_jurnal):
+    """Hash awalan v1: seluruh byte baris jurnal sebelum baris v2 pertama.
+    Jurnal badan ini tidak punya awalan v1, jadi jangkar = sha256 byte kosong."""
+    h = hashlib.sha256()
+    try:
+        with open(jalur_jurnal, "rb") as f:
+            for baris in f:
+                if not baris.strip():
+                    continue
+                try:
+                    e = json.loads(baris.decode("utf-8"))
+                except Exception:
+                    h.update(baris)
+                    continue
+                if e.get("v") == 2:
+                    break
+                h.update(baris)
+    except FileNotFoundError:
+        pass
+    return h.hexdigest()
+
+
+def kunci_dari_benih(benih):
+    """benih: 32 byte mentah. Kembalikan (pegangan kunci privat, byte
+    publik mentah). Pegangan privat bergantung backend: objek kunci
+    (cryptography) atau benih mentah itu sendiri (murni-python)."""
+    if _BACKEND == "cryptography":
+        priv = Ed25519PrivateKey.from_private_bytes(benih)
+        pub = priv.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        return priv, pub
+    return benih, _murni.publickey(benih)
+
+
+def tanda_byte(pesan, priv):
+    """Tanda tangan Ed25519 mentah (64 byte) atas byte pesan."""
+    if _BACKEND == "cryptography":
+        return priv.sign(pesan)
+    return _murni.signature(pesan, priv, _murni.publickey(priv))
+
+
+def verifikasi_byte(pesan, tanda_b64, kunci_publik_b64):
+    """True hanya bila tanda tangan sah atas pesan dengan kunci publik."""
+    try:
+        tanda = base64.b64decode(tanda_b64)
+        pub = base64.b64decode(kunci_publik_b64)
+    except Exception:
+        return False
+    if _BACKEND == "cryptography":
+        try:
+            Ed25519PublicKey.from_public_bytes(pub).verify(tanda, pesan)
+            return True
+        except Exception:
+            return False
+    try:
+        return bool(_murni.checkvalid(tanda, pesan, pub))
+    except Exception:
+        return False
+
+
+def tanda_entri(entri, priv):
+    sig = tanda_byte(kanonis(entri), priv)
+    return base64.b64encode(sig).decode("ascii")
+
+
+def verifikasi_entri(entri, kunci_publik_b64):
+    return verifikasi_byte(kanonis(entri), entri["tanda"], kunci_publik_b64)
+
+
+class RantaiRusak(Exception):
+    pass
+
+
+def validasi_umpan(semua_entri, jalur_jurnal):
+    """Validasi penuh umpan v2 satu badan. Mengembalikan
+    (kunci_publik_b64, (seq_ekor, hash_ekor)). Melempar RantaiRusak
+    pada pelanggaran pertama."""
+    jangkar = hitung_jangkar(jalur_jurnal)
+    kunci_publik = None
+    terakhir = None
+    for e in semua_entri:
+        if e.get("v") != 2:
+            continue
+        for b in BIDANG_WAJIB:
+            if b not in e:
+                raise RantaiRusak(f"entri {e.get('id')}: bidang wajib {b} hilang")
+        if not isinstance(e["seq"], int) or not isinstance(e["hlc"], list) or len(e["hlc"]) != 2:
+            raise RantaiRusak(f"entri {e['id']}: seq/hlc tidak sah")
+        h = hash_entri(e)
+        if e["seq"] == 1:
+            if terakhir is not None:
+                raise RantaiRusak(f"genesis kedua {e['id']}")
+            if e.get("prev") is not None:
+                raise RantaiRusak(f"genesis {e['id']}: prev harus null")
+            if e.get("jangkar") != jangkar:
+                raise RantaiRusak(f"genesis {e['id']}: jangkar tidak cocok")
+            if not e.get("kunci_publik"):
+                raise RantaiRusak(f"genesis {e['id']}: kunci_publik hilang")
+            kunci_publik = e["kunci_publik"]
+            if not verifikasi_entri(e, kunci_publik):
+                raise RantaiRusak(f"genesis {e['id']}: tanda tangan tidak sah")
+            terakhir = (e["seq"], h)
+            continue
+        if terakhir is None:
+            raise RantaiRusak(f"entri {e['id']}: seq {e['seq']} tanpa genesis")
+        seq_lalu, hash_lalu = terakhir
+        if e["seq"] != seq_lalu + 1:
+            raise RantaiRusak(f"entri {e['id']}: seq melompat {seq_lalu} -> {e['seq']}")
+        if e.get("prev") != hash_lalu:
+            raise RantaiRusak(f"entri {e['id']}: prev tidak menunjuk entri sebelumnya")
+        if not verifikasi_entri(e, kunci_publik):
+            raise RantaiRusak(f"entri {e['id']}: tanda tangan tidak sah")
+        terakhir = (e["seq"], h)
+    if terakhir is None:
+        raise RantaiRusak("umpan kosong: belum ada genesis")
+    return kunci_publik, terakhir
