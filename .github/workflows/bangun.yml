@@ -1,0 +1,45 @@
+name: bangun
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bangun-von
+  cancel-in-progress: false
+
+jobs:
+  sesi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore body key (base64 in repo -> raw seed file, mode 600)
+        run: |
+          base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed
+          chmod 600 paket-bangun/kunci/badan-internet.seed
+      - name: Run one work session (backend tangga-gratis)
+        run: |
+          echo "VON_RUN_ENV=github-actions" >> "$GITHUB_ENV"
+          python3 runtime_v2.py --backend tangga-gratis
+      - name: Commit session results back
+        run: |
+          rm -f paket-bangun/kunci/badan-internet.seed
+          git config user.name "von-badan-internet"
+          git config user.email "humaniora499@gmail.com"
+          git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log
+          if git diff --cached --quiet; then
+            echo "No session changes to commit."
+          else
+            git commit -m "sesi: badan bangun dan bekerja di GitHub Actions"
+            git push
+          fi
