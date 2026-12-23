@@ -8,7 +8,7 @@
     "aturan": "Keputusan pemilik mengatasi piagam ini dan runtime. Runtime tidak boleh menaikkan wewenangnya sendiri, mengubah piagam, atau mengubah saklar mati."
   },
   "saklar_mati": {
-    "aktif": true,
+    "aktif": false,
     "diperiksa_setiap_bangun": true,
     "akibat_bila_aktif": "Runtime menolak bekerja: tidak menulis jurnal, tidak mengubah keadaan, hanya mencatat penolakan ke catatan-penolakan.log lalu keluar dengan kode 4.",
     "yang_berhak_mengubah": "pemilik"
