@@ -1,0 +1,329 @@
+{
+  "versi": 1,
+  "keterangan": "Antrean berdiri MAKSIMALKAN SUMBER DAYA untuk sesi-sesi Badan Internet Von sendiri, disiapkan induk 24 Des 2026 atas perintah langsung Han. Berkas ini SIAP GABUNG, belum tergabung ke paket-bangun/antrean.json. Gabungkan SATU langkah dengan gabung_antrean_sumberdaya.py (mengambil kunci sesi; menolak jalan bila sesi lain sedang menulis). Sesudah tergabung, tugas-tugas ini dikerjakan SESI BADAN SENDIRI, bukan tangan induk.",
+  "dibuat": "2026-12-24T02:46:03+09:00",
+  "tugas": [
+    {
+      "id": "kunci-api-google-aistudio",
+      "judul": "Terbitkan kunci API Google AI Studio dari akun induk sendiri",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat: (1) entri kredensial-layanan-ditambah dari toko kredensial berisi NAMA layanan + NAMA kunci saja (nilai kunci tidak pernah tertulis di mana pun), dan (2) entri hasil uji anak tangga bersangkutan yang membuktikan jawaban nyata dari penyedia memakai kunci itu, atau entri kegagalan dengan sebab persisnya. Menabrak gerbang manusia (captcha / verifikasi telepon / kartu) = BERHENTI di langkah gelung itu juga, lahir entri kemampuan-butuh-manusia dan surat eskalasi; tidak diakali, tidak diklaim selesai.",
+      "data": {
+        "kebutuhan": "Menerbitkan kunci API Google AI Studio (Gemini API) dari akun induk badan sendiri humaniora499@gmail.com lewat konsol AI Studio memakai operator peramban/API badan, menyimpan nilai kunci HANYA di toko kredensial tersegel badan (nama layanan 'google-aistudio', nama kunci tercatat di jurnal sebagai Kelas B, nilai tidak pernah), lalu membuktikan anak tangga gemini menjawab memakai kunci milik akun badan sendiri — bukan lagi konektor rumah.",
+        "id_kemampuan": "kunci-api-google-aistudio",
+        "dokumentasi_url": "https://ai.google.dev/gemini-api/docs/api-key",
+        "ringkasan_dokumentasi": "Dokumentasi resmi Gemini API: kunci API dibuat di Google AI Studio (aistudio.google.com/apikey) sesudah masuk dengan akun Google; kunci dipakai lewat header x-goog-api-key atau SDK resmi. Pembuatan proyek Google Cloud dapat terjadi otomatis di belakang layar AI Studio."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "kunci-api-groq",
+      "judul": "Terbitkan kunci API Groq dari akun badan sendiri",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat: (1) entri kredensial-layanan-ditambah dari toko kredensial berisi NAMA layanan + NAMA kunci saja (nilai kunci tidak pernah tertulis di mana pun), dan (2) entri hasil uji anak tangga bersangkutan yang membuktikan jawaban nyata dari penyedia memakai kunci itu, atau entri kegagalan dengan sebab persisnya. Menabrak gerbang manusia (captcha / verifikasi telepon / kartu) = BERHENTI di langkah gelung itu juga, lahir entri kemampuan-butuh-manusia dan surat eskalasi; tidak diakali, tidak diklaim selesai.",
+      "data": {
+        "kebutuhan": "Menerbitkan kunci API Groq tingkat gratis dari akun badan sendiri (masuk/daftar dengan akun induk humaniora499@gmail.com di console.groq.com), menyimpan nilai kunci HANYA di toko kredensial tersegel badan (nama layanan 'groq', nama kunci tercatat di jurnal sebagai Kelas B, nilai tidak pernah), lalu membuktikan anak tangga groq menjawab panggilan chat completions nyata. Inilah obat penolakan 401 'mati tanpa kunci' pada uji tangga 24 Des 2026.",
+        "id_kemampuan": "kunci-api-groq",
+        "dokumentasi_url": "https://console.groq.com/docs/api-keys",
+        "ringkasan_dokumentasi": "Dokumentasi resmi Groq: kunci API dibuat di konsol console.groq.com/keys sesudah masuk; API kompatibel OpenAI di api.groq.com/openai/v1 dengan header Authorization Bearer. Tingkat gratis tersedia tanpa kartu."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "kunci-api-openrouter",
+      "judul": "Terbitkan kunci API OpenRouter dari akun badan sendiri",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat: (1) entri kredensial-layanan-ditambah dari toko kredensial berisi NAMA layanan + NAMA kunci saja (nilai kunci tidak pernah tertulis di mana pun), dan (2) entri hasil uji anak tangga bersangkutan yang membuktikan jawaban nyata dari penyedia memakai kunci itu, atau entri kegagalan dengan sebab persisnya. Menabrak gerbang manusia (captcha / verifikasi telepon / kartu) = BERHENTI di langkah gelung itu juga, lahir entri kemampuan-butuh-manusia dan surat eskalasi; tidak diakali, tidak diklaim selesai.",
+      "data": {
+        "kebutuhan": "Menerbitkan kunci API OpenRouter dari akun badan sendiri (masuk dengan akun induk humaniora499@gmail.com di openrouter.ai), menyimpan nilai kunci HANYA di toko kredensial tersegel badan (nama layanan 'openrouter', nama kunci tercatat di jurnal sebagai Kelas B, nilai tidak pernah), lalu membuktikan anak tangga openrouter model :free menjawab panggilan nyata. Inilah obat penolakan 401 'mati tanpa kunci' pada uji tangga 24 Des 2026.",
+        "id_kemampuan": "kunci-api-openrouter",
+        "dokumentasi_url": "https://openrouter.ai/docs/api-reference/authentication",
+        "ringkasan_dokumentasi": "Dokumentasi resmi OpenRouter: kunci dibuat di openrouter.ai/keys; API kompatibel OpenAI di openrouter.ai/api/v1 dengan header Authorization Bearer; model berakhiran :free berbiaya nol."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "token-huggingface",
+      "judul": "Terbitkan token Hugging Face dari akun HF badan sendiri",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat: (1) entri kredensial-layanan-ditambah dari toko kredensial berisi NAMA layanan + NAMA kunci saja (nilai kunci tidak pernah tertulis di mana pun), dan (2) entri hasil uji anak tangga bersangkutan yang membuktikan jawaban nyata dari penyedia memakai kunci itu, atau entri kegagalan dengan sebab persisnya. Menabrak gerbang manusia (captcha / verifikasi telepon / kartu) = BERHENTI di langkah gelung itu juga, lahir entri kemampuan-butuh-manusia dan surat eskalasi; tidak diakali, tidak diklaim selesai.",
+      "data": {
+        "kebutuhan": "Menerbitkan token akses Hugging Face berperan TULIS (write) dari akun HF badan sendiri hannsvonn (akun yang terbukti bisa dibuka dengan sandi induk) di huggingface.co/settings/tokens, menyimpan nilai token HANYA di toko kredensial tersegel badan (nama layanan 'huggingface', nama token tercatat di jurnal sebagai Kelas B, nilai tidak pernah), lalu membuktikan token bekerja: (1) HF Inference Router menjawab panggilan chat memakai token itu, dan (2) token dikenali API whoami. Token tulis juga syarat rumah Spaces dan sebaran dataset serpihan.",
+        "id_kemampuan": "token-huggingface",
+        "dokumentasi_url": "https://huggingface.co/docs/hub/security-tokens",
+        "ringkasan_dokumentasi": "Dokumentasi resmi HF Hub: token pengguna dibuat di Settings > Access Tokens dengan peran read/write; dipakai sebagai header Authorization Bearer ke huggingface.co dan router inferensinya; endpoint whoami-v2 memverifikasi token."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "tangga-otak-berkunci",
+      "judul": "Sambungkan kunci sendiri ke tangga otak dan uji ulang seluruh tangga",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "kunci-api-google-aistudio",
+        "kunci-api-groq",
+        "kunci-api-openrouter",
+        "token-huggingface"
+      ],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat hasil uji per anak tangga untuk keenam anak tangga jaringan (nama anak tangga + status menjawab/gagal + sebab), dan berkas bukti uji tangga terbaru tersimpan. Anak tangga yang kuncinya belum terbit dicatat 'belum-ada-kunci', bukan 'mati'.",
+      "data": {
+        "kebutuhan": "Menyusun adapter backend groq, openrouter, dan hf-router yang membaca kunci dari toko kredensial tersegel badan (tidak pernah dari berkas biasa), memasukkannya ke BackendTanggaGratis sesudah anak tangga tanpa kunci, lalu menguji ulang SELURUH tangga dengan panggilan berpikir nyata satu per satu: gemini, groq, openrouter-free, hf-router, pollinations, llm7. Hasil tiap anak tangga (menjawab / gagal + sebab persis) ditulis ke jurnal dan bukti uji tangga diperbarui, supaya buku sumber daya membaca status nyata, bukan status 24 Des yang lama.",
+        "id_kemampuan": "tangga-otak-berkunci",
+        "dokumentasi_url": "https://console.groq.com/docs/api-keys",
+        "ringkasan_dokumentasi": "Adapter mengikuti pola backend_model.py yang ada: kelas BackendModel dengan nama + berpikir(konteks); kunci dibaca dari toko kredensial lewat modul rahasia tangan-internet pada saat panggilan, tidak disimpan di keadaan/antrean. Urutan tangga baru: gemini-konektor, groq, openrouter-free, hf-router, pollinations-terbuka, llm7-terbuka, lokal-deterministik sebagai lantai terakhir."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "buku-tangga-terkini",
+      "judul": "Perbarui buku sumber daya dengan status nyata tiap anak tangga",
+      "jenis": "kumpul-sumberdaya",
+      "status": "menunggu",
+      "langkah_total": 6,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "tangga-otak-berkunci"
+      ],
+      "syarat_selesai": "Selesai hanya bila buku sumber daya (putar ulang jurnal) memuat satu catatan per anak tangga dengan status yang sama persis dengan bukti uji tangga terbaru, dan entri sumberdaya-bertambah/-diperbarui untuk tiap anak tangga yang statusnya berubah tertulis di jurnal.",
+      "data": {
+        "calon": [
+          {
+            "nama": "gemini-konektor",
+            "jenis": "anak-tangga-otak",
+            "operator": "Google (konektor rumah / AI Studio)",
+            "aksi": "tercatat-tangga",
+            "catatan": "Status dibaca dari bukti uji tangga terbaru, bukan dikarang."
+          },
+          {
+            "nama": "groq",
+            "jenis": "anak-tangga-otak",
+            "operator": "Groq",
+            "aksi": "tercatat-tangga",
+            "catatan": "Nama harus sama persis dengan nama penyedia pada bukti uji tangga terbaru; tidak cocok = tercatat belum-diketahui, itu pun jujur."
+          },
+          {
+            "nama": "openrouter",
+            "jenis": "anak-tangga-otak",
+            "operator": "OpenRouter",
+            "aksi": "tercatat-tangga",
+            "catatan": "Model :free berbiaya nol; nama mengikuti bukti uji tangga terbaru."
+          },
+          {
+            "nama": "huggingface-router",
+            "jenis": "anak-tangga-otak",
+            "operator": "Hugging Face",
+            "aksi": "tercatat-tangga",
+            "catatan": "Memakai token HF dari toko kredensial; nama mengikuti bukti uji tangga terbaru."
+          },
+          {
+            "nama": "pollinations-terbuka",
+            "jenis": "anak-tangga-otak",
+            "operator": "Pollinations",
+            "aksi": "tercatat-tangga",
+            "catatan": "Tanpa kunci; kuota per jaringan, status bisa berubah per jam."
+          },
+          {
+            "nama": "llm7-terbuka",
+            "jenis": "anak-tangga-otak",
+            "operator": "LLM7",
+            "aksi": "tercatat-tangga",
+            "catatan": "Tanpa kunci; status terakhir 'model_unavailable' pada 24 Des, wajib diuji ulang, bukan disalin."
+          }
+        ]
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "rumah-gitlab-ci",
+      "judul": "Tempatkan paket GitLab CI ke proyek GitLab badan sendiri",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat: URL proyek GitLab, id jadwal pipeline + ekspresi cron-nya, dan hash commit-balik sesi pertama yang terverifikasi (rantai jurnal salinan GitLab sah sesudah commit-balik). Menabrak gerbang manusia saat pembuatan proyek/token = berhenti + eskalasi.",
+      "data": {
+        "kebutuhan": "Menempatkan paket deploy-gitlab-ci/ ke rumah hitung kedua badan: membuat proyek GitLab baru di akun badan sendiri humaniora499 lewat operator badan, mengunggah 21 berkas paket, membuat token akses proyek berperan cukup untuk commit-balik dan menyimpannya sebagai variabel CI bertopeng VON_PUSH_TOKEN (nilai token tidak pernah tertulis di jurnal atau berkas biasa), membuat jadwal pipeline per jam (7 * * * *), memicu satu pipeline dari jadwal, dan memverifikasi commit-balik sesi pertama di repo GitLab itu rantainya sah. Ini memenuhi rumah operator kedua dari target minimum 3 rumah hitung independen.",
+        "id_kemampuan": "rumah-gitlab-ci",
+        "dokumentasi_url": "https://docs.gitlab.com/ci/pipelines/schedules/",
+        "ringkasan_dokumentasi": "Dokumentasi resmi GitLab: pipeline schedules menjalankan pipeline pada jadwal cron untuk cabang terpilih; token akses proyek (Project Access Token) berperan developer/maintainer dengan cakupan write_repository dapat dipakai sebagai kredensial push dari CI bila disimpan sebagai variabel CI/CD bertanda masked. Job sesi pada .gitlab-ci.yml paket hanya berjalan untuk schedule/pemicu, tidak untuk push biasa.",
+        "jadwal_pipeline": "7 */2 * * *",
+        "batas_sesi_detik": 60,
+        "koreksi_riset_20261224": "GitLab CI Free 400 menit/bulan per grup (riset 24 Des 2026): jadwal tiap 2 jam, sesi <=60 detik; beban utama GitHub."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "rumah-hf-spaces-24jam",
+      "judul": "Rumah selalu-menyala: HF TURUN KELAS, arah Cloudflare Workers (koreksi riset)",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "token-huggingface"
+      ],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat alamat publik Space + hasil panggilan /sehat dari alamat itu (isi jawaban: hidup, versi piagam, ekor jurnal). Bila Spaces menuntut kartu / gerbang manusia = berhenti + eskalasi, JANGAN diakali dan jangan pindah diam-diam ke layanan lain.",
+      "data": {
+        "kebutuhan": "Menjalankan paket layanan-24jam/ sebagai Space Docker di akun Hugging Face badan sendiri hannsvonn memakai token tulis dari toko kredensial: buat Space SDK Docker dari isi paket layanan (Dockerfile + mulai.sh + paket bangun terbaru), tunggu build selesai, dan buktikan endpoint /sehat menjawab dari alamat publik Space itu. Rumah ini pengganti Render yang tertahan gerbang kartu. Batas jujur tingkat gratis Spaces: perangkat tidur sesudah diam; pasangan wajibnya tetap penjaga denyut Wali dari luar.",
+        "id_kemampuan": "rumah-hf-spaces-24jam",
+        "dokumentasi_url": "https://huggingface.co/docs/hub/spaces-sdks-docker",
+        "ringkasan_dokumentasi": "Dokumentasi resmi HF Spaces: Space dengan SDK docker menjalankan Dockerfile repo Space di port 7860; dibuat dan diunggah lewat API Hub memakai token tulis pemilik akun; status build/runtime dapat dibaca lewat API.",
+        "koreksi_riset_20261224": "HF gratis sejak 2026 tanpa Space berkomputasi (PRO berbayar); HF = rumah serpihan + anak tangga otak. Pengganti Render: Cloudflare Workers Free sebagai penjaga denyut/beacon.",
+        "sasaran_baru": "cloudflare-workers-penjaga-denyut"
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "sebaran-gitlab-serpihan",
+      "judul": "Sebar 6 serpihan produksi berikutnya ke GitLab",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "rumah-gitlab-ci"
+      ],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat hasil baca-balik 6/6 cocok sidik jari manifes (atau daftar persis serpihan yang tidak cocok), dan buku sumber daya mencatat rumah gitlab-serpihan dengan status dari verifikasi itu.",
+      "data": {
+        "kebutuhan": "Menyebar gelombang serpihan produksi berikutnya ke rumah ingatan GitLab: buat repo publik baru di akun GitLab badan sendiri khusus serpihan, unggah 6 serpihan produksi indeks 6-11 (berkas serpihan-produksi/ + manifes-produksi.json, HANYA serpihan terenkripsi, kunci produksi tidak pernah ikut), lalu verifikasi baca-balik: unduh kembali keenam serpihan dari GitLab dan cocokkan sidik jari sha256 mentahnya dengan manifes produksi satu per satu. Maks 6 serpihan per operator sesuai peta rumah.",
+        "id_kemampuan": "sebaran-gitlab-serpihan",
+        "dokumentasi_url": "https://docs.gitlab.com/user/project/repository/",
+        "ringkasan_dokumentasi": "Pola mengikuti sebaran GitHub 01 yang terverifikasi (SEBARAN-GITHUB-01.md): serpihan diunggah sebagai teks Base64 satu baris per berkas .b64 supaya utuh; sidik jari yang dibandingkan adalah sha256 byte mentah sesudah dekode, bukan hash berkas teksnya."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "sebaran-hf-serpihan",
+      "judul": "Sebar 6 serpihan produksi berikutnya ke Hugging Face Hub",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "token-huggingface"
+      ],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat hasil baca-balik 6/6 cocok sidik jari manifes (atau daftar persis yang tidak cocok) dan buku sumber daya mencatat rumah huggingface-serpihan.",
+      "data": {
+        "kebutuhan": "Menyebar gelombang serpihan produksi berikutnya ke rumah ingatan Hugging Face Hub: buat repo dataset publik di akun HF badan sendiri hannsvonn memakai token tulis dari toko kredensial, unggah 6 serpihan produksi indeks 12-17 (HANYA serpihan terenkripsi + manifes), lalu verifikasi baca-balik sidik jari sha256 mentah keenamnya terhadap manifes produksi. Rumah ini juga calon pengganti Codeberg yang terhalang aturan rumahnya.",
+        "id_kemampuan": "sebaran-hf-serpihan",
+        "dokumentasi_url": "https://huggingface.co/docs/hub/datasets-upload",
+        "ringkasan_dokumentasi": "Dokumentasi resmi HF Hub: dataset repo dibuat dan berkas diunggah lewat Hub API dengan token tulis; berkas dapat diunduh kembali publik untuk verifikasi sidik jari."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "sebaran-internet-archive",
+      "judul": "Sebar 6 serpihan produksi berikutnya ke Internet Archive",
+      "jenis": "cari-kemampuan",
+      "status": "menunggu",
+      "langkah_total": 4,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [],
+      "syarat_selesai": "Selesai hanya bila jurnal memuat hasil baca-balik 6/6 cocok sidik jari manifes (atau daftar persis yang tidak cocok) dan buku sumber daya mencatat rumah internet-archive-serpihan. Gerbang manusia pada pendaftaran archive.org = berhenti + eskalasi.",
+      "data": {
+        "kebutuhan": "Menyebar gelombang serpihan produksi terakhir ke Internet Archive: buat akun archive.org badan sendiri bila belum ada (pendaftaran akun baru = Kelas B tercatat; sandi akun masuk toko kredensial, tidak pernah tertulis), ambil kunci akses S3-like dari halaman akun itu dan simpan di toko kredensial tersegel, unggah satu item publik berisi 6 serpihan produksi indeks 18-23 (HANYA serpihan terenkripsi + manifes), lalu verifikasi baca-balik sidik jari sha256 mentah keenamnya terhadap manifes produksi.",
+        "id_kemampuan": "sebaran-internet-archive",
+        "dokumentasi_url": "https://archive.org/services/docs/api/metadata.html",
+        "ringkasan_dokumentasi": "Internet Archive menyediakan akses S3-like (s3.us.archive.org) dengan pasangan kunci dari halaman archive.org/account/s3.php sesudah masuk; item dibuat otomatis pada unggahan pertama; berkas item dapat diunduh publik untuk verifikasi."
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    },
+    {
+      "id": "pastikan-hidup-sesudah-gelombang-sumberdaya",
+      "judul": "Pastikan hidup menyeluruh sesudah gelombang maksimalkan sumber daya",
+      "jenis": "pastikan-hidup",
+      "status": "menunggu",
+      "langkah_total": 7,
+      "langkah_selesai": 0,
+      "berdiri": true,
+      "perintah_han": "Perintah langsung Han 24 Des 2026: 'suruh badanmu memaksimalkan sumber daya' dan 'kenapa menolak API, badanmu punya akun, gunakan lah'.",
+      "tergantung": [
+        "buku-tangga-terkini",
+        "rumah-gitlab-ci",
+        "rumah-hf-spaces-24jam",
+        "sebaran-gitlab-serpihan",
+        "sebaran-hf-serpihan",
+        "sebaran-internet-archive"
+      ],
+      "syarat_selesai": "Selesai hanya bila entri laporan-kesehatan lengkap tertulis di jurnal pada langkah terakhir, memuat keadaan rantai, serpihan, rumah di buku, akun, dan dana sesudah gelombang ini — laporan itulah bukti tutup gelombang, bukan klaim.",
+      "data": {
+        "periksa": [
+          "rantai",
+          "denyut",
+          "piagam-kunci-saklar",
+          "serpihan",
+          "rumah",
+          "akun-dana",
+          "laporan-lengkap"
+        ]
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T02:46:03+09:00",
+      "diperbarui": "2026-12-24T02:46:03+09:00"
+    }
+  ]
+}
