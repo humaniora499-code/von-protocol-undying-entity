@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install cryptography
+      - run: pip install cryptography requests
       - name: Restore body key (GitHub Secret -> raw seed file, mode 600, runner only)
         env:
           VON_BADAN_SEED_B64: ${{ secrets.VON_BADAN_SEED_B64 }}
