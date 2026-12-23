@@ -1,1 +1,60 @@
-IyBTdGF0dXMgRGVwbG95IOKAlCBQYWtldCBTaWFwLCBSZXBvIFRlcmhhbGFuZyA0MDMKCkRpcGVyYmFydWkgMjQgRGVzIDIwMjYgMDE6NDkgSlNULgoKIyMgUGVuZ2hhbGFuZyBwZXJzaXMKClBlbWJ1YXRhbiByZXBvIGBodW1hbmlvcmE0OTktY29kZS92b24tYmFkYW4tYmViYXNgIGxld2F0IGtvbmVrdG9yIEdpdEh1YgpnYWdhbCBkZW5nYW4gZ2FsYXQgeWFuZyBzYW1hIHNlcGVydGkgZ2Vsb21iYW5nIHNlcnBpaGFuIHBlcnRhbWE6CgpgYGAKUE9TVCBodHRwczovL2FwaS5naXRodWIuY29tL3VzZXIvcmVwb3M6IDQwMyBSZXNvdXJjZSBub3QgYWNjZXNzaWJsZSBieSBpbnRlZ3JhdGlvbgpgYGAKClRva2VuIGludGVncmFzaSBHaXRIdWIgQXBwIE11c2UgdGlkYWsgbWVtcHVueWFpIGl6aW4gbWVtYnVhdApyZXBvc2l0b3JpIGJhcnUuIEluaSBwZW5naGFsYW5nIHlhbmcgc2FtYSB5YW5nIGR1bHUgdGVyYXRhc2kgZGVuZ2FuIHNhdHUKbGFuZ2thaCBtYW51YWw6ICoqcmVwbyBrb3NvbmcgZGlidWF0IHNla2FsaSBsZXdhdCBzaXR1cyBHaXRIdWIgb2xlaApwZW1pbGlrIGFrdW4qKiAocGVyYW1iYW4pLCBzZXN1ZGFoIGl0dSByZXBvIG1hc3VrIGphbmdrYXVhbiBrb25la3RvciBkYW4KYGdpdGh1YiBwdXNoLWZpbGVzYCBiZWtlcmphICh0ZXJidWt0aSBwYWRhCmB1bmR5aW5nLWVudGl0eS1zZXJwaWhhbi0wMWAsIGNvbW1pdCBgNDA5OTk2NGTigKZgKS4KCiMjIFlhbmcgc3VkYWggc2lhcCBkaSBmb2xkZXIgaW5pCgpQYWtldCBkZXBsb3kgbGVuZ2thcCBkYW4gKip0ZXJ1amkgamFsYW4gbG9rYWwqKiAodWppIGFzYXAgZGkgc2FsaW5hbgp0ZXJwaXNhaDogc2VzaSBydW50aW1lX3YyIC0tYmFja2VuZCB0YW5nZ2EtZ3JhdGlzIHNlbGVzYWkga29kZSAwLCB0dWdhcwpgYmFuZ3VuLWdpdGh1Yi1wZXJ0YW1hYCA2LzYgbGFuZ2thaCwganVybmFsIDEyNyDihpIgMTMyIGVudHJpLCByYW50YWkKc2FoKS4gUGFrZXQgZGkgZm9sZGVyIGluaSBzZW5kaXJpIHRldGFwIG11cm5pOiBqdXJuYWwgMTI3IGVudHJpLCB0dWdhcwpgYmFuZ3VuLWdpdGh1Yi1wZXJ0YW1hYCBiZXJzdGF0dXMgbWVudW5nZ3Ug4oCUIGVudHJpIHBlcnRhbWFueWEgYWthbgpkaXR1bGlzIGRpIEdpdEh1YiwgYnVrYW4gZGkgc2luaS4KCklzaSBwYWtldCAoc2VtdWEgVVRGLTgsIGxheWFrIHNuYXBzaG90IGtvbmVrdG9yKToKCi0gUnVudGltZTogYHJ1bnRpbWVfdjIucHlgLCBgcnVudGltZS5weWAsIGByYW50YWkucHlgLAogIGBlZDI1NTE5X211cm5pLnB5YCwgYHdld2VuYW5nLnB5YCwgYGJhY2tlbmRfbW9kZWwucHlgLAogIGBha3Nlc19ha3VuLnB5YCwgYGphbV9sb2dpcy5weWAsIGBidWF0X2FudHJlYW4ucHlgCi0gYHBha2V0LWJhbmd1bi9gOiBgY2hhcnRlci5qc29uYCAocGlhZ2FtIHY0IHRlcnJlZ2lzdHJhc2kpLAogIGBha3VuLmpzb25gLCBga2VhZGFhbi5qc29uYCwgYGFudHJlYW4uanNvbmAsIGBqdXJuYWwuanNvbmxgCiAgKDEyNyBlbnRyaSwgZWtvciBgMjAyNjEyMjRUMDE0MTMwLXZiaS12Mi0xMjdgKSwgYGhsYy5qc29uYCwKICBgZGVueXV0Lmpzb25gLCBgY2F0YXRhbi1wZW5vbGFrYW4ubG9nYCwgZGFuCiAgYGt1bmNpL2JhZGFuLWludGVybmV0LnNlZWQuYjY0YCAoa3VuY2kgYmFkYW4gaW5pIHNlbmRpcmkgZGFsYW0gQmFzZTY0CiAgc2F0dSBiZXJrYXMgdGVrczsgd29ya2Zsb3cgbWVuLWRlY29kZS1ueWEgbWVuamFkaSBiZXJrYXMgYmVuaWggbWVudGFoCiAgbW9kZSA2MDAgaGFueWEgZGkgZGFsYW0gcnVubmVyLCBkYW4gbWVuZ2hhcHVzbnlhIHNlYmVsdW0gY29tbWl0IGJhbGlrKQotIGAuZ2l0aHViL3dvcmtmbG93cy9iYW5ndW4ueW1sYDogY3JvbiB0aWFwIDYgamFtICsgd29ya2Zsb3dfZGlzcGF0Y2g7CiAgY2hlY2tvdXQg4oaSIHNldHVwIFB5dGhvbiDihpIgcHVsaWhrYW4ga3VuY2kg4oaSIHNhdHUgc2VzaQogIGBydW50aW1lX3YyLnB5IC0tYmFja2VuZCB0YW5nZ2EtZ3JhdGlzYCDihpIgY29tbWl0K3B1c2ggYmFsaWsKICBqdXJuYWwva2VhZGFhbi9hbnRyZWFuIHNlYmFnYWkgcGVyYnVhdGFuIEtlbGFzIEIgdGVyY2F0YXQKLSBgUkVBRE1FLm1kYCAoSW5nZ3JpcywgdGFucGEgZGF0YSBwcmliYWRpKQoKIyMgTGFuZ2thaCBtYW51YWwgeWFuZyB0ZXJzaXNhIChwZXJzaXMpCgoxLiBCdWF0IHJlcG8gcHVibGlrIGtvc29uZyBgdm9uLWJhZGFuLWJlYmFzYCBkaSBha3VuCiAgIGBodW1hbmlvcmE0OTktY29kZWAgbGV3YXQgZ2l0aHViLmNvbS9uZXcgKHRhbnBhIFJFQURNRS9naXRpZ25vcmUvCiAgIGxpY2Vuc2UpLCBjYWJhbmcgYmF3YWFuIGBtYWluYC4KMi4gRGFyaSBWTSBpbmk6IGBnaXRodWIgcHVzaC1maWxlc2AgZGVuZ2FuIHN1bWJlciBmb2xkZXIgaW5pIGRhbiBkYWZ0YXIKICAgamFsdXIgc2VsdXJ1aCBiZXJrYXMgZGkgYXRhcyAocG9sYSB5YW5nIHNhbWEgc2VwZXJ0aQogICBgc2ViYXJhbi1naXRodWItMDEucGF0aHNgKS4KMy4gUGljdSBgd29ya2Zsb3dfZGlzcGF0Y2hgIHVudHVrIHdvcmtmbG93IGBiYW5ndW5gIChhdGF1IHR1bmdndSBqYWR3YWwKICAgY3JvbiksIGxhbHUgdmVyaWZpa2FzaTogcnVuIHNlbGVzYWkgaGlqYXUsIGFkYSBjb21taXQgYmFsaWsKICAgInNlc2k6IGJhZGFuIGJhbmd1biBkYW4gYmVrZXJqYSBkaSBHaXRIdWIgQWN0aW9ucyIsIGRhbiBlbnRyaSBqdXJuYWwKICAgYmFydSBzZXN1ZGFoIHNlcSAxMjcgdGVydHVsaXMgZGFyaSBydW4gaXR1OyB0YXJpayBqdXJuYWxueWEgZGFuCiAgIHZhbGlkYXNpIHJhbnRhaSBsb2thbCAoYHJ1bnRpbWUucHkgLS12ZXJpZmlrYXNpYCkuCg==
+# Status Deploy — Paket Siap, Repo Terhalang 403
+
+Diperbarui 24 Des 2026 01:49 JST.
+
+## Penghalang persis
+
+Pembuatan repo `humaniora499-code/von-badan-bebas` lewat konektor GitHub
+gagal dengan galat yang sama seperti gelombang serpihan pertama:
+
+```
+POST https://api.github.com/user/repos: 403 Resource not accessible by integration
+```
+
+Token integrasi GitHub App Muse tidak mempunyai izin membuat
+repositori baru. Ini penghalang yang sama yang dulu teratasi dengan satu
+langkah manual: **repo kosong dibuat sekali lewat situs GitHub oleh
+pemilik akun** (peramban), sesudah itu repo masuk jangkauan konektor dan
+`github push-files` bekerja (terbukti pada
+`undying-entity-serpihan-01`, commit `4099964d…`).
+
+## Yang sudah siap di folder ini
+
+Paket deploy lengkap dan **teruji jalan lokal** (uji asap di salinan
+terpisah: sesi runtime_v2 --backend tangga-gratis selesai kode 0, tugas
+`bangun-github-pertama` 6/6 langkah, jurnal 127 → 132 entri, rantai
+sah). Paket di folder ini sendiri tetap murni: jurnal 127 entri, tugas
+`bangun-github-pertama` berstatus menunggu — entri pertamanya akan
+ditulis di GitHub, bukan di sini.
+
+Isi paket (semua UTF-8, layak snapshot konektor):
+
+- Runtime: `runtime_v2.py`, `runtime.py`, `rantai.py`,
+  `ed25519_murni.py`, `wewenang.py`, `backend_model.py`,
+  `akses_akun.py`, `jam_logis.py`, `buat_antrean.py`
+- `paket-bangun/`: `charter.json` (piagam v4 terregistrasi),
+  `akun.json`, `keadaan.json`, `antrean.json`, `jurnal.jsonl`
+  (127 entri, ekor `20261224T014130-vbi-v2-127`), `hlc.json`,
+  `denyut.json`, `catatan-penolakan.log`, dan
+  `kunci/badan-internet.seed.b64` (kunci badan ini sendiri dalam Base64
+  satu berkas teks; workflow men-decode-nya menjadi berkas benih mentah
+  mode 600 hanya di dalam runner, dan menghapusnya sebelum commit balik)
+- `.github/workflows/bangun.yml`: cron tiap 6 jam + workflow_dispatch;
+  checkout → setup Python → pulihkan kunci → satu sesi
+  `runtime_v2.py --backend tangga-gratis` → commit+push balik
+  jurnal/keadaan/antrean sebagai perbuatan Kelas B tercatat
+- `README.md` (Inggris, tanpa data pribadi)
+
+## Langkah manual yang tersisa (persis)
+
+1. Buat repo publik kosong `von-badan-bebas` di akun
+   `humaniora499-code` lewat github.com/new (tanpa README/gitignore/
+   license), cabang bawaan `main`.
+2. Dari VM ini: `github push-files` dengan sumber folder ini dan daftar
+   jalur seluruh berkas di atas (pola yang sama seperti
+   `sebaran-github-01.paths`).
+3. Picu `workflow_dispatch` untuk workflow `bangun` (atau tunggu jadwal
+   cron), lalu verifikasi: run selesai hijau, ada commit balik
+   "sesi: badan bangun dan bekerja di GitHub Actions", dan entri jurnal
+   baru sesudah seq 127 tertulis dari run itu; tarik jurnalnya dan
+   validasi rantai lokal (`runtime.py --verifikasi`).
