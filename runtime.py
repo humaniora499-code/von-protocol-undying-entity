@@ -5,12 +5,15 @@
 #   sendiri (format v2) -> simpan keadaan -> tidur (proses keluar).
 #
 # Kode keluar: 0 sukses; 4 saklar mati aktif (penolakan tercatat);
-# 5 anggaran terlampaui; 3 rantai rusak; 2 piagam/keadaan tidak sah.
+# 5 anggaran terlampaui; 3 rantai rusak; 2 piagam/keadaan tidak sah;
+# 8 kunci sesi dipegang proses runtime lain (anti dua penulis —
+# insiden cabang seq 741, 24 Des 2026).
 import json, os, sys, datetime
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
 import jam_logis
+import kunci_sesi
 from rantai import hash_entri, tanda_entri, kunci_dari_benih, validasi_umpan, RantaiRusak
 from backend_model import pilih_backend
 
@@ -20,6 +23,7 @@ JALUR_JURNAL = os.path.join(PAKET, "jurnal.jsonl")
 JALUR_PIAGAM = os.path.join(PAKET, "charter.json")
 JALUR_KEADAAN = os.path.join(PAKET, "keadaan.json")
 JALUR_HLC = os.path.join(PAKET, "hlc.json")
+JALUR_DENYUT = os.path.join(PAKET, "denyut.json")
 JALUR_LOG_TOLAK = os.path.join(PAKET, "catatan-penolakan.log")
 BADAN = "von-badan-internet"
 AWALAN = "vbi"
@@ -55,6 +59,19 @@ def catat_penolakan(alasan):
 
 
 def siklus(nama_backend=None):
+    # 0. KUNCI SESI ANTI DUA PENULIS — sama seperti runtime v2:
+    #    satu paket bangun, satu proses penulis pada satu waktu.
+    pegangan_sesi = kunci_sesi.pegang()
+    if pegangan_sesi is None:
+        info = kunci_sesi.info_pemegang() or {}
+        pesan = catat_penolakan(
+            "siklus kedua DITOLAK oleh kunci sesi anti dua penulis: "
+            f"paket bangun sedang ditulis proses lain (pid "
+            f"{info.get('pid', '?')}, sejak {info.get('sejak', '?')}); "
+            "siklus ini tidak menulis jurnal/keadaan apa pun.")
+        print(pesan)
+        return 8
+
     # 1. BACA PIAGAM + PERIKSA SAKLAR MATI — sebelum pekerjaan apa pun.
     piagam = baca_json(JALUR_PIAGAM)
     if piagam.get("badan") != BADAN:
