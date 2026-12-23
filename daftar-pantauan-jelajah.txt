@@ -1,0 +1,22 @@
+# Daftar Pantauan Jelajah — Badan Internet Von
+#
+# Berkas ini adalah peta arah jelajah badan sendiri, disusun
+# dari peta rumahnya sendiri (RUMAH-NYATA.md) dan buku sumber
+# dayanya — bukan daftar yang disuapi induk pada saat tugas
+# berjalan. Tugas berdiri jelajah-sumberdaya memindai sumber
+# resmi penyedia; baris CALON di bawah adalah calon yang sudah
+# bernama di peta badan sendiri dan menunggu dicatat/dinilai
+# ulang oleh putaran jelajah, dengan syarat persis seperti
+# tertulis di sumber resminya masing-masing.
+#
+# Jenis sumber yang BELUM ditemukan rumahnya (masukan tetap
+# daftar pantauan): rumah selalu-menyala tanpa kartu; penyedia
+# otak gratis berkunci akun sendiri selain yang sudah menyala;
+# rumah serpihan di luar operator yang sudah dipakai.
+#
+# Format: CALON | nama | jenis | operator | batas | syarat | tautan resmi
+
+CALON | Cloudflare Workers Free | rumah-hitung | Cloudflare | 100rb permintaan/hari, 5 cron trigger, interval 1 menit | gratis, tanpa kartu, akun sendiri | https://developers.cloudflare.com/workers/platform/pricing/
+CALON | Internet Archive Item | rumah-simpan | Internet Archive | unggahan item publik gratis | gratis, akun sendiri, tanpa kartu | https://archive.org/about/
+CALON | Hugging Face Dataset | rumah-simpan | Hugging Face | repo dataset publik gratis | gratis, akun sendiri, token tulis dari akun sendiri | https://huggingface.co/docs/hub/datasets
+CALON | Render Web Service Free | rumah-hitung | Render | 750 jam instans/bulan | menuntut kartu pembayaran tersimpan walau tingkat gratis | https://render.com/pricing
