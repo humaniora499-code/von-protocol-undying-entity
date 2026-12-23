@@ -34,7 +34,13 @@
 # "tambah-kemampuan-perpustakaan": menambah bidang pengetahuan baru
 # ke Perpustakaan Kemampuan lewat modul perpustakaan (tertulis +
 # terindeks, BUKAN mengubah piagam); penarikannya menghapus bidang
-# yang sama. Jenis perbaikan lain dicatat sebagai usulan berperingkat
+# yang sama.
+# "revisi-kemampuan-perpustakaan": merevisi isi bidang pengetahuan
+# yang SUDAH ada di Perpustakaan Kemampuan (tertulis ulang +
+# entri indeks diperbarui, BUKAN mengubah piagam dan BUKAN mengubah
+# sejarah jurnal); isi sebelum revisi tercatat utuh di payload
+# entri perbaikan-diterapkan, dan penarikannya memulihkan isi itu
+# persis. Jenis perbaikan lain dicatat sebagai usulan berperingkat
 # dan menunggu jalur terapannya; modul ini tidak mengklaimnya sudah
 # diterapkan.
 #
@@ -52,7 +58,8 @@ import perpustakaan
 
 JALUR_KONFIG_KERJA = os.path.join(PAKET, "konfigurasi-kerja.json")
 JENIS_TERAPAN_DIDUKUNG = ("sesuaikan-parameter-kerja",
-                          "tambah-kemampuan-perpustakaan")
+                          "tambah-kemampuan-perpustakaan",
+                          "revisi-kemampuan-perpustakaan")
 
 
 def _simpan_atomik(jalur, data):
@@ -293,6 +300,10 @@ def terapkan_usulan(penulis, wewenang, piagam, usulan):
         return _terapkan_kemampuan(penulis, wewenang, piagam, usulan,
                                    kelas, dasar)
 
+    if usulan.get("jenis_perbaikan") == "revisi-kemampuan-perpustakaan":
+        return _terapkan_revisi_kemampuan(penulis, wewenang, piagam,
+                                          usulan, kelas, dasar)
+
     # Jenis sesuaikan-parameter-kerja.
     parameter = usulan.get("parameter")
     nilai_baru = usulan.get("nilai_baru")
@@ -432,6 +443,152 @@ def _terapkan_kemampuan(penulis, wewenang, piagam, usulan, kelas, dasar):
             "jumlah_bidang": hasil["jumlah_bidang"]}
 
 
+def _terapkan_revisi_kemampuan(penulis, wewenang, piagam, usulan,
+                               kelas, dasar):
+    """Jalur terapan jenis revisi-kemampuan-perpustakaan: merevisi
+    isi bidang Perpustakaan Kemampuan yang sudah ada (tertulis
+    ulang + entri indeks diperbarui) sebagai perbaikan Kelas B.
+    Ini BUKAN perubahan piagam dan BUKAN perubahan sejarah jurnal:
+    yang berubah hanya berkas pengetahuan metode saat ini, isi
+    sebelum revisi tercatat utuh di payload supaya penarikan
+    kembali bisa memulihkannya persis."""
+    import hashlib
+    id_usulan = usulan.get("id", "?")
+    data = usulan.get("kemampuan") or {}
+    id_bidang = data.get("id")
+    isi_baru = data.get("isi_md", "")
+    penanda_wajib = data.get("penanda_wajib") or []
+    penanda_terlarang = data.get("penanda_terlarang") or []
+    wewenang.periksa(
+        "terapkan-perbaikan-reversibel",
+        dasar + " Merevisi kemampuan perpustakaan yang sudah ada "
+        "lewat jalur uji-terapan pasal Perbaikan Diri "
+        "Berkelanjutan.")
+    # UJI SEBELUM: indeks termuat sah, bidang ada, dan isi lamanya
+    # terbaca (hash-nya menjadi jangkar uji).
+    try:
+        ringkas = perpustakaan.ringkasan_bangun()
+        isi_lama = perpustakaan.baca_bidang(id_bidang) \
+            if id_bidang else None
+    except perpustakaan.PerpustakaanRusak as ex:
+        wewenang.catat_tolak(
+            "terapkan-perbaikan-reversibel",
+            dasar + f" Perpustakaan tidak sehat sebelum penerapan: {ex}.")
+        return {"usulan": id_usulan, "status": "ditolak-uji",
+                "kelas_target": kelas, "alasan": str(ex)}
+    uji_sebelum = {"versi_indeks": ringkas["versi"],
+                   "jumlah_bidang": ringkas["jumlah_bidang"],
+                   "bidang_ada": isi_lama is not None,
+                   "hash_isi_sebelum": (
+                       hashlib.sha256(
+                           isi_lama.encode("utf-8")).hexdigest()
+                       if isi_lama is not None else None)}
+    if isi_lama is None or not isi_baru:
+        alasan = (f"bidang {id_bidang!r} tidak ada atau isi revisi "
+                  "kosong")
+        wewenang.catat_tolak("terapkan-perbaikan-reversibel",
+                             dasar + f" Ditolak: {alasan}.")
+        return {"usulan": id_usulan, "status": "ditolak-parameter",
+                "kelas_target": kelas, "alasan": alasan}
+    # TERAPKAN lewat modul perpustakaan (tulis atomik + indeks +
+    # muat ulang terverifikasi di dalam modul).
+    try:
+        hasil = perpustakaan.revisi_kemampuan(
+            id_bidang, isi_baru, data.get("ringkasan"),
+            data.get("kapan_dipakai"))
+        isi_sesudah = perpustakaan.baca_bidang(id_bidang)
+    except perpustakaan.PerpustakaanRusak as ex:
+        wewenang.catat_tolak("terapkan-perbaikan-reversibel",
+                             dasar + f" Penerapan gagal: {ex}.")
+        return {"usulan": id_usulan, "status": "ditolak-uji",
+                "kelas_target": kelas, "alasan": str(ex)}
+    # UJI SESUDAH: isi terbaca persis isi baru, semua penanda wajib
+    # ada, dan semua penanda terlarang (rumusan yang digantikan)
+    # tidak lagi ada.
+    lolos_uji = (
+        isi_sesudah is not None
+        and isi_sesudah == (isi_baru if isi_baru.endswith("\n")
+                            else isi_baru + "\n")
+        and all(p in isi_sesudah for p in penanda_wajib)
+        and all(p not in isi_sesudah for p in penanda_terlarang)
+        and hasil["jumlah_bidang"] == uji_sebelum["jumlah_bidang"])
+    payload = {
+        "jenis": "perbaikan-diterapkan",
+        "usulan": id_usulan,
+        "judul": usulan.get("judul"),
+        "jenis_perbaikan": "revisi-kemampuan-perpustakaan",
+        "bidang_id": id_bidang,
+        "bidang_berkas": hasil["berkas"],
+        "versi_indeks_sebelum": hasil["versi_sebelum"],
+        "versi_indeks_sesudah": hasil["versi_sesudah"],
+        "hash_isi_sebelum": uji_sebelum["hash_isi_sebelum"],
+        "hash_isi_sesudah": (
+            hashlib.sha256(isi_sesudah.encode("utf-8")).hexdigest()
+            if isi_sesudah is not None else None),
+        "isi_sebelum": hasil["isi_sebelum"],
+        "uji": {"sebelum": uji_sebelum,
+                "sesudah": {
+                    "jumlah_bidang": hasil["jumlah_bidang"],
+                    "isi_terbaca_persis": isi_sesudah is not None,
+                    "penanda_wajib_lengkap": all(
+                        p in (isi_sesudah or "")
+                        for p in penanda_wajib),
+                    "penanda_terlarang_hilang": all(
+                        p not in (isi_sesudah or "")
+                        for p in penanda_terlarang)},
+                "lolos": lolos_uji},
+        "cara_tarik_kembali": usulan.get("cara_tarik_kembali"),
+    }
+    if not lolos_uji:
+        payload["status"] = "gagal-uji-ditarik-kembali"
+        penulis.tulis("perbaikan-diterapkan",
+                      json.dumps(payload, ensure_ascii=False))
+        tarik = _tarik_revisi_kemampuan(
+            penulis, wewenang, piagam, id_usulan, id_bidang,
+            hasil["isi_sebelum"],
+            "uji sesudah gagal pada saat penerapan")
+        return {"usulan": id_usulan, "status": "ditolak-uji",
+                "kelas_target": kelas, "tarik_kembali": tarik}
+    payload["status"] = "diterapkan-teruji"
+    penulis.tulis("perbaikan-diterapkan",
+                  json.dumps(payload, ensure_ascii=False))
+    return {"usulan": id_usulan, "status": "diterapkan",
+            "kelas_target": kelas, "bidang_id": id_bidang,
+            "jumlah_bidang": hasil["jumlah_bidang"],
+            "versi_indeks_sesudah": hasil["versi_sesudah"]}
+
+
+def _tarik_revisi_kemampuan(penulis, wewenang, piagam, id_usulan,
+                            id_bidang, isi_kembali, alasan):
+    """Inti penarikan kembali revisi kemampuan: pulihkan isi bidang
+    ke isi sebelum revisi lewat modul perpustakaan, uji, catat."""
+    wewenang.periksa(
+        "tarik-kembali-perbaikan",
+        f"Menarik kembali revisi kemampuan {id_usulan} "
+        f"(bidang {id_bidang}): {alasan}.")
+    try:
+        hasil = perpustakaan.revisi_kemampuan(id_bidang, isi_kembali)
+        terverifikasi = perpustakaan.baca_bidang(id_bidang) == (
+            isi_kembali if isi_kembali.endswith("\n")
+            else isi_kembali + "\n")
+    except perpustakaan.PerpustakaanRusak as ex:
+        hasil = {"galat": str(ex)}
+        terverifikasi = False
+    payload = {
+        "jenis": "perbaikan-ditarik",
+        "usulan": id_usulan,
+        "jenis_perbaikan": "revisi-kemampuan-perpustakaan",
+        "bidang_id": id_bidang,
+        "alasan": alasan,
+        "terverifikasi": terverifikasi,
+        "hasil": {k: v for k, v in hasil.items()
+                  if k != "isi_sebelum"},
+    }
+    penulis.tulis("perbaikan-ditarik",
+                  json.dumps(payload, ensure_ascii=False))
+    return payload
+
+
 def _tarik_kemampuan(penulis, wewenang, piagam, id_usulan, id_bidang,
                      alasan):
     """Inti penarikan kembali penambahan kemampuan: hapus berkas
@@ -521,6 +678,12 @@ def tarik_kembali(penulis, wewenang, piagam, id_usulan):
         return _tarik_kemampuan(
             penulis, wewenang, piagam, id_usulan,
             diterapkan["bidang_id"],
+            "penarikan kembali dinyatakan eksplisit")
+    if diterapkan.get("jenis_perbaikan") == \
+            "revisi-kemampuan-perpustakaan":
+        return _tarik_revisi_kemampuan(
+            penulis, wewenang, piagam, id_usulan,
+            diterapkan["bidang_id"], diterapkan["isi_sebelum"],
             "penarikan kembali dinyatakan eksplisit")
     return _kembalikan_parameter(
         penulis, wewenang, piagam, id_usulan,

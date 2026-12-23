@@ -1,25 +1,20 @@
 # Layanan 24 Jam Badan Internet Von — Protocol Undying Entity.
-# Hanya Python stdlib yang dipakai daemon + runtime (Ed25519 murni
-# Python adalah backend cadangan rantai.py; pustaka cryptography
-# TIDAK dipasang di sini supaya citra tetap kecil dan membuktikan
-# jalur cadangannya bekerja — verifikasi rantai lebih lambat, itu
-# harga yang dinyatakan terbuka di README).
+# Citra memasang cryptography + requests (backend utama rantai.py
+# dan operator HTTP): validasi rantai penuh atas ribuan entri
+# selesai dalam detik, bukan menit jalur murni-Python.
 FROM python:3.12-slim
 
 WORKDIR /app
 COPY . /app
 
-# Kunci badan: paket deploy membawa benih sebagai Base64 teks
-# (paket-bangun/kunci/badan-internet.seed.b64); pulihkan menjadi
-# berkas benih mentah mode 600 hanya di dalam citra/wadah.
-# Bila benih mentah sudah ada (jalan lokal), langkah ini dilewati.
-RUN if [ ! -f paket-bangun/kunci/badan-internet.seed ] \
-      && [ -f paket-bangun/kunci/badan-internet.seed.b64 ]; then \
-      base64 -d paket-bangun/kunci/badan-internet.seed.b64 \
-        > paket-bangun/kunci/badan-internet.seed \
-      && chmod 600 paket-bangun/kunci/badan-internet.seed; \
-    fi \
+RUN pip install --no-cache-dir cryptography requests \
     && chmod +x mulai.sh
+
+# Kunci badan TIDAK pernah ada di dalam paket/citra dalam bentuk
+# apa pun (pola lama .seed.b64 terbukti membocorkan kunci lama;
+# kunci sudah dirotasi pada seq 4596). Benih disuntik saat jalan
+# lewat variabel lingkungan VON_BADAN_SEED_B64 oleh mulai.sh dan
+# ditulis mode 600 hanya di dalam wadah.
 
 ENV PORT=8080 \
     VON_INTERVAL_DETIK=60 \

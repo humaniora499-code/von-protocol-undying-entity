@@ -1,0 +1,1 @@
+Folder kunci paket sengaja kosong. Benih badan tidak pernah masuk paket; ia dipulihkan saat jalan dari secret rumah (VON_BADAN_SEED_B64 / GitHub Actions Secret) ke berkas mode 600 di folder ini.

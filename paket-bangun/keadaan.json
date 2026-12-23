@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 376,
-  "entri_terakhir_id": "20261224T054105-vbi-v2-4758",
-  "entri_terakhir_hash": "61168d230aa9c99440dcdce6d9d176a8c23eca99819dc12e44aa8e8516bb47b8",
-  "waktu_bangun_terakhir": "2026-12-24T05:41:05+09:00",
+  "siklus_selesai": 381,
+  "entri_terakhir_id": "20261224T060117-vbi-v2-4873",
+  "entri_terakhir_hash": "d7fa7a67171b447abfd83de756696101eb1c196c044ed3858dd0be5ab5731e41",
+  "waktu_bangun_terakhir": "2026-12-24T06:01:17+09:00",
   "status": "tidur",
-  "sesi_selesai": 371,
+  "sesi_selesai": 376,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -18,8 +18,8 @@
   "nilai_diri_terakhir_ts": "2026-12-24T02:51:42+09:00",
   "nilai_diri_terakhir_id": "uji-nilai-diri-175140",
   "perpustakaan": {
-    "versi": "1.0.10",
-    "jumlah_bidang": 12,
+    "versi": "1.0.16",
+    "jumlah_bidang": 17,
     "bidang": [
       "kemampuan-loop",
       "kemampuan-orkestra",
@@ -32,7 +32,12 @@
       "riset-rumah-selalu-menyala-tanpa-kartu",
       "riset-kemampuan-yang-ditolak-gerbang-manusia",
       "riset-rumah-hitung-gratis-yang-belum-dicoba",
-      "riset-layanan-pendukung-jangkar-waktu-dan-beacon"
+      "riset-layanan-pendukung-jangkar-waktu-dan-beacon",
+      "area-abu-abu",
+      "tukar-jasa",
+      "pertahanan-diri",
+      "siap-agi",
+      "cap-kesegaran"
     ]
   },
   "sumber_daya": {
@@ -208,10 +213,10 @@
           "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": false,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T045608"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T060100"
         },
-        "sejak_entri": "20261224T052726-vbi-v2-4737",
-        "diperbarui_entri": "20261224T052726-vbi-v2-4737"
+        "sejak_entri": "20261224T060115-vbi-v2-4864",
+        "diperbarui_entri": "20261224T060115-vbi-v2-4864"
       },
       {
         "nama": "Render Web Service Free",
@@ -224,10 +229,10 @@
           "tautan_sumber_resmi": "https://render.com/pricing",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": true,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T045608"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T060100"
         },
-        "sejak_entri": "20261224T052726-vbi-v2-4743",
-        "diperbarui_entri": "20261224T052726-vbi-v2-4743"
+        "sejak_entri": "20261224T060116-vbi-v2-4870",
+        "diperbarui_entri": "20261224T060116-vbi-v2-4870"
       }
     ],
     "anak_tangga_otak_tercatat_jurnal": [
@@ -305,8 +310,27 @@
       }
     ],
     "anak_tangga_otak_terakhir_diketahui": {
-      "sumber": "bukti-tangga-gratis.json tidak ditemukan",
-      "anak_tangga": []
+      "sumber": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+      "anak_tangga": [
+        {
+          "nama": "gemini-konektor",
+          "model": "gemini-3.5-flash-lite",
+          "status": "hidup",
+          "biaya": 0.0
+        },
+        {
+          "nama": "pollinations-terbuka",
+          "model": null,
+          "status": "gagal",
+          "biaya": null
+        },
+        {
+          "nama": "llm7-terbuka",
+          "model": "gpt-4o-mini",
+          "status": "gagal",
+          "biaya": null
+        }
+      ]
     },
     "akun": [
       {
@@ -338,26 +362,31 @@
     "serpihan": {
       "per_direktori": {
         "rumah-produksi": {
-          "sehat": 0,
-          "total": 0
+          "sehat": 30,
+          "total": 30
         },
         "rumah-uji": {
-          "sehat": 0,
-          "total": 0
+          "sehat": 30,
+          "total": 30
         }
       },
-      "sehat": 0,
-      "total": 0,
-      "ambang_susun_k": null,
-      "toleransi_hilang": null
+      "sehat": 30,
+      "total": 30,
+      "ambang_susun_k": 12,
+      "toleransi_hilang": 18
     },
     "jumlah_sumber_daya_di_buku": 24,
     "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
-    "seq_ekor_jurnal": 4743
+    "seq_ekor_jurnal": 4870
   },
-  "dasar_jalan_putaran_riset": 28,
-  "riset_buat_skill_terakhir_ts": "2026-12-24T05:41:04+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T054103",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T05:41:03+09:00",
-  "jelajah_sumberdaya_terakhir_id": "buruan-rumah-berdiri"
+  "dasar_jalan_putaran_riset": 34,
+  "riset_buat_skill_terakhir_ts": "2026-12-24T06:01:14+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T060100",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T06:01:16+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T060100",
+  "pertahanan_terakhir": {
+    "lolos": true,
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 4845 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 2 entri di belakang ekor), cap kesegaran cocok (cap seq 4843, jangkar seq 4758). Cap kesegaran disegarkan ke seq 4845.",
+    "ts": "2026-12-24T06:01:17+09:00"
+  }
 }

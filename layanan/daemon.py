@@ -63,8 +63,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
 import gerbang_pemilik
+import pertahanan
 import runtime_v2 as rv2
-from rantai import hash_entri, validasi_umpan, RantaiRusak
+from rantai import (hash_entri, validasi_umpan,
+                    validasi_umpan_lengkap, RantaiRusak)
 from wewenang import verifikasi_registrasi
 from backend_model import pilih_backend
 from runtime import (PAKET, JALUR_PIAGAM, JALUR_KEADAAN, JALUR_JURNAL,
@@ -173,6 +175,29 @@ class PenanganHTTP(BaseHTTPRequestHandler):
                 self._kirim_json(baca_json(JALUR_DENYUT))
             except Exception as ex:
                 self._kirim_json({"galat": f"denyut belum tersedia: {ex}"}, 503)
+        elif self.path in ("/jurnal", "/keadaan", "/antrean"):
+            # Saluran panen Wali / serah terima epoch: keadaan
+            # paket apa adanya (data yang sama terbit di repo
+            # publik badan). Hanya membaca.
+            nama = {"/jurnal": "jurnal.jsonl",
+                    "/keadaan": "keadaan.json",
+                    "/antrean": "antrean.json"}[self.path]
+            jalur = os.path.join(PAKET, nama)
+            try:
+                with open(jalur, "rb") as f:
+                    badan = f.read()
+                self.send_response(200)
+                self.send_header(
+                    "Content-Type",
+                    "application/x-ndjson; charset=utf-8"
+                    if nama.endswith(".jsonl")
+                    else "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(badan)))
+                self.end_headers()
+                self.wfile.write(badan)
+            except Exception as ex:
+                self._kirim_json(
+                    {"galat": f"{nama} belum tersedia: {ex}"}, 503)
         elif self.path == "/":
             teks = (f"{BADAN} — layanan 24 jam Protocol Undying Entity.\n"
                     f"GET /sehat — status hidup + ekor jurnal + denyut terakhir\n"
@@ -194,6 +219,19 @@ def jalankan_http():
     server.serve_forever()
 
 
+class PertahananGagal(Exception):
+    """Pemeriksaan pertahanan diri (termasuk cap kesegaran)
+    gagal saat daemon menyiapkan diri: daemon TIDAK menulis
+    jurnal dan masuk mode kehadiran berhenti-pertahanan —
+    proses dan HTTP tetap hidup, pekerjaan ditolak tercatat.
+    Inilah penegakan mekanisme paket basi: paket yang capnya
+    tertinggal dari garis terbit tidak pernah menjadi penulis."""
+
+    def __init__(self, laporan):
+        super().__init__("pemeriksaan pertahanan gagal")
+        self.laporan = laporan
+
+
 class Daemon:
     def __init__(self):
         self.piagam = baca_json(JALUR_PIAGAM)
@@ -201,18 +239,29 @@ class Daemon:
         self.wewenang = None
         self.backend = None
         self.berhenti_terkendali = None  # None | "saklar-mati" | "pencabutan"
+        self.berhenti_pertahanan = False
         self.siklus = 0
 
     # ---------- persiapan ----------
     def siapkan(self):
-        """Verifikasi awal yang sama seperti sesi v2: piagam milik
-        badan ini, rantai jurnal penuh, registrasi piagam, anggaran
-        backend. Kembalikan kunci publik genesis. Melempar ValueError
-        / RantaiRusak bila tidak sah — daemon menolak menyala."""
+        """Verifikasi awal yang sama seperti sesi v2: pemeriksaan
+        pertahanan diri penuh (rantai, piagam, kunci aktif,
+        kesegaran keadaan, CAP KESEGARAN), piagam milik badan
+        ini, registrasi piagam, anggaran backend. Penulis dibangun
+        dengan KUNCI AKTIF menurut validasi lengkap (bukan lagi
+        kunci genesis: sesudah rotasi kunci, genesis tidak
+        berwenang menandatangani entri baru). Melempar
+        PertahananGagal bila pemeriksaan pertahanan gagal;
+        ValueError / RantaiRusak bila keadaan tidak sah —
+        daemon menolak menyala sebagai penulis."""
+        laporan = pertahanan.periksa()
+        if not laporan["lolos"]:
+            raise PertahananGagal(laporan)
         if self.piagam.get("badan") != BADAN:
             raise ValueError("piagam bukan milik badan ini")
         entri = baca_jurnal()
-        kunci_publik, _ = validasi_umpan(entri, JALUR_JURNAL)
+        hasil = validasi_umpan_lengkap(entri, JALUR_JURNAL)
+        kunci_publik = hasil["kunci_genesis"]
         if self.piagam.get("versi", 0) >= 3:
             sah, rincian = verifikasi_registrasi(self.piagam, kunci_publik)
             if not sah:
@@ -226,7 +275,7 @@ class Daemon:
                 f"backend {backend.nama} berestimasi {estimasi} melampaui "
                 f"anggaran {batas}; daemon menolak menyala")
         self.backend = backend
-        self.penulis = rv2.PenulisJurnal(kunci_publik)
+        self.penulis = rv2.PenulisJurnal(hasil["kunci_aktif"])
         from wewenang import Wewenang
         self.wewenang = Wewenang(self.piagam, penulis=self.penulis,
                                   catat_log=catat_penolakan)
@@ -249,6 +298,32 @@ class Daemon:
         cfg = self.piagam.get("sesi", {})
         irama_checkpoint = int(cfg.get("irama_checkpoint_langkah", 3))
         irama_saklar = int(cfg.get("irama_periksa_saklar_langkah", 2))
+
+        # 0. PENJAGA JANGKAR (cap kesegaran, tiap siklus, sebelum
+        # tulisan jurnal apa pun): bila garis terbit sudah
+        # bergerak melewati ekor jurnal kerja daemon ini, epoch
+        # menulis sudah berpindah ke penulis lain. Daemon berhenti
+        # menulis dan parkir sebagai kehadiran berhenti-
+        # pertahanan sampai ditempatkan ulang dari potret segar;
+        # ia tidak pernah mengejar dengan menulis dari ekor basi.
+        if self.berhenti_pertahanan:
+            tulis_denyut_daemon("berhenti-pertahanan")
+            return
+        seq_j, _ket_j = pertahanan.seq_jangkar()
+        if seq_j is not None:
+            ekor = ekor_jurnal()
+            if ekor is not None and seq_j > ekor["seq"]:
+                self.berhenti_pertahanan = True
+                catat_penolakan(
+                    f"layanan 24 jam: penjaga jangkar mendeteksi "
+                    f"garis terbit seq {seq_j} melewati ekor "
+                    f"jurnal kerja seq {ekor['seq']} pada siklus "
+                    f"{self.siklus}; daemon berhenti menulis "
+                    f"(berhenti-pertahanan) dan parkir sebagai "
+                    f"kehadiran sampai ditempatkan ulang dari "
+                    f"potret segar.")
+                tulis_denyut_daemon("berhenti-pertahanan")
+                return
 
         # 1. KENDALI PEMILIK — setiap siklus, sebelum pekerjaan apa pun.
         alasan = rv2.penghenti()
@@ -390,8 +465,45 @@ class Daemon:
         rv2.simpan_json_atomik(JALUR_KEADAAN, keadaan)
 
     # ---------- gelung utama ----------
+    def _tidur_teriris(self, detik):
+        sisa = detik
+        while sisa > 0 and not BERHENTI.is_set():
+            irisan = min(0.25, sisa)
+            time.sleep(irisan)
+            sisa -= irisan
+
     def jalan(self):
-        entri = self.siapkan()
+        # Siapkan diri; pemeriksaan pertahanan yang gagal BUKAN
+        # kematian layanan: daemon parkir sebagai kehadiran
+        # berhenti-pertahanan (HTTP hidup, denyut jujur, tanpa
+        # menulis jurnal) dan mencoba menyiapkan diri lagi tiap
+        # siklus — penempatan ulang dari potret segar memulihkan
+        # tanpa campur tangan proses lain.
+        entri = None
+        while not BERHENTI.is_set():
+            try:
+                entri = self.siapkan()
+                break
+            except PertahananGagal as ex:
+                self.berhenti_pertahanan = True
+                atur_keadaan(hidup=True, status="berhenti-pertahanan",
+                             waktu_mulai=sekarang().isoformat(
+                                 timespec="seconds"))
+                catat_penolakan(
+                    "layanan 24 jam: pemeriksaan pertahanan diri "
+                    "GAGAL saat menyala; daemon parkir sebagai "
+                    "kehadiran berhenti-pertahanan (tanpa menulis "
+                    "jurnal). Temuan: " +
+                    " | ".join(ex.laporan["temuan"]))
+                tulis_denyut_daemon("berhenti-pertahanan")
+                print("[layanan-24jam] berhenti-pertahanan: "
+                      "pemeriksaan gagal; mode kehadiran.",
+                      flush=True)
+                self._tidur_teriris(INTERVAL)
+                self.berhenti_pertahanan = False
+        if entri is None:
+            atur_keadaan(hidup=False, status="berhenti-graceful")
+            return 0
         atur_keadaan(hidup=True, status="hidup",
                      waktu_mulai=sekarang().isoformat(timespec="seconds"))
         alasan_awal = rv2.penghenti()

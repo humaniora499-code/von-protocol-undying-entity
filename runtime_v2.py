@@ -34,7 +34,9 @@
 # 5 anggaran terlampaui; 3 rantai rusak; 2 piagam/keadaan/antrean
 # tidak sah (termasuk registrasi piagam v3 tidak sah); 8 kunci sesi
 # dipegang sesi lain yang sedang berjalan (anti dua penulis —
-# insiden cabang seq 741, 24 Des 2026).
+# insiden cabang seq 741, 24 Des 2026); 9 pemeriksaan pertahanan
+# diri gagal saat bangun (sesi berhenti aman sesudah menulis entri
+# jurnal "pertahanan-berhenti", tanpa mengerjakan langkah apa pun).
 import base64, json, os, sys, time
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
@@ -50,6 +52,7 @@ import sumberdaya
 import perbaikan
 import perpustakaan
 import dasar_jalan
+import pertahanan
 
 # GELUNG PEROLEHAN KEMAMPUAN (pasal Tangan Internet): modulnya
 # tinggal di folder tangan-internet/modul di samping runtime ini.
@@ -431,6 +434,14 @@ def sesi(nama_backend=None):
             print(pesan)
             return 2
 
+    # 2c. PENULIS + WEWENANG dibangun lebih awal dari v2 lama:
+    # pemeriksaan pertahanan diri (langkah 4a) membutuhkan penulis
+    # yang sah untuk mencatat kegagalannya sebagai entri jurnal
+    # SEBELUM pekerjaan apa pun dikerjakan. PenulisJurnal sendiri
+    # menegakkan kecocokan benih dengan kunci aktif rantai.
+    penulis = PenulisJurnal(kunci_aktif)
+    wewenang = Wewenang(piagam, penulis=penulis, catat_log=catat_penolakan)
+
     # 3. ANGGARAN: backend dipilih dan ditegakkan sebelum sesi mulai.
     backend = pilih_backend(nama_backend or piagam.get("backend_bawaan"))
     batas_biaya = float(piagam["anggaran"]["batas_per_siklus"])
@@ -445,6 +456,63 @@ def sesi(nama_backend=None):
     # 4. KEADAAN + ANTREAN, lalu entri sesi-mulai.
     keadaan = baca_json(JALUR_KEADAAN)
     antrean = baca_antrean()
+
+    # 4a. PEMERIKSAAN PERTAHANAN DIRI (bidang perpustakaan
+    # "pertahanan-diri", ditanam 24 Des 2026): periksa dulu,
+    # bekerja kemudian. Modul pertahanan memeriksa rantai, hash
+    # piagam + registrasi, sidik jari kunci aktif, dan kesegaran
+    # keadaan repo. GAGAL = sesi berhenti aman: temuan ditulis
+    # sebagai entri jurnal "pertahanan-berhenti", keadaan ditandai
+    # berhenti-pertahanan, dan TIDAK ada langkah tugas yang
+    # dikerjakan. Ketidakcocokan tidak pernah dilanjutkan diam-diam.
+    laporan_pertahanan = pertahanan.periksa()
+    if not laporan_pertahanan["lolos"]:
+        penulis.tulis(
+            "pertahanan-berhenti",
+            "Sesi menolak bekerja: pemeriksaan pertahanan diri "
+            "GAGAL saat bangun. " +
+            pertahanan.ringkas_teks(laporan_pertahanan) +
+            " Laporan terstruktur: " +
+            json.dumps(laporan_pertahanan, ensure_ascii=False) +
+            " Sikap wajib bidang pertahanan-diri: berhenti "
+            "menulis pekerjaan, karantina keadaan mencurigakan, "
+            "eskalasi ke Von Prime lewat kotak surat atau ke "
+            "pemilik lewat jalur Reddit; tidak ada pembalasan.")
+        keadaan["status"] = "berhenti-pertahanan"
+        keadaan["pertahanan_terakhir"] = {
+            "lolos": False,
+            "temuan": laporan_pertahanan["temuan"],
+            "ts": sekarang().isoformat(timespec="seconds"),
+        }
+        keadaan.pop("sesi_aktif", None)
+        simpan_json_atomik(JALUR_KEADAAN, keadaan)
+        sesi_ke_gagal = int(keadaan.get("sesi_selesai", 0)) + 1
+        tulis_denyut(f"sesi-{sesi_ke_gagal}", "berhenti-pertahanan",
+                     None, 0, 0)
+        penulis.tutup()
+        pesan = catat_penolakan(
+            "pemeriksaan pertahanan diri GAGAL saat bangun; sesi "
+            "berhenti aman (kode 9) sesudah entri jurnal "
+            "pertahanan-berhenti; tidak ada langkah dikerjakan. "
+            "Temuan: " + " | ".join(laporan_pertahanan["temuan"]))
+        print(pesan)
+        return 9
+    teks_pertahanan = pertahanan.ringkas_teks(laporan_pertahanan)
+    # CAP KESEGARAN DISEGARKAN sesudah pemeriksaan lolos (hukum
+    # urutan bidang cap-kesegaran: menyegarkan sebelum memeriksa
+    # akan menutupi kebasian). Cap sumber yang hidup bergerak
+    # bersama ekornya; cap paket beku tidak pernah tersentuh
+    # sesi lain. Kegagalan menyegarkan dicatat, bukan fatal:
+    # pemeriksaan berikutnya menilai cap apa adanya.
+    try:
+        cap_baru = pertahanan.segarkan_cap()
+        teks_pertahanan += (
+            f" Cap kesegaran disegarkan ke seq "
+            f"{cap_baru['seq_ekor_sumber']}.")
+    except Exception as ex:
+        teks_pertahanan += (
+            f" Penyegaran cap kesegaran gagal dicatat: {ex!r}.")
+
     # TUGAS BERDIRI NILAI-DIRI (piagam v8, pasal Perbaikan Diri
     # Berkelanjutan): penilaian diri berkala adalah kewajiban
     # berdiri, bukan menunggu perintah. Bila siklus terakhir lebih
@@ -467,11 +535,11 @@ def sesi(nama_backend=None):
         simpan_json_atomik(JALUR_KEADAAN, keadaan)
     sesi_ke = int(keadaan.get("sesi_selesai", 0)) + 1
     sesi_id = f"sesi-{sesi_ke}"
-    penulis = PenulisJurnal(kunci_aktif)
-    # Pemeriksa Wewenang Berdiri v3 untuk seluruh sesi ini: setiap
-    # perbuatan diklasifikasikan SEBELUM dilakukan (A jalan langsung,
-    # B jalan + entri laporan-wewenang, C diblokir + entri wewenang-tolak).
-    wewenang = Wewenang(piagam, penulis=penulis, catat_log=catat_penolakan)
+    # Penulis + Pemeriksa Wewenang Berdiri v3 dibangun di langkah
+    # 2c (sebelum pemeriksaan pertahanan diri): setiap perbuatan
+    # diklasifikasikan SEBELUM dilakukan (A jalan langsung,
+    # B jalan + entri laporan-wewenang, C diblokir + entri
+    # wewenang-tolak).
     menunggu = [t for t in antrean["tugas"] if t["status"] in ("menunggu", "berjalan")]
     ringkas_antrean = "; ".join(
         f"{t['id']} dari langkah {t['langkah_selesai'] + 1}/{t['langkah_total']}"
@@ -511,6 +579,7 @@ def sesi(nama_backend=None):
                   f"sampai seq {entri[-1]['seq']}. Antrean: {ringkas_antrean}. "
                   f"Batas sesi: {batas_langkah} langkah / {batas_detik} detik; "
                   f"checkpoint tiap {irama_checkpoint} langkah. "
+                  f"{teks_pertahanan} "
                   f"{teks_pustaka} "
                   f"Catatan backend: {hasil_awal['teks']}")
     keadaan["perpustakaan"] = info_pustaka
@@ -798,6 +867,11 @@ def sesi(nama_backend=None):
     keadaan["entri_terakhir_id"] = entri[-1]["id"]
     keadaan["entri_terakhir_hash"] = hash_entri(entri[-1])
     keadaan["waktu_bangun_terakhir"] = entri[-1]["ts"]
+    keadaan["pertahanan_terakhir"] = {
+        "lolos": True,
+        "ringkasan": teks_pertahanan,
+        "ts": entri[-1]["ts"],
+    }
     keadaan["status"] = "tidur"
     keadaan.pop("sesi_aktif", None)
     simpan_json_atomik(JALUR_KEADAAN, keadaan)

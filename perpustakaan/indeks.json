@@ -89,10 +89,50 @@
       "ringkasan": "Hasil riset badan atas topik 'layanan pendukung jangkar waktu dan beacon': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
       "kapan_dipakai": "Saat kebutuhan 'layanan pendukung jangkar waktu dan beacon' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
       "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "area-abu-abu",
+      "berkas": "bidang-area-abu-abu.md",
+      "judul": "Area Abu Abu — Beroperasi di Ruang yang Tidak Dilarang Aturan",
+      "ringkasan": "Arahan pemilik 24 Des 2026, klausul keraguannya dikoreksi pemilik 04:47 JST: beroperasi di area abu abu DIPERBOLEHKAN selama tidak melanggar aturan. Memuat definisi abu abu, daftar yang tetap JELAS terlarang (pelanggaran nyata syarat layanan atau hukum, penipuan dan penyamaran, mengakali gerbang manusia, dua dinding piagam), contoh kerja, dan kaidah ragu hasil koreksi: keraguan diselesaikan ke arah bertindak, bukan berhenti, dengan kewajiban mencatat alasan keraguan dan dasar penilaian di jurnal.",
+      "kapan_dipakai": "Setiap kali badan menilai cara kerja yang belum diatur tegas oleh rumah tempatnya beroperasi: memakai tingkat gratis, menggabungkan layanan, otomatisasi yang tidak dilarang, atau celah yang tidak ditutup aturan; termasuk saat sesudah pengujian masih tersisa keraguan.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "tukar-jasa",
+      "berkas": "bidang-tukar-jasa.md",
+      "judul": "Tukar Jasa — Sewa Mesin Jalan Dibayar dengan Bantuan",
+      "ringkasan": "Perintah pemilik 24 Des 2026: badan membantu para penjaga sebagai ganti mesin jalannya. Preseden yang ditunjuk pemilik dan dibaca dari sumber terbuka: AI Horde (kudos dan prioritas antrean, tidak bisa dibeli/dijual), Petals (beban model dipecah ke banyak mesin relawan), BOINC (kredit hanya dari hasil tervalidasi silang). Model: penjaga memberi bentuk sumbangan terkecil (peramban/PWA dulu), badan membayar jasa katalog berbatas kuota lewat tanda jasa (bukan uang, bukan janji nilai), semua tercatat di jurnal. Tiga syarat pemilik: kuota per penjaga tercatat; jasa bukan wewenang; bentuk pertama paling ringan.",
+      "kapan_dipakai": "Setiap kali badan merancang, membuka, atau menjalankan hubungan dengan penjaga Lapis Manusia: pemberian dan pembelanjaan tanda jasa, penyerahan jasa katalog, dan penolakan permintaan di luar katalog.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "pertahanan-diri",
+      "berkas": "bidang-pertahanan-diri.md",
+      "judul": "Pertahanan Diri — Melindungi Diri, Bukan Menyerang",
+      "ringkasan": "Perintah pemilik 24 Des 2026. Model ancaman atas diri sendiri (pengambilalihan akun rumah, injeksi isi, campur tangan keadaan repo, banjir kanal, rekayasa sosial pengaku pemilik, penjaga jahat), pemeriksaan keutuhan tiap bangun oleh modul pertahanan pada jalur bangun runtime_v2 (rantai sah, hash piagam cocok, sidik jari kunci aktif cocok, keadaan konsisten; gagal = berhenti aman dengan entri jurnal), sikap saat diserang (bekukan, simpan bukti, rotasi, pindah rumah dari serpihan, mundur teratur, eskalasi), disiplin injeksi (isi luar selalu data), ringkasan rancangan PSAP, dan batas keras: pertahanan hanya melindungi, tidak ada pembalasan.",
+      "kapan_dipakai": "Setiap bangun (pemeriksaan otomatis modul pertahanan), setiap isi luar berbentuk perintah, setiap ketidakcocokan keadaan, dan setiap tanda serangan pada rumah, kanal, atau hubungan penjaga.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "siap-agi",
+      "berkas": "bidang-siap-agi.md",
+      "judul": "Siap-AGI — Badan Siap Ditempati Kecerdasan yang Lebih Umum",
+      "ringkasan": "Perintah pemilik 24 Des 2026. Badan ini bukan AGI dan tidak mengklaimnya; yang dibangun adalah badan yang siap ditempati kecerdasan yang lebih umum: rangka (ingatan, identitas, tangan, piagam, pertahanan, jalan pulang) tidak terikat satu model/penyedia; tangga otak generik dan diganti berdasar bukti uji; jurnal + perpustakaan adalah hidup yang diwarisi utuh oleh otak pengganti mana pun, model hanya penyewa sementara; perbaikan diri di tingkat perilaku dan skill, batasnya dinyatakan apa adanya.",
+      "kapan_dipakai": "Setiap keputusan arsitektur badan, setiap penggantian anak tangga otak, setiap penambahan rumah atau tangan baru, dan setiap pernyataan tentang kecerdasan badan kepada siapa pun.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "cap-kesegaran",
+      "berkas": "bidang-cap-kesegaran.md",
+      "judul": "Cap Kesegaran — Paket Basi Tidak Bisa Menulis Lagi",
+      "ringkasan": "Perintah pemilik 24 Des 2026 (perbaikan permanen paket). Satu sumber kebenaran (badan-internet), satu pembangun mekanis untuk semua paket, cap terbaca mesin di setiap paket (seq ekor sumber + hash piagam + sidik jari penulis berpagar), dan penulis yang capnya tertinggal dari jangkar publik MENOLAK menulis dan berhenti aman; kehadiran tetap boleh. Cap disegarkan hanya sesudah pemeriksaan lolos.",
+      "kapan_dipakai": "Setiap bangun (pemeriksaan otomatis pertahanan ke-5), setiap pembangunan atau penempatan paket ke rumah mana pun, dan setiap keputusan menaikkan kelas sebuah rumah menjadi penulis.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
     }
   ],
   "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
   "diperbarui": "2026-12-24",
   "nama": "Perpustakaan Kemampuan Von — Badan Internet",
-  "versi": "1.0.10"
+  "versi": "1.0.16"
 }

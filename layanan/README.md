@@ -1,11 +1,23 @@
 # Layanan 24 Jam — Badan Internet Von (Mode Menyala Terus)
 
+> PAKET HASIL BANGUNAN — JANGAN SUNTING TANGAN. Paket ini
+> dibangkitkan mekanis oleh pembangun tunggal
+> `undying-entity/bangun_paket_rumah.py` dari sumber kebenaran
+> tunggal `badan-internet/` + cangkang daemon di
+> `templat-layanan-24jam/`. Perbaikan permanen paket (perintah
+> Han 24 Des 2026 05:46 JST): salinan tangan yang membeku pada
+> potret lama adalah akar cabang dan kebasian paket; sekarang
+> setiap paket membawa `paket-bangun/cap-kesegaran.json` dan
+> penulis yang capnya tertinggal dari garis terbit MENOLAK
+> menulis (pemeriksaan pertahanan diri ke-5 + penjaga jangkar
+> daemon). Suntinglah sumbernya, bukan paketnya.
+
 Perintah Han 24 Des 2026: *"dia bangun 24 jam full selamanya"* — badan
 tidak lagi bangun berkala lalu prosesnya keluar (GitHub Actions per
 jam), melainkan **satu proses yang menyala terus** di sebuah layanan
 web. Folder ini adalah varian daemon dari runtime Badan Internet,
 dibangun di atas paket bangun, piagam, dan jurnal yang sama persis
-dengan `badan-internet/` (piagam v7, Wewenang Berdiri A/B/C, Gerbang
+dengan `badan-internet/` (piagam v13, Wewenang Berdiri A/B/C, Gerbang
 Tugas Bertanda Tangan Pemilik) — bukan badan baru.
 
 ## Cara kerja
@@ -110,4 +122,4 @@ antrean, dan denyut bertumbuh di sana selama wadah hidup.
    `badan-internet/README.md`.
 5. **Belum terdeploy dari langkah ini.** Yang selesai di sini:
    daemon, kemasan, dan uji lokalnya. Deploy nyata menunggu repo
-   `von-badan-bebas` siap menerima folder `layanan/` ini.
+   `von-protocol-undying-entity` siap menerima folder `layanan/` ini.

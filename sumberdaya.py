@@ -87,7 +87,7 @@ CALON_AWAL = [
      "operator": "GitHub",
      "aksi": "tercatat",
      "status_tercatat": "terdaftar-rumah-kedua",
-     "catatan": ("Repo publik humaniora499-code/von-badan-bebas, "
+     "catatan": ("Repo publik humaniora499-code/von-protocol-undying-entity, "
                  "jadwal bangun berkala (Actions). Status dari "
                  "dokumen deploy rumah; lari dan perbaikan berjalan "
                  "di meja deploy.")},

@@ -14,6 +14,14 @@
 #     perpustakaan", perbuatan target "terapkan-perbaikan-
 #     reversibel"): tertulis sebagai berkas bidang + terindeks di
 #     indeks.json, BUKAN mengubah piagam.
+#   - Merevisi isi bidang yang SUDAH ada juga perbaikan Kelas B
+#     lewat jalur yang sama (jenis "revisi-kemampuan-
+#     perpustakaan"): berkas bidang ditulis ulang secara atomik,
+#     entri indeks (ringkasan/kapan_dipakai) diperbarui, versi
+#     indeks naik; isi lama dikembalikan ke pemanggil supaya jalur
+#     terapan bisa mencatatnya dan penarikan kembali bisa
+#     memulihkannya persis. Revisi TIDAK mengubah sejarah jurnal:
+#     ia hanya mengubah berkas pengetahuan metode saat ini.
 #   - Menarik kembali penambahan menghapus berkas bidang dan entri
 #     indeksnya (fungsi hapus_kemampuan di sini, dipanggil jalur
 #     penarikan modul perbaikan).
@@ -165,6 +173,61 @@ def tambah_kemampuan(id_bidang, judul, ringkasan, kapan_dipakai, isi_md):
             "versi_sebelum": versi_sebelum,
             "versi_sesudah": ulang["versi"],
             "jumlah_bidang": len(ulang["bidang"])}
+
+
+def revisi_kemampuan(id_bidang, isi_md_baru, ringkasan_baru=None,
+                     kapan_dipakai_baru=None):
+    """Revisi isi bidang yang sudah ada + perbarui entri indeksnya
+    (versi patch naik). Kembalikan {id, berkas, versi_sebelum,
+    versi_sesudah, jumlah_bidang, isi_sebelum}. Isi lama
+    dikembalikan supaya pemanggil (jalur terapan modul perbaikan)
+    bisa mencatatnya di jurnal dan penarikan kembali bisa
+    memulihkannya persis. Menolak bidang yang tidak ada dan isi
+    yang melanggar penjaga."""
+    _periksa_isi(isi_md_baru)
+    _periksa_isi(" ".join([ringkasan_baru or "",
+                           kapan_dipakai_baru or ""]))
+    indeks = muat_indeks()
+    target = [b for b in indeks["bidang"] if b["id"] == id_bidang]
+    if not target:
+        raise PerpustakaanRusak(
+            f"bidang {id_bidang} tidak ada di indeks; revisi "
+            "mensyaratkan bidang yang sudah ada")
+    berkas = target[0]["berkas"]
+    jalur = os.path.join(FOLDER, berkas)
+    with open(jalur, encoding="utf-8") as f:
+        isi_sebelum = f.read()
+    versi_sebelum = indeks.get("versi", "?")
+    tmp = jalur + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(isi_md_baru if isi_md_baru.endswith("\n")
+                else isi_md_baru + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, jalur)
+    for b in indeks["bidang"]:
+        if b["id"] == id_bidang:
+            if ringkasan_baru is not None:
+                b["ringkasan"] = ringkasan_baru
+            if kapan_dipakai_baru is not None:
+                b["kapan_dipakai"] = kapan_dipakai_baru
+    indeks["versi"] = _versi_patch_naik(versi_sebelum)
+    _simpan_atomik(JALUR_INDEKS, indeks)
+    # Uji sesudah di dalam modul: indeks termuat ulang harus sah,
+    # dan isi bidang yang terbaca harus persis isi baru.
+    ulang = muat_indeks()
+    terbaca = baca_bidang(id_bidang)
+    harapan = (isi_md_baru if isi_md_baru.endswith("\n")
+               else isi_md_baru + "\n")
+    if terbaca != harapan:
+        raise PerpustakaanRusak(
+            "isi bidang hasil revisi tidak terbaca persis pada "
+            "muat ulang indeks")
+    return {"id": id_bidang, "berkas": berkas,
+            "versi_sebelum": versi_sebelum,
+            "versi_sesudah": ulang["versi"],
+            "jumlah_bidang": len(ulang["bidang"]),
+            "isi_sebelum": isi_sebelum}
 
 
 def hapus_kemampuan(id_bidang):

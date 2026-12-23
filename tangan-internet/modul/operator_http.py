@@ -16,16 +16,33 @@
 # tambahan (mis. Authorization) disuntik pemanggil per permintaan
 # dan tidak pernah disimpan selain yang pemanggil simpan sendiri ke
 # berkas rahasia.
-import json, os, sys
-from http.cookiejar import Cookie
+#
+# Mesin sesi: paket `requests` bila tersedia; bila TIDAK tersedia
+# (runner GitHub Actions hanya memasang cryptography — Sesi 369
+# membuktikan 10 tugas kemampuan gugur hanya karena ini), sesi
+# berjalan di atas urllib STDLIB dengan permukaan yang setara
+# persis untuk fungsi yang dipakai operator lain: sesi berkepala
+# tetap, cookie persisten (CookieJar yang sama), otorisasi dasar
+# lewat kepala sesi, dan objek respons berwajah requests
+# (.status_code/.url/.text/.json()). Pilihan mesin tercatat di
+# MESIN_AKTIF dan SesiHTTP.mesin supaya laporan tidak pernah
+# menyembunyikan mesin mana yang benar-benar bekerja.
+import json, os, sys, urllib.error, urllib.parse, urllib.request
+from http.cookiejar import Cookie, CookieJar
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rahasia
 
 try:
     import requests
-except ImportError:  # lingkungan lokal tangan-internet tanpa requests
+except ImportError:  # lingkungan tanpa requests -> mesin urllib
     requests = None
+
+MESIN_AKTIF = "requests" if requests is not None else "urllib-stdlib"
+
+# Di _SesiUrllib.request parameter bernama `json` menaungi modul
+# json; modulnya disimpan sekali di sini untuk dipakai badan itu.
+json_module = json
 
 AGEN_PENGGUNA = ("VonBadanInternet/1.0 (Tangan Internet; "
                  "akun milik badan sendiri)")
@@ -35,15 +52,114 @@ class OperatorHTTPGalat(Exception):
     pass
 
 
+class _ResponsUrllib:
+    """Respons urllib berwajah requests: .status_code, .url,
+    .headers (dict), .content (bytes), .text, .json()."""
+
+    def __init__(self, status, url, kepala, isi_bytes):
+        self.status_code = status
+        self.url = url
+        self.headers = dict(kepala or {})
+        self.content = isi_bytes or b""
+
+    @property
+    def text(self):
+        tipe = ""
+        for k, v in self.headers.items():
+            if k.lower() == "content-type":
+                tipe = v
+                break
+        charset = "utf-8"
+        for potong in tipe.split(";"):
+            potong = potong.strip()
+            if potong.lower().startswith("charset="):
+                charset = potong.split("=", 1)[1].strip() or "utf-8"
+        try:
+            return self.content.decode(charset, "replace")
+        except (LookupError, UnicodeError):
+            return self.content.decode("utf-8", "replace")
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class _SesiUrllib:
+    """Pengganti stdlib untuk subset requests.Session yang dipakai
+    rumah ini: .headers (dict yang bisa di-update, termasuk oleh
+    pasang_otorisasi_dasar), .cookies (CookieJar asli — set_cookie
+    dan iterasi berjalan sama seperti di requests), .request() dan
+    .get()/.post(). Pengalihan diikuti; status galat HTTP (4xx/5xx)
+    dikembalikan sebagai respons, BUKAN dilempar — sama seperti
+    requests bawaan. Galat angkutan (DNS/koneksi) menjadi
+    OperatorHTTPGalat, sejajar requests.ConnectionError."""
+
+    def __init__(self):
+        self.headers = {}
+        self.cookies = CookieJar()
+        self._pembuka = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(self.cookies))
+
+    def request(self, metode, url, headers=None, data=None,
+                json=None, params=None, timeout=30):
+        if params:
+            pisah = urllib.parse.urlsplit(url)
+            tambahan = urllib.parse.urlencode(params, doseq=True)
+            kueri_baru = (pisah.query + "&" + tambahan
+                          if pisah.query else tambahan)
+            url = urllib.parse.urlunsplit(
+                (pisah.scheme, pisah.netloc, pisah.path,
+                 kueri_baru, pisah.fragment))
+        badan = None
+        kepala = dict(self.headers)
+        if json is not None:
+            badan = json_module.dumps(
+                json, ensure_ascii=False).encode("utf-8")
+            kepala.setdefault("Content-Type", "application/json")
+        elif isinstance(data, dict):
+            badan = urllib.parse.urlencode(
+                data, doseq=True).encode("utf-8")
+            kepala.setdefault(
+                "Content-Type", "application/x-www-form-urlencoded")
+        elif isinstance(data, str):
+            badan = data.encode("utf-8")
+        elif data is not None:
+            badan = bytes(data)
+        if headers:
+            kepala.update(headers)
+        req = urllib.request.Request(
+            url, data=badan, headers=kepala,
+            method=(metode or "GET").upper())
+        try:
+            with self._pembuka.open(req, timeout=timeout) as r:
+                return _ResponsUrllib(
+                    r.status, r.geturl(), r.headers.items(),
+                    r.read())
+        except urllib.error.HTTPError as e:
+            return _ResponsUrllib(
+                e.code, e.geturl(),
+                e.headers.items() if e.headers else [],
+                e.read() or b"")
+        except urllib.error.URLError as e:
+            raise OperatorHTTPGalat(
+                f"urllib gagal mengangkut {metode} {url}: {e.reason}")
+
+    def get(self, url, **kw):
+        return self.request("GET", url, **kw)
+
+    def post(self, url, **kw):
+        return self.request("POST", url, **kw)
+
+
 class SesiHTTP:
     """Satu sesi HTTP berkepala tetap + cookie persisten rahasia."""
 
     def __init__(self, nama_sesi="utama"):
-        if requests is None:
-            raise OperatorHTTPGalat(
-                "paket requests tidak tersedia di lingkungan ini")
         self.nama = nama_sesi
-        self.sesi = requests.Session()
+        self.mesin = MESIN_AKTIF
+        if requests is not None:
+            self.sesi = requests.Session()
+        else:
+            self.sesi = _SesiUrllib()
         self.sesi.headers.update({"User-Agent": AGEN_PENGGUNA})
         self._muat_cookie()
 

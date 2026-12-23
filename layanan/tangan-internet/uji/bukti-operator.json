@@ -42,7 +42,7 @@
           "/home/hatch/.cache/ms-playwright/chromium-1255"
         ]
       },
-      "url_akhir": "http://127.0.0.1:40931/dasbor",
+      "url_akhir": "http://127.0.0.1:44845/dasbor",
       "teks_dasbor": "Selamat datang di dasbor. Sesi Anda aktif.",
       "profil_persisten_langsung_dasbor": true,
       "verifikasi_lewat_peramban": true,
@@ -50,5 +50,5 @@
     }
   },
   "lolos_semua": true,
-  "folder_rahasia_uji": "/tmp/rahasia-uji-tangan-kpzy14gp"
+  "folder_rahasia_uji": "/tmp/rahasia-uji-tangan-9xum92i9"
 }
