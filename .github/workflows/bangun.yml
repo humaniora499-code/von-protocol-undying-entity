@@ -24,14 +24,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install cryptography
-      - name: Restore body key (base64 in repo -> raw seed file, mode 600)
+      - name: Restore body key (GitHub Secret -> raw seed file, mode 600, runner only)
+        env:
+          VON_BADAN_SEED_B64: ${{ secrets.VON_BADAN_SEED_B64 }}
         run: |
-          base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed
+          if [ -z "$VON_BADAN_SEED_B64" ]; then
+            echo "Secret VON_BADAN_SEED_B64 belum terpasang; sesi dibatalkan."
+            exit 1
+          fi
+          mkdir -p paket-bangun/kunci
+          printf '%s' "$VON_BADAN_SEED_B64" | base64 -d > paket-bangun/kunci/badan-internet.seed
           chmod 600 paket-bangun/kunci/badan-internet.seed
       - name: Run one work session (backend tangga-gratis)
         run: |
           echo "VON_RUN_ENV=github-actions" >> "$GITHUB_ENV"
           python3 runtime_v2.py --backend tangga-gratis
+      - name: Remove body key before commit-back
+        if: always()
+        run: rm -f paket-bangun/kunci/badan-internet.seed
       - name: Commit session results back
         run: |
           rm -f paket-bangun/kunci/badan-internet.seed
