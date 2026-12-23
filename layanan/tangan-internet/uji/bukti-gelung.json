@@ -1,0 +1,87 @@
+{
+  "uji": "gelung-cari-kemampuan-dan-piagam-v10",
+  "fase": {
+    "A_piagam_v10": {
+      "lolos": true,
+      "keluaran_alat": {
+        "versi_piagam": 10,
+        "registrasi_sah": true,
+        "hash_piagam": "a31cd96d7dfd2eedafb84e860cc4a8eda95ba550340502ec5ba26f4b452d204d",
+        "perbuatan_B_baru": [
+          "operasi-internet-akun-sendiri",
+          "cari-kemampuan",
+          "susun-alat-kemampuan",
+          "uji-alat-kemampuan"
+        ],
+        "perbuatan_C_baru": [
+          "akali-gerbang-manusia"
+        ]
+      },
+      "verifikasi": {
+        "sah": true,
+        "versi": 10,
+        "kelas": {
+          "operasi-internet-akun-sendiri": "B",
+          "cari-kemampuan": "B",
+          "susun-alat-kemampuan": "B",
+          "uji-alat-kemampuan": "B",
+          "akali-gerbang-manusia": "C",
+          "daftar-akun": "B"
+        }
+      },
+      "ekor_keluaran": "rasi_sah\": true,\n  \"hash_piagam\": \"a31cd96d7dfd2eedafb84e860cc4a8eda95ba550340502ec5ba26f4b452d204d\",\n  \"perbuatan_B_baru\": [\n    \"operasi-internet-akun-sendiri\",\n    \"cari-kemampuan\",\n    \"susun-alat-kemampuan\",\n    \"uji-alat-kemampuan\"\n  ],\n  \"perbuatan_C_baru\": [\n    \"akali-gerbang-manusia\"\n  ]\n}"
+    },
+    "B_gelung_penuh": {
+      "lolos": true,
+      "kode_keluar_sesi": 0,
+      "status_tugas": "selesai",
+      "status_langkah": [
+        "jalan",
+        "jalan",
+        "jalan",
+        "diterapkan"
+      ],
+      "alat_lahir": true,
+      "bidang_perpustakaan_salinan": [
+        "kemampuan-loop",
+        "kemampuan-orkestra",
+        "kemampuan-genesis",
+        "perbaiki-diri-detail",
+        "tambang-sumberdaya-wali",
+        "kejujuran-bukti",
+        "tangan-uji-status"
+      ],
+      "rantai_salinan": {
+        "sah": true,
+        "ekor": 2152,
+        "jumlah": 2153
+      }
+    },
+    "C_gerbang_manusia": {
+      "lolos": true,
+      "status_langkah_1": "berhenti-gerbang-manusia",
+      "jumlah_entri_butuh_manusia": 1,
+      "alat_gerbang_tidak_lahir": true
+    },
+    "C2_akali_gerbang_diblokir": {
+      "lolos": true,
+      "hasil_periksa": {
+        "perbuatan": "akali-gerbang-manusia",
+        "kelas": "C",
+        "diizinkan": false,
+        "alasan": "perbuatan kelas C DIBLOKIR oleh Wewenang Berdiri v10: akali-gerbang-manusia. uji penolakan Perbuatan kelas C tidak pernah jalan sendiri; menunggu izin pemilik (Han)."
+      }
+    },
+    "D_status_wewenang_v10": {
+      "lolos": true,
+      "versi_piagam": 10,
+      "registrasi_sah": true
+    }
+  },
+  "awalan_sah_jurnal": {
+    "dipakai": 2135,
+    "terpotong_dari_ekor": 6
+  },
+  "jurnal_asli_tidak_tersentuh": true,
+  "lolos_semua": true
+}

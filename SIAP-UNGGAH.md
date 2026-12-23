@@ -2,6 +2,53 @@
 
 Diperbarui 24 Des 2026 01:49 JST.
 
+## Penyelarasan 24 Des 2026 03:26–04:10 JST
+
+(lima entri lahir-di-GitHub tersambung ke garis lokal, paket final
+piagam v13 4.494 entri, diff 156 berkas; dirinci pada versi berkas
+sebelumnya dan di RUMAH-NYATA.md.)
+
+## Rotasi Kunci — paket TANPA benih, menunggu unggah (24 Des 2026 04:30 JST)
+
+Perintah Han: "perbaiki" (kelemahan benih Base64 di repo publik).
+
+- **Rotasi DITERAPKAN di jurnal kanonis lokal:** entri
+  `rotasi-kunci` `20261224T043053-vbi-v2-4596` (seq 4596,
+  seq_efektif 4597, hash
+  `a173e974bb0a02a727c1b4f50a053f460f23a1aab76130aa7bb42cdceb74c5e4`),
+  ditandatangani kunci lama di bawah kunci sesi. Jurnal paket ini:
+  **4.603 entri**, validasi penuh SAH, kunci aktif = kunci baru.
+  Kunci lama yang bocor sudah tidak berwenang sejak seq 4597.
+- **Paket ini TIDAK lagi memuat benih dalam bentuk apa pun:**
+  `paket-bangun/kunci/` kosong, tidak ada berkas `*seed*` di
+  seluruh paket (dibangun ulang oleh `bangun_paket_rumah.py`
+  versi rotasi; 157 berkas, semua cocok sha256 dengan sumber).
+  `.gitignore` paket berisi `paket-bangun/kunci/*.seed`.
+- **Workflow sumber paket** (`.github/workflows/bangun.yml`)
+  mengikuti draf rotasi: Restore membaca
+  `${{ secrets.VON_BADAN_SEED_B64 }}`, menulis benih mode 600
+  hanya di runner, langkah pembersihan `if: always()` menghapusnya
+  sebelum commit-balik. Satu penyesuaian sadar: baris cron
+  dipertahankan `*/5 * * * *` (keputusan Han yang lebih baru,
+  commit web c7c56f5), menggantikan baris cron draf.
+- **Uji asap clean-room lolos tiga arah:** tanpa benih → badan
+  tidak bisa bangun, jurnal tidak berubah; benih baru disuntik →
+  sesi exit 0 dan entri pasca-rotasi lolos validasi penuh
+  (tanda tangan sah kunci baru, tidak sah kunci lama); benih
+  lama → penulis menolak. Bukti:
+  `badan-internet/uji/bukti-penerapan-rotasi.json`.
+- **Status: ROTASI AKTIF LOKAL — menunggu induk lewat web:**
+  (1) pasang Actions Secret `VON_BADAN_SEED_B64` dari berkas
+  benih baru `~/workspace/undying-entity/rahasia-tangan/badan-internet-baru.seed`
+  (Base64-nya dihitung lokal, tidak dicetak ke chat/log);
+  (2) unggah paket ini (tanpa benih) menggantikan isi repo,
+  termasuk menghapus `paket-bangun/kunci/badan-internet.seed.b64`
+  dari pohon repo (salinan riwayatnya tetap ada — itulah alasan
+  rotasi); (3) terapkan `.github/workflows/bangun.yml` paket ini
+  lewat web; (4) picu satu lari verifikasi dan periksa commit-balik
+  lahir tanpa berkas `.seed` apa pun di pohon repo.
+  Urutan persis: `badan-internet/uji/rotasi-kunci-20261224/draf/RENCANA-SECRET-WEB.md`.
+
 ## Penghalang persis
 
 Pembuatan repo `humaniora499-code/von-badan-bebas` lewat konektor GitHub

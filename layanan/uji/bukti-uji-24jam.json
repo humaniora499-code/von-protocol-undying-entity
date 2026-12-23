@@ -1,0 +1,66 @@
+{
+  "entri_awal": 656,
+  "port": 39297,
+  "sehat_proses_pertama": {
+    "kode_http": 200,
+    "hidup": true,
+    "versi_piagam": 7,
+    "mode": "layanan-24jam",
+    "ekor_seq": 657,
+    "denyut_terakhir_ada": true
+  },
+  "proses_pertama": {
+    "langkah_tercatat_saat_bunuh": 4,
+    "indeks_hasil_saat_bunuh": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "siklus_daemon_tercatat": 1,
+    "status_denyut": "bekerja",
+    "mode_denyut": "layanan-24jam"
+  },
+  "dibunuh_dengan": "SIGKILL",
+  "sesudah_bunuh": {
+    "langkah_selesai": 4,
+    "jumlah_hasil": 4,
+    "konsisten": true,
+    "status_tugas": "berjalan",
+    "entri_jurnal": 658
+  },
+  "proses_kedua": {
+    "jumlah_entri_layanan_mulai_baru": 2,
+    "titik_lanjut_dinyatakan": true,
+    "titik_lanjut_diharapkan": "uji-24jam-9 dari langkah 5/9",
+    "status_tugas_akhir": "selesai",
+    "indeks_hasil_akhir": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "langkah_unik_tanpa_ganda": true,
+    "total_akhir": 285,
+    "total_benar_285": true,
+    "siklus_daemon_proses_kedua": 3,
+    "sehat_kode_http": 200,
+    "sehat_ekor_seq_cocok_jurnal": true,
+    "sehat_ekor_hash_cocok_jurnal": true,
+    "denyut_http_sama_dengan_berkas": true,
+    "jumlah_entri_jurnal_akhir": 662,
+    "hash_ekor_akhir": "21988246d1c5e384032ec0232fd03d82343e6c9deba5bb1a4a81afa33da2b757",
+    "rantai_terverifikasi_penuh": true
+  },
+  "penutupan": {
+    "kode_keluar_sigterm": 0,
+    "entri_layanan_berhenti_ada": true,
+    "rantai_sesudah_tutup_sah": true
+  },
+  "lolos": true
+}

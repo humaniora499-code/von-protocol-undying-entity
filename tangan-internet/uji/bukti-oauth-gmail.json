@@ -1,0 +1,67 @@
+{
+  "uji": "oauth-gmail-alur-perangkat",
+  "fase": {
+    "A_mulai": {
+      "lolos": true,
+      "izin_berkas_serah": "0o600",
+      "status_serah": "menunggu-persetujuan",
+      "ringkasan_muat_device_code": false,
+      "status_sebelum_token": {
+        "token_tersegel": false,
+        "bisa_dipakai": false,
+        "jumlah_pesan": null,
+        "alasan": "refresh token gmail-oauth belum tersegel di toko kredensial"
+      }
+    },
+    "B_tukar": {
+      "lolos": true,
+      "jumlah_polling_sebelum_setuju": 4,
+      "layanan_di_toko": [
+        "gmail-oauth"
+      ],
+      "status_serah_akhir": "selesai",
+      "device_code_masih_di_berkas_serah": false,
+      "galat": null
+    },
+    "C_status": {
+      "lolos": true,
+      "status_dari_cache": {
+        "token_tersegel": true,
+        "bisa_dipakai": true,
+        "jumlah_pesan": 4242,
+        "alasan": null
+      },
+      "status_sesudah_refresh": {
+        "token_tersegel": true,
+        "bisa_dipakai": true,
+        "jumlah_pesan": 4242,
+        "alasan": null
+      },
+      "penukaran_refresh_terjadi": true,
+      "izin_cache_token": "0o600"
+    },
+    "D_operator_email": {
+      "lolos": true,
+      "status_akses": {
+        "token_ada": true,
+        "siap_baca": true,
+        "sumber_token": "toko-kredensial:gmail-oauth"
+      },
+      "pesan_terbaca": [
+        {
+          "id": "m1",
+          "subjek": "Pesan Uji"
+        }
+      ]
+    },
+    "E_pindai_rahasia": {
+      "lolos": true,
+      "nilai_terlarang_di_bukti": [],
+      "nilai_terlarang_di_berkas_serah_akhir": []
+    }
+  },
+  "berkas_klien_nyata": "/home/hatch/workspace/undying-entity/rahasia-tangan/client_secret_badan-bebas-email-desktop.json",
+  "keadaan_nyata": "berkas klien ditemukan",
+  "folder_rahasia_uji": "/tmp/rahasia-uji-oauth-7t5yvlky",
+  "lolos_semua": true
+}

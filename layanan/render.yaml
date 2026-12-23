@@ -1,0 +1,22 @@
+# Blueprint Render — Layanan 24 Jam Badan Internet Von.
+# Deploy dari repo GitHub yang memuat folder layanan/ ini:
+# Render membaca berkas ini dari akar repo; konteks Docker diarahkan
+# ke folder layanan/ tempat Dockerfile berada.
+# Rencana free: layanan web gratis Render TIDUR sesudah ±15 menit
+# tanpa lalu lintas masuk dan bangun lagi pada kunjungan berikutnya
+# (lihat "Batas jujur" di README.md) — pasangannya adalah penjaga
+# denyut eksternal yang mengunjungi /sehat secara berkala.
+services:
+  - type: web
+    name: von-badan-internet-24jam
+    env: docker
+    plan: free
+    dockerfilePath: ./layanan/Dockerfile
+    dockerContext: ./layanan
+    healthCheckPath: /sehat
+    envVars:
+      - key: VON_INTERVAL_DETIK
+        value: "60"
+      - key: VON_LANGKAH_PER_SIKLUS
+        value: "5"
+      # PORT disediakan Render sendiri; daemon membacanya dari env.

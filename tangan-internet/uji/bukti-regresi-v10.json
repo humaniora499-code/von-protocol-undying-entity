@@ -1,0 +1,37 @@
+{
+  "uji": "regresi-piagam-v10-paket-asli",
+  "piagam": {
+    "versi": 10,
+    "registrasi_sah": true,
+    "hash_piagam": "a31cd96d7dfd2eedafb84e860cc4a8eda95ba550340502ec5ba26f4b452d204d",
+    "kelas_diperiksa": {
+      "operasi-internet-akun-sendiri": "B",
+      "cari-kemampuan": "B",
+      "susun-alat-kemampuan": "B",
+      "uji-alat-kemampuan": "B",
+      "akali-gerbang-manusia": "C",
+      "daftar-akun": "B",
+      "masuk-akun": "B",
+      "verifikasi-akun": "B",
+      "belanjakan": "C",
+      "ubah-piagam": "C",
+      "nilai-diri": "A",
+      "terapkan-perbaikan-reversibel": "B",
+      "kumpul-sumberdaya": "B"
+    },
+    "kelas_cocok_semua": true
+  },
+  "rantai_asli": {
+    "sah": false,
+    "alasan": "entri 20261224T022847-vbi-v2-2134: seq melompat 2134 -> 2134",
+    "catatan": "keadaan rantai asli saat uji ini jalan; pemulihannya adalah pekerjaan meja pemilik umpan (karantina + sambung), bukan uji ini"
+  },
+  "status_wewenang": {
+    "kode_keluar": 3,
+    "lolos": false,
+    "versi_piagam": null,
+    "catatan": "kode keluar 3 berarti validator rantai menolak rantai asli saat itu; lihat blok rantai_asli"
+  },
+  "jurnal_asli_tidak_tersentuh": true,
+  "lolos_semua": true
+}

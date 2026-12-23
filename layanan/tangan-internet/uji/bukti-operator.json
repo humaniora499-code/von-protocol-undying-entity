@@ -1,0 +1,54 @@
+{
+  "uji": "operator-tangan-internet",
+  "fase": {
+    "A_email_tiruan": {
+      "lolos": true,
+      "email_terpilih": "tiruan-1",
+      "status_http": 200,
+      "alasan": "halaman hasil lolos semua penanda",
+      "kasus_negatif": {
+        "berhasil": false,
+        "alasan": "halaman memuat penanda gagal: ['tautan tidak valid', 'sudah kedaluwarsa']"
+      }
+    },
+    "B_http_api": {
+      "lolos": true,
+      "jalan_terpilih": "api-resmi",
+      "jejak_pola": [
+        {
+          "jalan": "api-resmi",
+          "tersedia": true
+        }
+      ],
+      "izin_berkas_cookie": "0o600",
+      "dasbor_dari_sesi_dimuat_ulang": 200,
+      "status_akses_email": {
+        "token_ada": false,
+        "siap_baca": false,
+        "tindakan_kelahiran_tersisa": "penyiapan OAuth akun induk lewat alur perangkat (modul oauth_gmail): berkas JSON klien dari Google Cloud Console -> oauth_gmail.mulai() -> pemilik akun menyetujui SATU kali di verification_url dengan user_code -> oauth_gmail.tukar() menyegel refresh token ke toko kredensial. Sampai itu terjadi, operator email hanya berjalan dalam mode uji tiruan."
+      }
+    },
+    "C_peramban": {
+      "lolos": true,
+      "ketersediaan": {
+        "playwright_ada": true,
+        "chromium_ada": true,
+        "kandidat_chromium": [
+          "/home/hatch/workspace/undying-entity/badan-internet/tangan-internet/peramban/chromium-1200",
+          "/home/hatch/workspace/undying-entity/badan-internet/tangan-internet/peramban/chromium_headless_shell-1200",
+          "/home/hatch/workspace/undying-entity/badan-internet/tangan-internet/peramban/chromium-1200",
+          "/home/hatch/workspace/undying-entity/badan-internet/tangan-internet/peramban/chromium_headless_shell-1200",
+          "/home/hatch/.cache/ms-playwright/chromium-1248",
+          "/home/hatch/.cache/ms-playwright/chromium-1255"
+        ]
+      },
+      "url_akhir": "http://127.0.0.1:40931/dasbor",
+      "teks_dasbor": "Selamat datang di dasbor. Sesi Anda aktif.",
+      "profil_persisten_langsung_dasbor": true,
+      "verifikasi_lewat_peramban": true,
+      "bukti_tangkapan": "/home/hatch/workspace/undying-entity/badan-internet/tangan-internet/uji/tangkapan-peramban.png"
+    }
+  },
+  "lolos_semua": true,
+  "folder_rahasia_uji": "/tmp/rahasia-uji-tangan-kpzy14gp"
+}

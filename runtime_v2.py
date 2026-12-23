@@ -41,7 +41,8 @@ DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
 import jam_logis
 import kunci_sesi
-from rantai import hash_entri, tanda_entri, kunci_dari_benih, validasi_umpan, RantaiRusak
+from rantai import (hash_entri, tanda_entri, kunci_dari_benih,
+                    validasi_umpan, validasi_umpan_lengkap, RantaiRusak)
 from backend_model import pilih_backend
 import dana
 import gerbang_pemilik
@@ -122,7 +123,7 @@ class PenulisJurnal:
     maju oleh penulis lain membuat penulisan ditolak (ekor basi),
     tidak pernah bercabang."""
 
-    def __init__(self, kunci_publik_genesis):
+    def __init__(self, kunci_publik_aktif):
         if kunci_sesi.pegang() is None:
             raise kunci_sesi.SesiTerkunci(
                 kunci_sesi.pesan_terkunci("PenulisJurnal"))
@@ -134,8 +135,10 @@ class PenulisJurnal:
         try:
             benih = open(JALUR_KUNCI, "rb").read()
             self.priv, pub = kunci_dari_benih(benih)
-            if base64.b64encode(pub).decode("ascii") != kunci_publik_genesis:
-                raise ValueError("kunci privat tidak cocok dengan kunci publik genesis")
+            if base64.b64encode(pub).decode("ascii") != kunci_publik_aktif:
+                raise ValueError("kunci privat tidak cocok dengan kunci "
+                                 "aktif jurnal (genesis atau hasil "
+                                 "rotasi terakhir)")
             entri = baca_jurnal()
             self.seq = entri[-1]["seq"]
             self.prev = hash_entri(entri[-1])
@@ -402,9 +405,16 @@ def sesi(nama_backend=None):
         "jeda_detik_per_langkah", jeda))
 
     # 2. VERIFIKASI RANTAI JURNAL SENDIRI.
+    #    ROTASI KUNCI (24 Des 2026): registrasi piagam tetap
+    #    diverifikasi terhadap kunci GENESIS (penandatangan
+    #    registrasi), tetapi PenulisJurnal dicocokkan dengan kunci
+    #    AKTIF (genesis, atau kunci hasil rotasi terakhir yang
+    #    terverifikasi) — benih lama yang sudah dirotasi tertolak.
     entri = baca_jurnal()
     try:
-        kunci_publik, _ = validasi_umpan(entri, JALUR_JURNAL)
+        hasil_validasi = validasi_umpan_lengkap(entri, JALUR_JURNAL)
+        kunci_publik = hasil_validasi["kunci_genesis"]
+        kunci_aktif = hasil_validasi["kunci_aktif"]
     except RantaiRusak as ex:
         print(f"rantai rusak: {ex}", file=sys.stderr)
         return 3
@@ -457,7 +467,7 @@ def sesi(nama_backend=None):
         simpan_json_atomik(JALUR_KEADAAN, keadaan)
     sesi_ke = int(keadaan.get("sesi_selesai", 0)) + 1
     sesi_id = f"sesi-{sesi_ke}"
-    penulis = PenulisJurnal(kunci_publik)
+    penulis = PenulisJurnal(kunci_aktif)
     # Pemeriksa Wewenang Berdiri v3 untuk seluruh sesi ini: setiap
     # perbuatan diklasifikasikan SEBELUM dilakukan (A jalan langsung,
     # B jalan + entri laporan-wewenang, C diblokir + entri wewenang-tolak).

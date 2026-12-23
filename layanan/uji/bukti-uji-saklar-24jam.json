@@ -1,0 +1,10 @@
+{
+  "status_saat_saklar_aktif": "berhenti-saklar-mati",
+  "entri_tidak_bertambah_saat_saklar": true,
+  "sehat_status": "berhenti-saklar-mati",
+  "sehat_hidup": true,
+  "jurnal_lanjut_sesudah_saklar_nonaktif": true,
+  "entri_akhir": 664,
+  "kode_keluar": 0,
+  "lolos": true
+}

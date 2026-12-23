@@ -20,6 +20,24 @@ except ImportError:
 
 BIDANG_WAJIB = ("v", "id", "ts", "badan", "jenis", "isi", "seq", "prev", "hlc", "tanda")
 
+# ROTASI KUNCI (draf perbaikan 24 Des 2026 — benih badan pernah
+# terunggah ke repo publik dalam bentuk Base64, jadi kunci lama
+# dianggap terbuka dan WAJIB dirotasi, bukan sekadar dihapus dari
+# repo: riwayat git menyimpan salinannya selamanya).
+#
+# Entri jenis "rotasi-kunci" adalah pernyataan pemilik umpan yang
+# ditandatangani kunci yang SEDANG AKTIF pada posisi entri itu
+# (genesis untuk rotasi pertama, kunci hasil rotasi sebelumnya
+# untuk rotasi berikutnya). Isi wajibnya:
+#   kunci_publik_baru : base64 kunci publik Ed25519 pengganti
+#                       (32 byte mentah, berbeda dari kunci aktif).
+#   seq_efektif       : seq pertama yang wajib ditandatangani
+#                       kunci baru; WAJIB persis seq entri rotasi + 1.
+# Entri rotasi itu sendiri tetap ditandatangani kunci LAMA dan
+# memajukan rantai seperti entri biasa. Sesudah seq_efektif,
+# entri yang ditandatangani kunci lama/asing ditolak.
+JENIS_ROTASI = "rotasi-kunci"
+
 
 def kanonis(entri):
     salin = {k: v for k, v in entri.items() if k != "tanda"}
@@ -111,13 +129,97 @@ def _kunci_genesis(semua_entri):
     return None
 
 
-def _pindai_arahan(semua_entri):
+def _kunci_baru_sah(kunci_publik_baru):
+    try:
+        mentah = base64.b64decode(kunci_publik_baru)
+    except Exception:
+        return False
+    return len(mentah) == 32
+
+
+def _jadwal_rotasi(semua_entri):
+    """Jadwal rotasi kunci yang TERVERIFIKASI, dihitung dengan
+    jalan sekuensial mengikuti urutan berkas (aturan rumah yang
+    sama seperti arahan sambung: prev selalu menunjuk ekor
+    TERSIMPAN). Sebuah entri rotasi hanya masuk jadwal bila
+    keempat ikatan ini lolos sekaligus:
+      1. prev-nya = hash entri v2 tersimpan tepat sebelumnya;
+      2. seq_efektif == seq entri rotasi + 1 persis;
+      3. kunci_publik_baru berbentuk sah dan berbeda dari kunci
+         yang aktif pada posisi entri itu;
+      4. tanda tangannya sah terhadap kunci yang aktif pada
+         posisi entri itu (genesis untuk rotasi pertama; kunci
+         hasil rotasi yang sudah terjadwal untuk berikutnya).
+    Rotasi bertanda tangan kunci asing, kunci lama yang sudah
+    digantikan, atau kunci genesis sesudah rotasi pertama TIDAK
+    masuk jadwal, dan validasi penuh akan menolak entri itu.
+    Mengembalikan (kunci_genesis, jadwal) dengan jadwal = daftar
+    {seq_rotasi, seq_efektif, kunci_baru} menaik menurut berkas."""
+    kunci_genesis = _kunci_genesis(semua_entri)
+    jadwal = []
+    if kunci_genesis is None:
+        return kunci_genesis, jadwal
+
+    def kunci_pada(seq):
+        aktif = kunci_genesis
+        for r in jadwal:
+            if isinstance(seq, int) and seq >= r["seq_efektif"]:
+                aktif = r["kunci_baru"]
+        return aktif
+
+    ekor_hash = None
+    for e in semua_entri:
+        if e.get("v") != 2:
+            continue
+        try:
+            h = hash_entri(e)
+        except Exception:
+            ekor_hash = None
+            continue
+        if e.get("jenis") == JENIS_ROTASI:
+            baru = e.get("kunci_publik_baru")
+            efektif = e.get("seq_efektif")
+            if (e.get("prev") == ekor_hash
+                    and isinstance(efektif, int)
+                    and isinstance(e.get("seq"), int)
+                    and efektif == e["seq"] + 1
+                    and _kunci_baru_sah(baru)
+                    and baru != kunci_pada(e["seq"])):
+                try:
+                    if verifikasi_entri(e, kunci_pada(e["seq"])):
+                        jadwal.append({
+                            "seq_rotasi": e["seq"],
+                            "seq_efektif": efektif,
+                            "kunci_baru": baru,
+                        })
+                except Exception:
+                    pass
+        ekor_hash = h
+    return kunci_genesis, jadwal
+
+
+def _buat_resolver(kunci_genesis, jadwal):
+    """kunci_pada(seq): kunci publik yang berwenang menandatangani
+    entri dengan seq itu, menurut jadwal rotasi terverifikasi."""
+    def kunci_pada(seq):
+        aktif = kunci_genesis
+        for r in jadwal:
+            if isinstance(seq, int) and seq >= r["seq_efektif"]:
+                aktif = r["kunci_baru"]
+        return aktif
+    return kunci_pada
+
+
+def _pindai_arahan(semua_entri, kunci_pada=None):
     """Pindai awal arahan pemulihan terpimpin — meniru pindai awal
     proyeksi.py Aliran Jiwa produksi ('karantina' + 'sambung', mesin
     pemulihan dari insiden produksi 28 Nov 2026). Arahan hanya
     dihormati bila tanda tangan entri arahannya sendiri sah terhadap
-    kunci genesis umpan ini; arahan yang tidak lolos pindai diabaikan
-    dan validasi penuh tetap menangkap rantai yang rusak.
+    kunci yang berwenang pada posisi arahan itu (kunci_pada(seq)
+    menurut jadwal rotasi terverifikasi; tanpa jadwal rotasi ini
+    persis kunci genesis, perilaku warisan); arahan yang tidak lolos
+    pindai diabaikan dan validasi penuh tetap menangkap rantai yang
+    rusak.
 
     Perbedaan identifikasi dari produksi: id entri umpan ini
     diturunkan dari (ts, seq), jadi dua penulis serentak bisa memuat
@@ -159,7 +261,8 @@ def _pindai_arahan(semua_entri):
 
     def tanda_sah(e):
         try:
-            return verifikasi_entri(e, kunci_genesis)
+            kunci = kunci_pada(e.get("seq")) if kunci_pada else kunci_genesis
+            return verifikasi_entri(e, kunci)
         except Exception:
             return False
 
@@ -216,29 +319,53 @@ def _pindai_arahan(semua_entri):
 
 
 def validasi_umpan(semua_entri, jalur_jurnal):
-    """Validasi penuh umpan v2 satu badan. Mengembalikan
-    (kunci_publik_b64, (seq_ekor, hash_ekor)). Melempar RantaiRusak
-    pada pelanggaran pertama.
+    """Bungkus warisan: mengembalikan (kunci_genesis_b64,
+    (seq_ekor, hash_ekor)) persis seperti sebelumnya."""
+    hasil = validasi_umpan_lengkap(semua_entri, jalur_jurnal)
+    return hasil["kunci_genesis"], (hasil["seq_ekor"], hasil["hash_ekor"])
+
+
+def validasi_umpan_lengkap(semua_entri, jalur_jurnal):
+    """Validasi penuh umpan v2 satu badan. Mengembalikan dict
+    {kunci_genesis, kunci_aktif, seq_ekor, hash_ekor,
+    jumlah_rotasi, jadwal_rotasi}. Melempar RantaiRusak pada
+    pelanggaran pertama.
+
+    Rotasi kunci (lihat JENIS_ROTASI): entri sebelum seq_efektif
+    sebuah rotasi diverifikasi dengan kunci yang berwenang pada
+    masa itu (genesis untuk masa pertama); entri rotasi itu
+    sendiri diverifikasi dengan kunci SEBELUMnya dan wajib cocok
+    dengan jadwal rotasi terverifikasi (_jadwal_rotasi); sesudah
+    seq_efektif, hanya kunci baru yang diterima. kunci_aktif
+    hasil akhir = kunci yang berwenang menandatangani entri
+    berikutnya (inilah yang harus dicocokkan runtime dengan benih
+    privat yang ia pegang — BUKAN lagi selalu kunci genesis).
 
     Arahan pemulihan terpimpin (lihat _pindai_arahan): entri
     terkarantina dilewati HANYA pada pemeriksaan tanda tangan;
-    anggota segmen 'sambung' tetap diperiksa tanda tangannya tetapi
-    dilewati pada pemeriksaan seq/prev dan TIDAK memajukan keadaan
-    rantai; arahan 'sambung' itu sendiri diperiksa tanda tangannya,
-    seq-nya wajib lebih besar dari keadaan rantai saat itu, dan
-    keadaan rantai menjadi (seq arahan, hash arahan)."""
+    anggota segmen 'sambung' tetap diperiksa tanda tangannya
+    (dengan kunci yang berwenang pada seq anggota itu sendiri)
+    tetapi dilewati pada pemeriksaan seq/prev dan TIDAK memajukan
+    keadaan rantai; arahan 'sambung' itu sendiri diperiksa tanda
+    tangannya, seq-nya wajib lebih besar dari keadaan rantai saat
+    itu, dan keadaan rantai menjadi (seq arahan, hash arahan)."""
     jangkar = hitung_jangkar(jalur_jurnal)
-    karantina, sambung = _pindai_arahan(semua_entri)
+    kunci_genesis, jadwal = _jadwal_rotasi(semua_entri)
+    kunci_pada = (_buat_resolver(kunci_genesis, jadwal)
+                  if kunci_genesis is not None else None)
+    karantina, sambung = _pindai_arahan(semua_entri, kunci_pada)
     dimaafkan = set()
     for seg in sambung.values():
         dimaafkan |= set(seg)
     kunci_publik = None
+    kunci_aktif = None
     terakhir = None
+    rotasi_terpakai = {}
 
-    def periksa_tanda(e, h):
+    def periksa_tanda(e, h, kunci=None):
         if h in karantina:
             return  # terkarantina: tanda tangan dilewati oleh arahan karantina
-        if not verifikasi_entri(e, kunci_publik):
+        if not verifikasi_entri(e, kunci if kunci is not None else kunci_aktif):
             raise RantaiRusak(f"entri {e['id']}: tanda tangan tidak sah")
 
     for e in semua_entri:
@@ -252,11 +379,12 @@ def validasi_umpan(semua_entri, jalur_jurnal):
         h = hash_entri(e)
         if h in dimaafkan:
             # Anggota segmen yang dimaafkan arahan 'sambung': tanda
-            # tangan tetap diperiksa; seq/prev dilewati; rantai
-            # tidak maju.
+            # tangan tetap diperiksa dengan kunci yang berwenang
+            # pada seq anggota itu sendiri; seq/prev dilewati;
+            # rantai tidak maju.
             if kunci_publik is None:
                 raise RantaiRusak(f"entri {e['id']}: anggota segmen sebelum genesis")
-            periksa_tanda(e, h)
+            periksa_tanda(e, h, kunci_pada(e["seq"]))
             continue
         if e["seq"] == 1 and e["id"] not in sambung:
             if terakhir is not None:
@@ -268,7 +396,8 @@ def validasi_umpan(semua_entri, jalur_jurnal):
             if not e.get("kunci_publik"):
                 raise RantaiRusak(f"genesis {e['id']}: kunci_publik hilang")
             kunci_publik = e["kunci_publik"]
-            periksa_tanda(e, h)
+            kunci_aktif = kunci_publik
+            periksa_tanda(e, h, kunci_publik)
             terakhir = (e["seq"], h)
             continue
         if terakhir is None:
@@ -278,7 +407,7 @@ def validasi_umpan(semua_entri, jalur_jurnal):
             # prev dan keanggotaan segmen sudah diikat pindai awal.
             if e["seq"] <= terakhir[0]:
                 raise RantaiRusak(f"arahan sambung {e['id']}: seq tidak maju dari rantai")
-            periksa_tanda(e, h)
+            periksa_tanda(e, h, kunci_pada(e["seq"]))
             terakhir = (e["seq"], h)
             continue
         seq_lalu, hash_lalu = terakhir
@@ -286,8 +415,33 @@ def validasi_umpan(semua_entri, jalur_jurnal):
             raise RantaiRusak(f"entri {e['id']}: seq melompat {seq_lalu} -> {e['seq']}")
         if e.get("prev") != hash_lalu:
             raise RantaiRusak(f"entri {e['id']}: prev tidak menunjuk entri sebelumnya")
-        periksa_tanda(e, h)
+        if e.get("jenis") == JENIS_ROTASI:
+            # Entri rotasi: wajib persis entri jadwal terverifikasi
+            # pada seq ini, ditandatangani kunci yang aktif SEBELUM
+            # rotasi; sesudah lolos, kunci aktif berganti.
+            item = next((r for r in jadwal if r["seq_rotasi"] == e["seq"]), None)
+            if (item is None
+                    or item["kunci_baru"] != e.get("kunci_publik_baru")
+                    or item["seq_efektif"] != e.get("seq_efektif")):
+                raise RantaiRusak(
+                    f"entri {e['id']}: rotasi-kunci tidak terdaftar dalam "
+                    "jadwal terverifikasi (tanda tangan bukan dari kunci "
+                    "yang aktif pada posisinya, seq_efektif bukan seq+1, "
+                    "atau prev tidak berjangkar ekor tersimpan)")
+            periksa_tanda(e, h, kunci_aktif)
+            kunci_aktif = item["kunci_baru"]
+            rotasi_terpakai[e["seq"]] = item
+            terakhir = (e["seq"], h)
+            continue
+        periksa_tanda(e, h, kunci_aktif)
         terakhir = (e["seq"], h)
     if terakhir is None:
         raise RantaiRusak("umpan kosong: belum ada genesis")
-    return kunci_publik, terakhir
+    return {
+        "kunci_genesis": kunci_publik,
+        "kunci_aktif": kunci_aktif,
+        "seq_ekor": terakhir[0],
+        "hash_ekor": terakhir[1],
+        "jumlah_rotasi": len(rotasi_terpakai),
+        "jadwal_rotasi": jadwal,
+    }

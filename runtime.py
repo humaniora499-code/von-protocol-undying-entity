@@ -14,7 +14,8 @@ DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
 import jam_logis
 import kunci_sesi
-from rantai import hash_entri, tanda_entri, kunci_dari_benih, validasi_umpan, RantaiRusak
+from rantai import (hash_entri, tanda_entri, kunci_dari_benih,
+                    validasi_umpan, validasi_umpan_lengkap, RantaiRusak)
 from backend_model import pilih_backend
 
 PAKET = os.path.join(DIREKTORI, "paket-bangun")
@@ -85,9 +86,14 @@ def siklus(nama_backend=None):
         return 4
 
     # 2. VERIFIKASI RANTAI JURNAL SENDIRI — sebelum berpikir.
+    #    ROTASI KUNCI: yang dicocokkan dengan benih privat adalah
+    #    kunci AKTIF (genesis, atau kunci hasil rotasi terakhir yang
+    #    terverifikasi), bukan lagi selalu kunci genesis.
     entri = baca_jurnal()
     try:
-        kunci_publik, (seq_ekor, hash_ekor) = validasi_umpan(entri, JALUR_JURNAL)
+        hasil = validasi_umpan_lengkap(entri, JALUR_JURNAL)
+        kunci_publik = hasil["kunci_aktif"]
+        seq_ekor, hash_ekor = hasil["seq_ekor"], hasil["hash_ekor"]
     except RantaiRusak as ex:
         print(f"rantai rusak: {ex}", file=sys.stderr)
         return 3
@@ -130,7 +136,8 @@ def siklus(nama_backend=None):
     priv, pub = kunci_dari_benih(benih)
     import base64
     if base64.b64encode(pub).decode("ascii") != kunci_publik:
-        print("kunci privat tidak cocok dengan kunci publik genesis; menolak menulis.",
+        print("kunci privat tidak cocok dengan kunci aktif jurnal "
+              "(genesis atau hasil rotasi terakhir); menolak menulis.",
               file=sys.stderr)
         return 2
     now = sekarang()
@@ -174,13 +181,15 @@ def siklus(nama_backend=None):
 
 def verifikasi():
     entri = baca_jurnal()
-    kunci_publik, (seq_ekor, hash_ekor) = validasi_umpan(entri, JALUR_JURNAL)
+    hasil = validasi_umpan_lengkap(entri, JALUR_JURNAL)
     print(json.dumps({
         "rantai_sah": True,
         "jumlah_entri": len(entri),
-        "seq_ekor": seq_ekor,
-        "hash_ekor": hash_ekor,
-        "kunci_publik": kunci_publik,
+        "seq_ekor": hasil["seq_ekor"],
+        "hash_ekor": hasil["hash_ekor"],
+        "kunci_publik": hasil["kunci_genesis"],
+        "kunci_aktif": hasil["kunci_aktif"],
+        "jumlah_rotasi": hasil["jumlah_rotasi"],
     }, ensure_ascii=False, indent=2))
     return 0
 

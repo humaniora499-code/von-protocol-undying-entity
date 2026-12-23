@@ -1,0 +1,36 @@
+{
+  "uji": "toko-kredensial-badan-sendiri",
+  "fase": {
+    "A_toko_tersegel": {
+      "lolos": true,
+      "izin_berkas_toko": "0o600",
+      "nilai_induk_dalam_teks_biasa_berkas": false,
+      "struktur_awal": {
+        "layanan": []
+      }
+    },
+    "B_tambah_layanan_tercatat": {
+      "lolos": true,
+      "kelas_perbuatan": "B",
+      "nilai_induk_muncul_di_jurnal": false,
+      "rantai_salinan_sah": true,
+      "ekor_keluaran": "{\"cek\": {\"perbuatan\": \"daftar-akun\", \"kelas\": \"B\", \"diizinkan\": true}, \"tambah\": {\"layanan\": \"layanan-uji\", \"akun\": \"von@uji.local\", \"sandi\": \"rujukan-induk\"}}"
+    },
+    "C_operator_mengisi_dari_toko": {
+      "lolos": true,
+      "url_akhir": "http://127.0.0.1:43231/dasbor",
+      "nilai_sandi_muncul_di_keluaran": false,
+      "ekor_keluaran": "{\"url_akhir\": \"http://127.0.0.1:43231/dasbor\", \"langkah\": 4}"
+    },
+    "D_jalur_tidak_berhak": {
+      "lolos": true,
+      "kunci_salah_tertolak": true,
+      "penolakan_tercatat_di_jurnal": true,
+      "toko_tetap_utuh_sesudahnya": true,
+      "rantai_salinan_sah": true
+    }
+  },
+  "jurnal_asli_tidak_tersentuh": true,
+  "folder_rahasia_uji": "/tmp/rahasia-uji-toko-qgumsp9c",
+  "lolos_semua": true
+}

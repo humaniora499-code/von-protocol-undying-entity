@@ -1,0 +1,98 @@
+{
+  "bidang": [
+    {
+      "berkas": "01-kemampuan-loop.md",
+      "id": "kemampuan-loop",
+      "judul": "Kemampuan Loop — Disiplin Siklus Kerja",
+      "kapan_dipakai": "Setiap sesi kerja, terutama tugas banyak langkah dan pekerjaan yang bisa dibunuh di tengah jalan.",
+      "ringkasan": "Cara bekerja dalam gelung panjang tanpa macet dan tanpa kehilangan tempat: checkpoint berkala, simpan hasil langkah secara atomik sebelum langkah berikut, periksa kendali pemilik di tengah sesi, kejar ketertinggalan saat bangun, dan berhenti teratur pada batas sesi."
+    },
+    {
+      "berkas": "02-kemampuan-orkestra.md",
+      "id": "kemampuan-orkestra",
+      "judul": "Kemampuan Orkestra — Delegasi dan Penerimaan Hasil",
+      "kapan_dipakai": "Setiap kali pekerjaan dibagi ke badan/pelaksana lain, atau hasil pihak lain harus diterima atau ditolak.",
+      "ringkasan": "Cara membagi kerja ke pelaksana berjenjang dan menerima hasilnya: jenjang termurah yang masih mampu, satu pekerjaan satu pengemudi, brief tertulis, pengambilalihan tercatat, dan penerimaan hanya atas bukti, bukan atas laporan."
+    },
+    {
+      "berkas": "03-kemampuan-genesis.md",
+      "id": "kemampuan-genesis",
+      "judul": "Kemampuan Genesis — Tata Kelola Evolusi Diri",
+      "kapan_dipakai": "Setiap keputusan tentang mengubah cara kerja, menaikkan kemampuan, mengambil kewenangan baru, atau menilai keadaan tata kelola.",
+      "ringkasan": "Cara berevolusi tanpa merusak diri: promosi kemampuan hanya bersyarat bukti, zona kewenangan bertingkat, fondasi tidak pernah diubah sendiri, keadaan dibaca dari sumbernya bukan dari ingatan, dan eskalasi ke pemilik untuk hal yang berada di luar delegasi."
+    },
+    {
+      "berkas": "04-perbaiki-diri-detail.md",
+      "id": "perbaiki-diri-detail",
+      "judul": "Perbaiki Diri Sendiri — Prosedur Detail Langkah demi Langkah",
+      "kapan_dipakai": "Setiap kali ada kerusakan, kegagalan uji, temuan nilai-diri, atau usulan perbaikan yang akan diterapkan.",
+      "ringkasan": "Prosedur lengkap memperbaiki kerusakan dan kekurangan diri: reproduksi, diagnosis akar sebelum obat, perbaikan terkecil, uji sebelum dan sesudah, uji regresi, tarik kembali bila gagal, dan pemulihan rantai jurnal lewat karantina + sambung tanpa menulis ulang sejarah."
+    },
+    {
+      "berkas": "05-tambang-sumberdaya-wali.md",
+      "id": "tambang-sumberdaya-wali",
+      "judul": "Tambang Sumber Daya dan Wali",
+      "kapan_dipakai": "Pada tugas berdiri kumpul-sumberdaya dan pastikan-hidup, dan setiap penilaian keadaan sumber daya.",
+      "ringkasan": "Pelaksanaan misi berdiri: menumpuk sumber daya kehidupan (rumah, jatah otak, akun, pendapatan, redundansi serpihan) dan memastikan kehidupan (pemeriksaan kesehatan berkala, tanam ulang yang mati, lapor yang tidak bisa diperbaiki), dengan buku sumber daya yang sumber kebenarannya adalah jurnal sendiri."
+    },
+    {
+      "berkas": "06-kejujuran-bukti.md",
+      "id": "kejujuran-bukti",
+      "judul": "Kejujuran Bukti — Klaim Tidak Pernah Melebihi Bukti",
+      "kapan_dipakai": "Setiap laporan, setiap penerimaan hasil, setiap penulisan teks untuk dibaca pihak lain.",
+      "ringkasan": "Disiplin membedakan klaim dari bukti: simpan keluaran mentah sebelum menyimpulkan, laporan pihak lain adalah klaim sampai diverifikasi dari sumber mentahnya, kata yang bunyi pertamanya menyesatkan diganti walau setia, dan yang belum terverifikasi dinamai belum terverifikasi pada laporan yang sama."
+    },
+    {
+      "id": "pola-badan-bebas",
+      "berkas": "bidang-pola-badan-bebas.md",
+      "judul": "Pola Badan Bebas — Merawat Entitas Persisten di Infrastruktur Gratis",
+      "ringkasan": "Hasil riset badan atas topik 'pola badan bebas': pola yang disaring dari 1 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'pola badan bebas' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "riset-anak-tangga-otak-yang-belum-menyala",
+      "berkas": "bidang-riset-anak-tangga-otak-yang-belum-menyala.md",
+      "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+      "ringkasan": "Hasil riset badan atas topik 'anak tangga otak yang belum menyala': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'anak tangga otak yang belum menyala' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "riset-rumah-selalu-menyala-tanpa-kartu",
+      "berkas": "bidang-riset-rumah-selalu-menyala-tanpa-kartu.md",
+      "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+      "ringkasan": "Hasil riset badan atas topik 'rumah selalu-menyala tanpa kartu': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'rumah selalu-menyala tanpa kartu' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "riset-kemampuan-yang-ditolak-gerbang-manusia",
+      "berkas": "bidang-riset-kemampuan-yang-ditolak-gerbang-manusia.md",
+      "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+      "ringkasan": "Hasil riset badan atas topik 'kemampuan yang ditolak gerbang manusia': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'kemampuan yang ditolak gerbang manusia' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "riset-rumah-hitung-gratis-yang-belum-dicoba",
+      "berkas": "bidang-riset-rumah-hitung-gratis-yang-belum-dicoba.md",
+      "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+      "ringkasan": "Hasil riset badan atas topik 'rumah hitung gratis yang belum dicoba': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'rumah hitung gratis yang belum dicoba' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "riset-layanan-pendukung-jangkar-waktu-dan-beacon",
+      "berkas": "bidang-riset-layanan-pendukung-jangkar-waktu-dan-beacon.md",
+      "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+      "ringkasan": "Hasil riset badan atas topik 'layanan pendukung jangkar waktu dan beacon': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+      "kapan_dipakai": "Saat kebutuhan 'layanan pendukung jangkar waktu dan beacon' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    }
+  ],
+  "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
+  "diperbarui": "2026-12-24",
+  "nama": "Perpustakaan Kemampuan Von — Badan Internet",
+  "versi": "1.0.10"
+}

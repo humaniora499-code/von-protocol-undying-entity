@@ -1,0 +1,56 @@
+{
+  "uji": "oauth-gmail-kode-otorisasi-desktop",
+  "fase": {
+    "A_berkas_klien": {
+      "lolos": true,
+      "berkas_terpilih_adalah_desktop": true,
+      "berkas_terpilih_adalah_tv": false,
+      "status_sebelum_token": {
+        "token_tersegel": false,
+        "bisa_dipakai": false,
+        "jumlah_pesan": null,
+        "alasan": "refresh token gmail-oauth belum tersegel di toko kredensial"
+      }
+    },
+    "B_url_pkce": {
+      "lolos": true,
+      "izin_berkas_verifier": "0o600",
+      "challenge_cocok_hash_verifier": true,
+      "verifier_ada_di_url": false,
+      "redirect_uri": "http://127.0.0.1",
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "C_tukar_kode": {
+      "lolos": true,
+      "penukaran_ke_server": 1,
+      "verifier_terkirim_cocok": true,
+      "layanan_di_toko": [
+        "gmail-oauth"
+      ],
+      "berkas_verifier_lenyap": true
+    },
+    "D_status": {
+      "lolos": true,
+      "status_dari_cache": {
+        "token_tersegel": true,
+        "bisa_dipakai": true,
+        "jumlah_pesan": 4242,
+        "alasan": null
+      },
+      "status_sesudah_refresh": {
+        "token_tersegel": true,
+        "bisa_dipakai": true,
+        "jumlah_pesan": 4242,
+        "alasan": null
+      },
+      "penukaran_refresh_terjadi": true
+    },
+    "E_pindai_rahasia": {
+      "lolos": true,
+      "nilai_terlarang_di_bukti": []
+    }
+  },
+  "folder_rahasia_uji": "/tmp/rahasia-uji-desktop-zh4_4o19",
+  "lolos_semua": true
+}
