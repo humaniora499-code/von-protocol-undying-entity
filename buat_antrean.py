@@ -1,1 +1,50 @@
-IyBUYW1iYWggdHVnYXMga2UgYW50cmVhbiBwZWtlcmphYW4gcGVyc2lzdGVuIEJhZGFuIEludGVybmV0IFZvbi4KIyBQZW1ha2FpYW46IHB5dGhvbjMgYnVhdF9hbnRyZWFuLnB5IDxpZD4gPGp1ZHVsPiA8anVtbGFoX2xhbmdrYWg+CiMgVHVnYXMgZGlzaW1wYW4gZGkgcGFrZXQtYmFuZ3VuL2FudHJlYW4uanNvbiBkZW5nYW4gc3RhdHVzICJtZW51bmdndSI7CiMgcnVudGltZSB2MiB5YW5nIGFrYW4gbWVuZ2FtYmlsIGRhbiBtZW5nZXJqYWthbm55YSBsYW5na2FoIGRlbWkgbGFuZ2thaC4KaW1wb3J0IGpzb24sIG9zLCBzeXMsIGRhdGV0aW1lCgpESVJFS1RPUkkgPSBvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5hYnNwYXRoKF9fZmlsZV9fKSkKSkFMVVJfQU5UUkVBTiA9IG9zLnBhdGguam9pbihESVJFS1RPUkksICJwYWtldC1iYW5ndW4iLCAiYW50cmVhbi5qc29uIikKCgpkZWYgc2VrYXJhbmcoKToKICAgIHR6ID0gZGF0ZXRpbWUudGltZXpvbmUoZGF0ZXRpbWUudGltZWRlbHRhKGhvdXJzPTkpKQogICAgcmV0dXJuIGRhdGV0aW1lLmRhdGV0aW1lLm5vdyh0eikuaXNvZm9ybWF0KHRpbWVzcGVjPSJzZWNvbmRzIikKCgpkZWYgbWFpbigpOgogICAgaWYgbGVuKHN5cy5hcmd2KSAhPSA0OgogICAgICAgIHByaW50KCJwZW1ha2FpYW46IGJ1YXRfYW50cmVhbi5weSA8aWQ+IDxqdWR1bD4gPGp1bWxhaF9sYW5na2FoPiIsIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICByZXR1cm4gMgogICAgaWRfdHVnYXMsIGp1ZHVsLCBuID0gc3lzLmFyZ3ZbMV0sIHN5cy5hcmd2WzJdLCBpbnQoc3lzLmFyZ3ZbM10pCiAgICBpZiBvcy5wYXRoLmV4aXN0cyhKQUxVUl9BTlRSRUFOKToKICAgICAgICBhbnRyZWFuID0ganNvbi5sb2FkKG9wZW4oSkFMVVJfQU5UUkVBTiwgZW5jb2Rpbmc9InV0Zi04IikpCiAgICBlbHNlOgogICAgICAgIGFudHJlYW4gPSB7InZlcnNpIjogMSwgInR1Z2FzIjogW119CiAgICBpZiBhbnkodFsiaWQiXSA9PSBpZF90dWdhcyBmb3IgdCBpbiBhbnRyZWFuWyJ0dWdhcyJdKToKICAgICAgICBwcmludChmInR1Z2FzIHtpZF90dWdhc30gc3VkYWggYWRhIGRpIGFudHJlYW4iLCBmaWxlPXN5cy5zdGRlcnIpCiAgICAgICAgcmV0dXJuIDIKICAgIGFudHJlYW5bInR1Z2FzIl0uYXBwZW5kKHsKICAgICAgICAiaWQiOiBpZF90dWdhcywKICAgICAgICAianVkdWwiOiBqdWR1bCwKICAgICAgICAiamVuaXMiOiAiaGl0dW5nLWJlcnRhaGFwIiwKICAgICAgICAic3RhdHVzIjogIm1lbnVuZ2d1IiwKICAgICAgICAibGFuZ2thaF90b3RhbCI6IG4sCiAgICAgICAgImxhbmdrYWhfc2VsZXNhaSI6IDAsCiAgICAgICAgImRhdGEiOiB7InBvbGEiOiAia3VhZHJhdCJ9LAogICAgICAgICJoYXNpbCI6IFtdLAogICAgICAgICJkaWJ1YXQiOiBzZWthcmFuZygpLAogICAgICAgICJkaXBlcmJhcnVpIjogc2VrYXJhbmcoKSwKICAgIH0pCiAgICB0bXAgPSBKQUxVUl9BTlRSRUFOICsgIi50bXAiCiAgICB3aXRoIG9wZW4odG1wLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAganNvbi5kdW1wKGFudHJlYW4sIGYsIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpCiAgICAgICAgZi53cml0ZSgiXG4iKQogICAgb3MucmVwbGFjZSh0bXAsIEpBTFVSX0FOVFJFQU4pCiAgICBwcmludChmInR1Z2FzIHtpZF90dWdhc30gKHtufSBsYW5na2FoKSBtYXN1ayBhbnRyZWFuLiIpCiAgICByZXR1cm4gMAoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBzeXMuZXhpdChtYWluKCkpCg==
+# Tambah tugas ke antrean pekerjaan persisten Badan Internet Von.
+# Pemakaian: python3 buat_antrean.py <id> <judul> <jumlah_langkah>
+# Tugas disimpan di paket-bangun/antrean.json dengan status "menunggu";
+# runtime v2 yang akan mengambil dan mengerjakannya langkah demi langkah.
+import json, os, sys, datetime
+
+DIREKTORI = os.path.dirname(os.path.abspath(__file__))
+JALUR_ANTREAN = os.path.join(DIREKTORI, "paket-bangun", "antrean.json")
+
+
+def sekarang():
+    tz = datetime.timezone(datetime.timedelta(hours=9))
+    return datetime.datetime.now(tz).isoformat(timespec="seconds")
+
+
+def main():
+    if len(sys.argv) != 4:
+        print("pemakaian: buat_antrean.py <id> <judul> <jumlah_langkah>", file=sys.stderr)
+        return 2
+    id_tugas, judul, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    if os.path.exists(JALUR_ANTREAN):
+        antrean = json.load(open(JALUR_ANTREAN, encoding="utf-8"))
+    else:
+        antrean = {"versi": 1, "tugas": []}
+    if any(t["id"] == id_tugas for t in antrean["tugas"]):
+        print(f"tugas {id_tugas} sudah ada di antrean", file=sys.stderr)
+        return 2
+    antrean["tugas"].append({
+        "id": id_tugas,
+        "judul": judul,
+        "jenis": "hitung-bertahap",
+        "status": "menunggu",
+        "langkah_total": n,
+        "langkah_selesai": 0,
+        "data": {"pola": "kuadrat"},
+        "hasil": [],
+        "dibuat": sekarang(),
+        "diperbarui": sekarang(),
+    })
+    tmp = JALUR_ANTREAN + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(antrean, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, JALUR_ANTREAN)
+    print(f"tugas {id_tugas} ({n} langkah) masuk antrean.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
