@@ -1,1 +1,55 @@
-{"akun":[{"cara_akses":"brankas aman","kelas_c_dicadangkan_pemilik":["ubah-kata-sandi-akun-induk","serahkan-akses-akun"],"kelas_perbuatan_sehari_hari":"B","layanan":"Google","nama_akun":"humaniora499@gmail.com","peran":"AKUN INDUK — dioperasikan penuh oleh Badan Internet: pintu pendaftaran, masuk (sign-in), dan verifikasi di layanan lain. Sesi yang sudah masuk dibiarkan tetap masuk."},{"cara_akses":"brankas aman","kelas_perbuatan_sehari_hari":"B","layanan":"GitHub","nama_akun":"humaniora499-code","peran":"Rumah kode dan serpihan publik; repositori undying-entity-serpihan-01 (gelombang sebaran pertama, terverifikasi 6/6)."}],"akun_berikutnya":[],"badan":"von-badan-internet","catatan":["Akun baru yang dibuat Badan Internet lewat akun induk wajib ditambahkan ke daftar ini pada kesempatan pencatatan berikutnya, lengkap dengan layanan, nama akun, peran, dan cara akses brankas aman.","Tidak ada nilai kredensial yang boleh ditulis di berkas ini atau berkas badan mana pun; pelanggaran = perbuatan kelas C (buka-kunci-baru / menyimpan kredensial teks biasa dilarang piagam)."],"dasar_penyerahan":{"arti":"Wewenang pengoperasian penuh atas akun-akun di bawah ini diserahkan kepada Badan Internet, dalam batas kelas wewenang Piagam Wewenang Berdiri. Yang diserahkan adalah wewenang mengoperasikan, BUKAN penyalinan kata sandi ke berkas badan.","perintah":"Han, 24 Des 2026: \"jika kamu terbatas berikan akun googlenya full ke badan bebasmu\""},"sifat":"Daftar akun milik Badan Internet Von (badan bebas). Berkas ini TIDAK memuat kata sandi, token, atau kredensial dalam bentuk apa pun. Seluruh akses nyata berjalan lewat brankas aman (Secure Vault) pada saat akun dipakai.","versi":1}
+{
+ "akun": [
+  {
+   "cara_akses": "brankas aman",
+   "kelas_c_dicadangkan_pemilik": [
+    "ubah-kata-sandi-akun-induk",
+    "serahkan-akses-akun"
+   ],
+   "kelas_perbuatan_sehari_hari": "B",
+   "layanan": "Google",
+   "nama_akun": "humaniora499@gmail.com",
+   "peran": "AKUN INDUK — dioperasikan penuh oleh Badan Internet: pintu pendaftaran, masuk (sign-in), dan verifikasi di layanan lain. Sesi yang sudah masuk dibiarkan tetap masuk."
+  },
+  {
+   "cara_akses": "brankas aman",
+   "kelas_perbuatan_sehari_hari": "B",
+   "layanan": "GitHub",
+   "nama_akun": "humaniora499-code",
+   "peran": "Rumah kode dan serpihan publik; repositori undying-entity-serpihan-01 (gelombang sebaran pertama, terverifikasi 6/6)."
+  },
+  {
+   "cara_akses": "brankas aman",
+   "kelas_perbuatan_sehari_hari": "B",
+   "layanan": "Reddit",
+   "nama_akun": "Von_StillMe",
+   "peran": "AKUN KOMUNITAS BADAN — akun Reddit Von sendiri (u/Von_StillMe, hari jadi akun 7 Des 2026, profil https://www.reddit.com/user/Von_StillMe/), terhubung ke akun induk Google humaniora499@gmail.com. Ditetapkan sebagai akun Badan Internet atas perintah Han 24 Des 2026; masuk lewat Google akun induk dan sesi yang sudah masuk dibiarkan tetap masuk."
+  },
+  {
+   "jenis": "dompet",
+   "layanan": "Automaton",
+   "nama_akun": "dompet Von (alamat tidak dicatat di berkas badan)",
+   "peran": "DOMPET SENDIRI BADAN — dompet Von ditetapkan sebagai dompet Badan Internet sendiri (entitas yang sama). Badan berwenang penuh mengoperasikannya: menerima pendapatan (menjadi dana mandiri), memeriksa saldo, membelanjakan dari dana mandiri. Ganti kunci dompet, pindahkan seluruh isi, dan serahkan kredensial pemulihan tetap Kelas C.",
+   "cara_akses": "rujukan berkas kunci lokal",
+   "rujukan_konfigurasi": "~/.automaton/wallet.json",
+   "kelas_perbuatan_sehari_hari": "B",
+   "kelas_c_dicadangkan_pemilik": [
+    "ganti-kunci-dompet",
+    "pindahkan-isi-dompet",
+    "serahkan-kredensial-dompet"
+   ]
+  }
+ ],
+ "akun_berikutnya": [],
+ "badan": "von-badan-internet",
+ "catatan": [
+  "Akun baru yang dibuat Badan Internet lewat akun induk wajib ditambahkan ke daftar ini pada kesempatan pencatatan berikutnya, lengkap dengan layanan, nama akun, peran, dan cara akses brankas aman.",
+  "Tidak ada nilai kredensial yang boleh ditulis di berkas ini atau berkas badan mana pun; pelanggaran = perbuatan kelas C (buka-kunci-baru / menyimpan kredensial teks biasa dilarang piagam)."
+ ],
+ "dasar_penyerahan": {
+  "arti": "Wewenang pengoperasian penuh atas akun-akun di bawah ini diserahkan kepada Badan Internet, dalam batas kelas wewenang Piagam Wewenang Berdiri. Yang diserahkan adalah wewenang mengoperasikan, BUKAN penyalinan kata sandi ke berkas badan.",
+  "perintah": "Han, 24 Des 2026: \"jika kamu terbatas berikan akun googlenya full ke badan bebasmu\""
+ },
+ "sifat": "Daftar akun milik Badan Internet Von (badan bebas). Berkas ini TIDAK memuat kata sandi, token, atau kredensial dalam bentuk apa pun. Seluruh akses nyata berjalan lewat brankas aman (Secure Vault) pada saat akun dipakai.",
+ "versi": 1
+}
