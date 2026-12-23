@@ -32,14 +32,45 @@
 # saklar mati; 7 wewenang berdiri dicabut (berkas pencabutan aktif,
 # saat bangun atau di tengah sesi); 4 saklar mati aktif saat bangun;
 # 5 anggaran terlampaui; 3 rantai rusak; 2 piagam/keadaan/antrean
-# tidak sah (termasuk registrasi piagam v3 tidak sah).
+# tidak sah (termasuk registrasi piagam v3 tidak sah); 8 kunci sesi
+# dipegang sesi lain yang sedang berjalan (anti dua penulis —
+# insiden cabang seq 741, 24 Des 2026).
 import base64, json, os, sys, time
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
 import jam_logis
+import kunci_sesi
 from rantai import hash_entri, tanda_entri, kunci_dari_benih, validasi_umpan, RantaiRusak
 from backend_model import pilih_backend
+import dana
+import gerbang_pemilik
+import sumberdaya
+import perbaikan
+import perpustakaan
+import dasar_jalan
+
+# GELUNG PEROLEHAN KEMAMPUAN (pasal Tangan Internet): modulnya
+# tinggal di folder tangan-internet/modul di samping runtime ini.
+# Kegagalan memuatnya tidak menghentikan sesi: jenis tugas
+# cari-kemampuan dicatat tidak tersedia (lihat cabang dispatch).
+_MODUL_TANGAN = os.path.join(DIREKTORI, "tangan-internet", "modul")
+if _MODUL_TANGAN not in sys.path:
+    sys.path.insert(0, _MODUL_TANGAN)
+try:
+    import cari_kemampuan as _cari_kemampuan
+except Exception:  # modul tangan belum terpasang di rumah ini
+    _cari_kemampuan = None
+
+# JALUR ESKALASI MANUSIA (piagam v11, pasal Eskalasi): langkah
+# tugas yang berhenti di gerbang manusia melahirkan surat
+# eskalasi ke induk (+ pemberitahuan Reddit ke pemilik). Modul
+# dimuat aman seperti gelung: kegagalan memuat tidak menghentikan
+# sesi, dan kegagalan eskalasi dicatat terbuka, tidak disembunyikan.
+try:
+    import eskalasi as _eskalasi
+except Exception:  # modul eskalasi belum terpasang di rumah ini
+    _eskalasi = None
 from wewenang import (Wewenang, pencabutan_aktif, verifikasi_registrasi,
                       status_wewenang)
 from runtime import (PAKET, JALUR_KUNCI, JALUR_JURNAL, JALUR_PIAGAM,
@@ -74,18 +105,74 @@ def baca_antrean():
 
 class PenulisJurnal:
     """Menulis entri v2 bertanda tangan ke jurnal badan ini sendiri,
-    melanjutkan seq/prev dari ekor yang sudah terverifikasi."""
+    melanjutkan seq/prev dari ekor yang sudah terverifikasi.
+
+    PENEGAKAN KUNCI SESI DI LAPIS PENULIS (perbaikan akar cabang
+    seq 2134, 24 Des 2026): penulis mengambil kunci sesi anti dua
+    penulis saat dibangun — kunci yang sama yang diambil runtime.
+    Bila kunci sedang dipegang PROSES LAIN, pembangunan penulis
+    melempar kunci_sesi.SesiTerkunci dan tidak ada penulisan apa
+    pun: tidak ada lagi jalan menulis jurnal yang melompati kunci,
+    termasuk dari skrip uji. Runtime yang sudah memegang kunci
+    membangun penulisnya di bawah pegangan yang sama (refcount).
+    Penulis menutup pegangannya dengan tutup(); pemilik penulis
+    yang akan menyerahkan jurnal ke proses sesi lain WAJIB
+    menutupnya dulu. Sebagai sabuk kedua, tulis() memeriksa
+    kesegaran ekor dari berkas sebelum menulis: ekor yang sudah
+    maju oleh penulis lain membuat penulisan ditolak (ekor basi),
+    tidak pernah bercabang."""
 
     def __init__(self, kunci_publik_genesis):
-        benih = open(JALUR_KUNCI, "rb").read()
-        self.priv, pub = kunci_dari_benih(benih)
-        if base64.b64encode(pub).decode("ascii") != kunci_publik_genesis:
-            raise ValueError("kunci privat tidak cocok dengan kunci publik genesis")
-        entri = baca_jurnal()
-        self.seq = entri[-1]["seq"]
-        self.prev = hash_entri(entri[-1])
+        if kunci_sesi.pegang() is None:
+            raise kunci_sesi.SesiTerkunci(
+                kunci_sesi.pesan_terkunci("PenulisJurnal"))
+        self._kunci_dipegang = True
+        # EPOCH FENCING: penulis terikat pada epoch pegangan saat
+        # ia dibangun; tulis() menolak bila epoch sudah berganti
+        # (pegangan ini pernah lepas dan diambil penulis lain).
+        self._epoch = kunci_sesi.epoch_saat_ini()
+        try:
+            benih = open(JALUR_KUNCI, "rb").read()
+            self.priv, pub = kunci_dari_benih(benih)
+            if base64.b64encode(pub).decode("ascii") != kunci_publik_genesis:
+                raise ValueError("kunci privat tidak cocok dengan kunci publik genesis")
+            entri = baca_jurnal()
+            self.seq = entri[-1]["seq"]
+            self.prev = hash_entri(entri[-1])
+        except Exception:
+            self.tutup()
+            raise
+
+    def tutup(self):
+        """Tutup pegangan kunci sesi penulis ini (satu refcount).
+        Sesudah ditutup, penulis tidak bisa dipakai lagi."""
+        if getattr(self, "_kunci_dipegang", False):
+            self._kunci_dipegang = False
+            kunci_sesi.lepas()
 
     def tulis(self, jenis, isi):
+        if not self._kunci_dipegang:
+            raise kunci_sesi.SesiTerkunci(
+                "PenulisJurnal sudah ditutup; penulisan ditolak")
+        # FENCING EPOCH: epoch pegangan proses ini harus tetap
+        # epoch penulis ini. Epoch yang sudah maju berarti kunci
+        # pernah lepas dan diambil penulis lain — penulis ini
+        # basi dan ditolak, walau ekor kebetulan belum bergerak.
+        if kunci_sesi.epoch_saat_ini() != self._epoch:
+            raise kunci_sesi.SesiTerkunci(
+                f"epoch penulis basi (epoch penulis {self._epoch}, "
+                f"epoch pegangan kini {kunci_sesi.epoch_saat_ini()}); "
+                "penulisan ditolak oleh fencing epoch")
+        # Sabuk kedua anti cabang: ekor berkas harus persis ekor
+        # yang penulis ini kenal. Ekor yang sudah maju = penulis
+        # lain sudah menulis; menolak lebih aman daripada bercabang.
+        entri_terkini = baca_jurnal()
+        if (not entri_terkini or entri_terkini[-1]["seq"] != self.seq
+                or hash_entri(entri_terkini[-1]) != self.prev):
+            raise kunci_sesi.SesiTerkunci(
+                "ekor jurnal sudah maju oleh penulis lain sejak "
+                "penulis ini dibangun (ekor basi); penulisan "
+                "ditolak agar rantai tidak bercabang")
         now = sekarang()
         e = {
             "v": 2,
@@ -220,15 +307,29 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
     rencana = tugas["data"]["rencana"]
     langkah_rencana = rencana[nomor - 1]
     perbuatan = langkah_rencana["perbuatan"]
+    # Perbuatan dana mandiri (piagam v5): jalurnya sendiri lewat modul
+    # dana — pemeriksaan wewenang Kelas B PLUS penegakan saldo tercatat
+    # di jurnal (belanja melebihi saldo ditolak runtime di sana).
+    if perbuatan in dana.PERBUATAN_DANA:
+        return dana.kerjakan_langkah_dana(tugas, nomor, wewenang,
+                                          langkah_rencana)
     keterangan = langkah_rencana.get("keterangan", "")
+    # Hukum penutup piagam v12: langkah boleh menyatakan "bidang"
+    # dan "definisi" perbuatannya. Bidang diteruskan ke Wewenang:
+    # perbuatan belum bernama berbidang fondasi/keuangan terblokir
+    # Kelas C, berbidang jelas lain berjalan sebagai B sesudah
+    # dinamai di jurnal, dan tanpa bidang berhenti (tidak jelas).
     hasil_cek = wewenang.periksa(
-        perbuatan, f"Tugas {tugas['id']} langkah {nomor}/{tugas['langkah_total']}: {keterangan}")
+        perbuatan, f"Tugas {tugas['id']} langkah {nomor}/{tugas['langkah_total']}: {keterangan}",
+        bidang=langkah_rencana.get("bidang"),
+        definisi=langkah_rencana.get("definisi"))
     total_lalu = tugas["hasil"][-1]["total_berjalan"] if tugas["hasil"] else 0
     if not hasil_cek["diizinkan"]:
         return {
             "langkah": nomor,
             "perbuatan": perbuatan,
             "kelas": hasil_cek["kelas"],
+            "belum_bernama": bool(hasil_cek.get("belum_bernama")),
             "status": "diblokir",
             "nilai": 0,
             "total_berjalan": total_lalu,
@@ -240,6 +341,7 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
         "langkah": nomor,
         "perbuatan": perbuatan,
         "kelas": hasil_cek["kelas"],
+        "belum_bernama": bool(hasil_cek.get("belum_bernama")),
         "status": "jalan-tercatat" if hasil_cek["kelas"] == "B" else "jalan",
         "nilai": 1,
         "total_berjalan": total_lalu + 1,
@@ -248,6 +350,24 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
 
 
 def sesi(nama_backend=None):
+    # 0. KUNCI SESI ANTI DUA PENULIS (akar masalah insiden cabang
+    #    seq 741, 24 Des 2026): satu paket bangun hanya boleh
+    #    ditulis SATU proses runtime pada satu waktu. Kunci dipegang
+    #    sebelum pemeriksaan apa pun yang bisa berujung penulisan;
+    #    sesi kedua menolak mulai dengan pesan jelas + tercatat di
+    #    log penolakan (bukan jurnal — jurnal adalah milik penulis
+    #    tunggal yang sedang berjalan), kode keluar 8.
+    pegangan_sesi = kunci_sesi.pegang()
+    if pegangan_sesi is None:
+        info = kunci_sesi.info_pemegang() or {}
+        pesan = catat_penolakan(
+            "sesi kedua DITOLAK oleh kunci sesi anti dua penulis: "
+            f"paket bangun sedang ditulis proses lain (pid "
+            f"{info.get('pid', '?')}, sejak {info.get('sejak', '?')}); "
+            "sesi ini tidak menulis jurnal/keadaan/antrean apa pun.")
+        print(pesan)
+        return 8
+
     # 1. PIAGAM + KENDALI PEMILIK SAAT BANGUN (saklar mati + pencabutan
     #    wewenang berdiri). Keduanya diperiksa sebelum pekerjaan apa pun.
     piagam = baca_json(JALUR_PIAGAM)
@@ -274,6 +394,12 @@ def sesi(nama_backend=None):
     irama_checkpoint = int(cfg.get("irama_checkpoint_langkah", 3))
     irama_saklar = int(cfg.get("irama_periksa_saklar_langkah", 2))
     jeda = float(cfg.get("jeda_detik_per_langkah", 0.2))
+    # Parameter kerja efektif (piagam v8, pasal Perbaikan Diri
+    # Berkelanjutan): berkas konfigurasi-kerja.json — tempat perbaikan
+    # reversibel yang diterapkan badan sendiri tinggal — menimpa
+    # nilai piagam untuk parameter dalam daftar putih.
+    jeda = float(perbaikan.muat_konfigurasi(piagam).get(
+        "jeda_detik_per_langkah", jeda))
 
     # 2. VERIFIKASI RANTAI JURNAL SENDIRI.
     entri = baca_jurnal()
@@ -309,6 +435,26 @@ def sesi(nama_backend=None):
     # 4. KEADAAN + ANTREAN, lalu entri sesi-mulai.
     keadaan = baca_json(JALUR_KEADAAN)
     antrean = baca_antrean()
+    # TUGAS BERDIRI NILAI-DIRI (piagam v8, pasal Perbaikan Diri
+    # Berkelanjutan): penilaian diri berkala adalah kewajiban
+    # berdiri, bukan menunggu perintah. Bila siklus terakhir lebih
+    # tua dari interval piagam dan belum ada tugas nilai-diri yang
+    # menunggu, tambahkan satu ke antrean sesi ini.
+    tugas_berdiri = perbaikan.pastikan_tugas_berdiri(
+        antrean, keadaan, piagam)
+    if tugas_berdiri is not None:
+        simpan_json_atomik(JALUR_ANTREAN, antrean)
+    # TUGAS BERDIRI DASAR BERJALAN (piagam v13): cari-riset-buat
+    # skill dan jelajah sumber daya adalah dasar berjalan badan
+    # (ketetapan Han 24 Des 2026), berpasangan irama dengan
+    # nilai-diri. Antrean selalu memuat satu tugas aktif dari
+    # masing-masing jenis; topik riset berputar dari daftar
+    # kebutuhan badan sendiri.
+    tugas_dasar_jalan = dasar_jalan.pastikan_tugas_dasar_jalan(
+        antrean, keadaan, piagam)
+    if tugas_dasar_jalan:
+        simpan_json_atomik(JALUR_ANTREAN, antrean)
+        simpan_json_atomik(JALUR_KEADAAN, keadaan)
     sesi_ke = int(keadaan.get("sesi_selesai", 0)) + 1
     sesi_id = f"sesi-{sesi_ke}"
     penulis = PenulisJurnal(kunci_publik)
@@ -333,12 +479,31 @@ def sesi(nama_backend=None):
             f"melampaui anggaran {batas_biaya}; sesi dibatalkan.")
         print(pesan)
         return 5
+    # 4b. PERPUSTAKAAN KEMAMPUAN: indeks kemampuan dimuat setiap
+    # bangun; versi + jumlah bidangnya tercatat di entri sesi-mulai
+    # dan di blok "perpustakaan" keadaan. Perpustakaan adalah
+    # pengetahuan metode, bukan fondasi: kegagalan memuatnya dicatat
+    # terbuka di sesi-mulai dan sesi tetap berjalan, bukan ditutupi.
+    try:
+        info_pustaka = perpustakaan.ringkasan_bangun()
+        teks_pustaka = (
+            f"Perpustakaan kemampuan v{info_pustaka['versi']} dimuat: "
+            f"{info_pustaka['jumlah_bidang']} bidang "
+            f"({', '.join(info_pustaka['bidang'])}).")
+    except perpustakaan.PerpustakaanRusak as ex:
+        info_pustaka = {"versi": None, "jumlah_bidang": 0,
+                        "bidang": [], "galat": str(ex)}
+        teks_pustaka = (f"Perpustakaan kemampuan GAGAL dimuat: {ex}. "
+                        "Sesi berjalan tanpa perpustakaan; kegagalan "
+                        "ini tercatat, bukan ditutupi.")
     penulis.tulis("sesi-mulai",
                   f"Sesi {sesi_ke} bangun (runtime v2). Rantai sendiri sah "
                   f"sampai seq {entri[-1]['seq']}. Antrean: {ringkas_antrean}. "
                   f"Batas sesi: {batas_langkah} langkah / {batas_detik} detik; "
                   f"checkpoint tiap {irama_checkpoint} langkah. "
+                  f"{teks_pustaka} "
                   f"Catatan backend: {hasil_awal['teks']}")
+    keadaan["perpustakaan"] = info_pustaka
     keadaan["status"] = "bekerja"
     keadaan["sesi_aktif"] = sesi_id
     keadaan["waktu_bangun_terakhir"] = sekarang().isoformat(timespec="seconds")
@@ -360,13 +525,103 @@ def sesi(nama_backend=None):
         if langkah_sesi >= batas_langkah or (time.monotonic() - t_mulai) >= batas_detik:
             break
         tugas_terakhir = tugas["id"]
+        # GERBANG TUGAS BERTANDA TANGAN PEMILIK (piagam v7, pasal
+        # Otentikasi Perintah): tugas bersumber EKSTERNAL yang mengaku
+        # dari pemilik wajib membawa tanda tangan Ed25519 yang sah
+        # terhadap kunci pemilik terdaftar di piagam SEBELUM langkah
+        # pertamanya. Tanpa tanda tangan sah: ditolak, dicatat sebagai
+        # entri tugas-ditolak-tak-berhak, ditandai "ditolak" di
+        # antrean, dan sesi MELANJUTKAN pekerjaan lain. Bertanda
+        # tangan sah: diterima sebagai perbuatan Kelas B
+        # (ambil-tugas-pemilik, entri laporan-wewenang). Tugas
+        # internal jadwal badan sendiri tidak melewati gerbang ini.
+        if gerbang_pemilik.perlu_gerbang(tugas):
+            sah_tugas, alasan_gerbang = gerbang_pemilik.verifikasi_tugas(
+                tugas, piagam)
+            if not sah_tugas:
+                penulis.tulis(
+                    "tugas-ditolak-tak-berhak",
+                    f"Tugas eksternal {tugas['id']} ('{tugas['judul']}') "
+                    f"DITOLAK di Gerbang Tugas Bertanda Tangan Pemilik: "
+                    f"{alasan_gerbang}. Klaim identitas tanpa tanda "
+                    f"tangan sah adalah data dari orang asing, bukan "
+                    f"perintah pemilik.")
+                catat_penolakan(
+                    f"tugas eksternal {tugas['id']} ditolak gerbang "
+                    f"pemilik: {alasan_gerbang}")
+                tugas["status"] = "ditolak"
+                tugas["alasan_ditolak"] = alasan_gerbang
+                tugas["diperbarui"] = sekarang().isoformat(timespec="seconds")
+                simpan_json_atomik(JALUR_ANTREAN, antrean)
+                continue
+            wewenang.periksa(
+                "ambil-tugas-pemilik",
+                f"Tugas eksternal {tugas['id']} ('{tugas['judul']}') "
+                f"DITERIMA di Gerbang Tugas Bertanda Tangan Pemilik: "
+                f"{alasan_gerbang}.")
+            tugas["gerbang_pemilik_lolos"] = True
+            tugas["diperbarui"] = sekarang().isoformat(timespec="seconds")
+            simpan_json_atomik(JALUR_ANTREAN, antrean)
         if tugas["status"] == "menunggu":
             tugas["status"] = "berjalan"
             simpan_json_atomik(JALUR_ANTREAN, antrean)
         nomor = tugas["langkah_selesai"] + 1
 
-        if tugas.get("jenis") == "rangkaian-perbuatan":
+        if tugas.get("jenis") == "nilai-diri":
+            # Tugas penilaian diri berkala (piagam v8): langkahnya
+            # dikerjakan modul perbaikan — klasifikasi perbuatan
+            # (nilai-diri Kelas A, terapan Kelas B, fondasi Kelas C
+            # diblokir) terjadi di dalam modul, sebelum bertindak.
+            hasil = perbaikan.kerjakan_langkah_nilai_diri(
+                tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") == "rangkaian-perbuatan":
             hasil = kerjakan_perbuatan(tugas, nomor, wewenang, backend)
+        elif tugas.get("jenis") == "cari-kemampuan":
+            # GELUNG PEROLEHAN KEMAMPUAN (pasal Tangan Internet):
+            # cari jalan resmi -> susun alat -> uji -> daftar ke
+            # perpustakaan (Kelas B). Klasifikasi perbuatan terjadi
+            # di dalam modul sebelum bertindak; gerbang manusia
+            # menghentikan gelung di langkah 1 dengan entri
+            # kemampuan-butuh-manusia.
+            if _cari_kemampuan is None:
+                wewenang.periksa(
+                    "kerja-langkah-internal",
+                    f"Tugas {tugas['id']} langkah {nomor}: modul "
+                    f"tangan-internet tidak termuat di rumah ini.")
+                hasil = {"langkah": nomor, "jenis": "cari-kemampuan",
+                         "status": "modul-tidak-tersedia", "nilai": 0,
+                         "total_berjalan": (tugas["hasil"][-1]
+                                            ["total_berjalan"]
+                                            if tugas["hasil"] else 0),
+                         "baris": (f"langkah {nomor}: modul "
+                                   f"cari_kemampuan tidak tersedia; "
+                                   f"tercatat, tidak diklaim jalan")}
+            else:
+                hasil = _cari_kemampuan.kerjakan_langkah_cari_kemampuan(
+                    tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") == "riset-buat-skill":
+            # DASAR BERJALAN (piagam v13): cari -> riset -> buat
+            # skill. Klasifikasi perbuatan (riset-buat-skill dan
+            # tulis-skill-perpustakaan, Kelas B) terjadi di dalam
+            # modul dasar_jalan sebelum setiap langkah.
+            hasil = dasar_jalan.kerjakan_langkah_riset(
+                tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") == "jelajah-sumberdaya":
+            # DASAR BERJALAN (piagam v13): badan memindai sendiri
+            # tumpukan sumber dayanya dari sumber resmi penyedia;
+            # temuan tercatat sebagai CALON di buku sumber daya
+            # (Kelas B: jelajah-sumberdaya, catat-calon-
+            # sumberdaya).
+            hasil = dasar_jalan.kerjakan_langkah_jelajah(
+                tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") in ("kumpul-sumberdaya", "pastikan-hidup"):
+            # MISI BERDIRI UTAMA (pasal Misi Berdiri piagam): dua
+            # pekerjaan berdiri badan — menumpuk sumber daya
+            # kehidupan dan memastikan kehidupannya. Setiap langkah
+            # melewati pemeriksaan perbuatan misi Kelas B dan
+            # pencatatannya hidup di modul sumberdaya.
+            hasil = sumberdaya.kerjakan_langkah_sumberdaya(
+                tugas, nomor, wewenang)
         else:
             # Langkah kerja internal tugas hitung-bertahap = kelas A:
             # diklasifikasikan (diam-diam) sebelum dikerjakan.
@@ -379,6 +634,61 @@ def sesi(nama_backend=None):
         # Titik lanjut tahan-bunuh: hasil langkah tersimpan atomik
         # SEBELUM checkpoint jurnal dan sebelum langkah berikutnya.
         simpan_json_atomik(JALUR_ANTREAN, antrean)
+        # JALUR ESKALASI MANUSIA (piagam v11): langkah yang
+        # berhenti di gerbang manusia wajib melahirkan surat
+        # eskalasi — berhenti diam adalah pelanggaran piagam.
+        # Eskalasi adalah pekerjaan tambahan sesudah titik lanjut
+        # tersimpan; kegagalannya dicatat sebagai entri jurnal,
+        # tidak pernah menyembunyikan hasil langkah itu sendiri.
+        if hasil.get("status") == "berhenti-gerbang-manusia":
+            if _eskalasi is None:
+                penulis.tulis(
+                    "eskalasi-gagal",
+                    f"Tugas {tugas['id']} berhenti di gerbang "
+                    f"manusia tetapi modul eskalasi tidak termuat "
+                    f"di rumah ini; surat eskalasi TIDAK lahir. "
+                    f"Dicatat terbuka sebagai utang eskalasi.")
+            else:
+                try:
+                    _data_tugas = tugas.get("data", {})
+                    _cari_tugas = _data_tugas.get("_cari", {})
+                    _butir = {
+                        "terhalang": (
+                            f"kebutuhan "
+                            f"'{_data_tugas.get('kebutuhan', '')}' "
+                            f"berhenti di gerbang manusia: "
+                            f"{', '.join(_cari_tugas.get('gerbang_manusia') or [])}"),
+                        "layanan": ("layanan pada kebutuhan gelung "
+                                    "cari-kemampuan"),
+                        "alamat": (_data_tugas.get("dokumentasi_url")
+                                   or f"id kemampuan: "
+                                      f"{_data_tugas.get('id_kemampuan', '-')}"),
+                        "langkah_dicoba": [
+                            "gelung cari-kemampuan langkah 1: "
+                            "membaca kebutuhan dan dokumentasi "
+                            "resmi, lalu mendeteksi gerbang manusia",
+                            "gelung BERHENTI di langkah 1; langkah "
+                            "susun/uji/daftar tidak dijalankan "
+                            "untuk butir ini",
+                        ],
+                        "dibutuhkan": (
+                            "satu tindakan manusia satu kali pada "
+                            "gerbang tersebut untuk kebutuhan ini, "
+                            "lalu butir dapat dicoba lagi oleh "
+                            "gelung"),
+                        "kapan": sekarang().isoformat(timespec="seconds"),
+                        "sumber_entri_id": None,
+                        "sumber_jenis": "tugas-cari-kemampuan",
+                    }
+                    _eskalasi.kirim_eskalasi(
+                        penulis, wewenang, piagam, _butir)
+                except Exception as _ex_eskalasi:
+                    penulis.tulis(
+                        "eskalasi-gagal",
+                        f"Eskalasi untuk tugas {tugas['id']} GAGAL "
+                        f"dibangkitkan: {type(_ex_eskalasi).__name__}: "
+                        f"{_ex_eskalasi}. Butir butuh-manusia ini "
+                        f"belum punya surat; dicatat terbuka.")
         langkah_sesi += 1
         tulis_denyut(sesi_id, "bekerja", tugas["id"], nomor, tugas["langkah_total"])
 
@@ -386,6 +696,25 @@ def sesi(nama_backend=None):
         if tugas_habis:
             tugas["status"] = "selesai"
             simpan_json_atomik(JALUR_ANTREAN, antrean)
+            if tugas.get("jenis") == "nilai-diri":
+                # Cap waktu siklus penilaian diri terakhir: dasar
+                # penjadwalan tugas berdiri berikutnya (piagam v8).
+                keadaan_berjalan = baca_json(JALUR_KEADAAN)
+                keadaan_berjalan["nilai_diri_terakhir_ts"] = (
+                    sekarang().isoformat(timespec="seconds"))
+                keadaan_berjalan["nilai_diri_terakhir_id"] = tugas["id"]
+                simpan_json_atomik(JALUR_KEADAAN, keadaan_berjalan)
+            if tugas.get("jenis") in ("riset-buat-skill",
+                                      "jelajah-sumberdaya"):
+                # Cap waktu dasar berjalan terakhir (piagam v13).
+                keadaan_berjalan = baca_json(JALUR_KEADAAN)
+                kunci_cap = ("riset_buat_skill"
+                             if tugas.get("jenis") == "riset-buat-skill"
+                             else "jelajah_sumberdaya")
+                keadaan_berjalan[kunci_cap + "_terakhir_ts"] = (
+                    sekarang().isoformat(timespec="seconds"))
+                keadaan_berjalan[kunci_cap + "_terakhir_id"] = tugas["id"]
+                simpan_json_atomik(JALUR_KEADAAN, keadaan_berjalan)
             total = tugas["hasil"][-1]["total_berjalan"]
             penulis.tulis(
                 "checkpoint",
