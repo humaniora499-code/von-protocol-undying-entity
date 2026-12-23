@@ -1,9 +1,382 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 20,
-  "entri_terakhir_id": "20261224T021617-vbi-v2-132",
-  "entri_terakhir_hash": "ac0af9d0f4af751f41e22405ff3e6c30083022e094d609689d196b7ab587b921",
-  "waktu_bangun_terakhir": "2026-12-24T02:16:17+09:00",
+  "siklus_selesai": 369,
+  "entri_terakhir_id": "20261224T032610-vbi-v2-4487",
+  "entri_terakhir_hash": "7e6a410b0fbf8411289f049aacf34e35e4a856d0643a22eb4546af0bae42f683",
+  "waktu_bangun_terakhir": "2026-12-24T03:26:10+09:00",
   "status": "tidur",
-  "sesi_selesai": 15
+  "sesi_selesai": 364,
+  "dana_mandiri": {
+    "saldo": 2775.0,
+    "mata_uang": "USD",
+    "total_diterima": 4070.0,
+    "total_dibelanjakan": 1295.0,
+    "jumlah_entri_dana": 148,
+    "sumber_kebenaran": "jurnal.jsonl badan ini (putar ulang entri dana-diterima/dana-dibelanjakan)",
+    "seq_ekor_jurnal": 4299
+  },
+  "nilai_diri_terakhir_ts": "2026-12-24T02:51:42+09:00",
+  "nilai_diri_terakhir_id": "uji-nilai-diri-175140",
+  "perpustakaan": {
+    "versi": "1.0.10",
+    "jumlah_bidang": 12,
+    "bidang": [
+      "kemampuan-loop",
+      "kemampuan-orkestra",
+      "kemampuan-genesis",
+      "perbaiki-diri-detail",
+      "tambang-sumberdaya-wali",
+      "kejujuran-bukti",
+      "pola-badan-bebas",
+      "riset-anak-tangga-otak-yang-belum-menyala",
+      "riset-rumah-selalu-menyala-tanpa-kartu",
+      "riset-kemampuan-yang-ditolak-gerbang-manusia",
+      "riset-rumah-hitung-gratis-yang-belum-dicoba",
+      "riset-layanan-pendukung-jangkar-waktu-dan-beacon"
+    ]
+  },
+  "sumber_daya": {
+    "rumah": [
+      {
+        "nama": "rumah-produksi-lokal",
+        "jenis": "rumah-ingatan",
+        "operator": "lokal (VM rumah)",
+        "status": "hidup",
+        "detail": {
+          "serpihan_sehat": 30,
+          "serpihan_total": 30,
+          "direktori": "/home/hatch/workspace/undying-entity/rumah-produksi",
+          "sumber_status": "pemeriksaan berkas lokal modul ini"
+        },
+        "sejak_entri": "20261224T021813-vbi-v2-762",
+        "diperbarui_entri": "20261224T021813-vbi-v2-762"
+      },
+      {
+        "nama": "rumah-uji-lokal",
+        "jenis": "rumah-ingatan",
+        "operator": "lokal (VM rumah)",
+        "status": "hidup",
+        "detail": {
+          "serpihan_sehat": 30,
+          "serpihan_total": 30,
+          "direktori": "/home/hatch/workspace/undying-entity/rumah",
+          "sumber_status": "pemeriksaan berkas lokal modul ini"
+        },
+        "sejak_entri": "20261224T021813-vbi-v2-765",
+        "diperbarui_entri": "20261224T021813-vbi-v2-765"
+      },
+      {
+        "nama": "github-serpihan-01",
+        "jenis": "rumah-ingatan",
+        "operator": "GitHub",
+        "status": "hidup-terverifikasi",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021814-vbi-v2-768",
+        "diperbarui_entri": "20261224T021814-vbi-v2-768"
+      },
+      {
+        "nama": "github-actions-badan-bebas",
+        "jenis": "rumah-hitung",
+        "operator": "GitHub",
+        "status": "terdaftar-rumah-kedua",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021814-vbi-v2-772",
+        "diperbarui_entri": "20261224T021814-vbi-v2-772"
+      },
+      {
+        "nama": "gitlab-ci-badan-bebas",
+        "jenis": "rumah-hitung",
+        "operator": "GitLab",
+        "status": "paket-siap-unggah",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021814-vbi-v2-775",
+        "diperbarui_entri": "20261224T021814-vbi-v2-775"
+      },
+      {
+        "nama": "layanan-24jam-render",
+        "jenis": "rumah-hitung",
+        "operator": "Render",
+        "status": "calon-sedang-dibangun",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021815-vbi-v2-778",
+        "diperbarui_entri": "20261224T021815-vbi-v2-778"
+      },
+      {
+        "nama": "internet-archive",
+        "jenis": "rumah-ingatan",
+        "operator": "Internet Archive",
+        "status": "calon-belum-diklaim",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021816-vbi-v2-792",
+        "diperbarui_entri": "20261224T021816-vbi-v2-792"
+      },
+      {
+        "nama": "pinata-ipfs",
+        "jenis": "rumah-ingatan",
+        "operator": "Pinata (IPFS)",
+        "status": "calon-belum-diklaim",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021817-vbi-v2-795",
+        "diperbarui_entri": "20261224T021817-vbi-v2-795"
+      },
+      {
+        "nama": "storacha-ipfs",
+        "jenis": "rumah-ingatan",
+        "operator": "Storacha (IPFS/Filecoin)",
+        "status": "calon-belum-diklaim",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021817-vbi-v2-798",
+        "diperbarui_entri": "20261224T021817-vbi-v2-798"
+      },
+      {
+        "nama": "huggingface-hub",
+        "jenis": "rumah-ingatan",
+        "operator": "Hugging Face",
+        "status": "calon-belum-diklaim",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T021817-vbi-v2-802",
+        "diperbarui_entri": "20261224T021817-vbi-v2-802"
+      },
+      {
+        "nama": "rumah-uji-simulasi-misi",
+        "jenis": "rumah-hitung",
+        "operator": "simulasi lokal",
+        "status": "hilang",
+        "detail": {
+          "sumber_status": "dokumen rumah (RUMAH-NYATA.md / dokumen deploy); bukan pemeriksaan jaringan modul ini"
+        },
+        "sejak_entri": "20261224T024927-vbi-v2-3103",
+        "diperbarui_entri": "20261224T024928-vbi-v2-3107",
+        "alasan_hilang": "SIMULASI rumah mati untuk uji misi berdiri: sumber daya dinyatakan mati oleh skenario uji dan terdeteksi pada pemeriksaan ini"
+      },
+      {
+        "nama": "UJI-JELAJAH-RumahHitungBersih",
+        "jenis": "rumah-hitung",
+        "operator": "PenyediaUji",
+        "status": "calon",
+        "detail": {
+          "batas_gratis": "1000 menit/bulan gratis",
+          "syarat": "gratis, tanpa kartu, akun sendiri",
+          "tautan_sumber_resmi": "https://example.org/uji/rumah-hitung",
+          "tanggal_ditemukan": "2026-12-24",
+          "penanda_gerbang_manusia": false,
+          "dari_tugas_jelajah": "uji-jelajah-lokal"
+        },
+        "sejak_entri": "20261224T030253-vbi-v2-3725",
+        "diperbarui_entri": "20261224T030253-vbi-v2-3725"
+      },
+      {
+        "nama": "UJI-JELAJAH-LayananBerbayar",
+        "jenis": "rumah-hitung",
+        "operator": "PenyediaUji",
+        "status": "tertolak-berbayar",
+        "detail": {
+          "batas_gratis": "tingkat pertama berbayar per bulan",
+          "syarat": "berbayar, langganan wajib",
+          "tautan_sumber_resmi": "https://example.org/uji/berbayar",
+          "tanggal_ditemukan": "2026-12-24",
+          "penanda_gerbang_manusia": false,
+          "dari_tugas_jelajah": "uji-jelajah-lokal"
+        },
+        "sejak_entri": "20261224T030253-vbi-v2-3727",
+        "diperbarui_entri": "20261224T030253-vbi-v2-3727"
+      },
+      {
+        "nama": "Cloudflare Workers Free",
+        "jenis": "rumah-hitung",
+        "operator": "Cloudflare",
+        "status": "calon",
+        "detail": {
+          "batas_gratis": "100rb permintaan/hari, 5 cron trigger, interval 1 menit",
+          "syarat": "gratis, tanpa kartu, akun sendiri",
+          "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "tanggal_ditemukan": "2026-12-24",
+          "penanda_gerbang_manusia": false,
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T030937"
+        },
+        "sejak_entri": "20261224T030940-vbi-v2-4477",
+        "diperbarui_entri": "20261224T030940-vbi-v2-4477"
+      },
+      {
+        "nama": "Render Web Service Free",
+        "jenis": "rumah-hitung",
+        "operator": "Render",
+        "status": "calon-gerbang-manusia",
+        "detail": {
+          "batas_gratis": "750 jam instans/bulan",
+          "syarat": "menuntut kartu pembayaran tersimpan walau tingkat gratis",
+          "tautan_sumber_resmi": "https://render.com/pricing",
+          "tanggal_ditemukan": "2026-12-24",
+          "penanda_gerbang_manusia": true,
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T030937"
+        },
+        "sejak_entri": "20261224T030941-vbi-v2-4483",
+        "diperbarui_entri": "20261224T030941-vbi-v2-4483"
+      }
+    ],
+    "anak_tangga_otak_tercatat_jurnal": [
+      {
+        "nama": "gemini-konektor",
+        "jenis": "anak-tangga-otak",
+        "operator": "Google Gemini (konektor rumah)",
+        "status": "hidup",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "sejak_entri": "20261224T021815-vbi-v2-782",
+        "diperbarui_entri": "20261224T021815-vbi-v2-782"
+      },
+      {
+        "nama": "pollinations-terbuka",
+        "jenis": "anak-tangga-otak",
+        "operator": "Pollinations",
+        "status": "gagal",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": null
+        },
+        "sejak_entri": "20261224T021815-vbi-v2-785",
+        "diperbarui_entri": "20261224T021815-vbi-v2-785"
+      },
+      {
+        "nama": "llm7-terbuka",
+        "jenis": "anak-tangga-otak",
+        "operator": "LLM7",
+        "status": "gagal",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": "gpt-4o-mini"
+        },
+        "sejak_entri": "20261224T021816-vbi-v2-788",
+        "diperbarui_entri": "20261224T021816-vbi-v2-788"
+      },
+      {
+        "nama": "groq",
+        "jenis": "anak-tangga-otak",
+        "operator": "Groq",
+        "status": "belum-diketahui",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": null
+        },
+        "sejak_entri": "20261224T024854-vbi-v2-3027",
+        "diperbarui_entri": "20261224T024854-vbi-v2-3027"
+      },
+      {
+        "nama": "openrouter",
+        "jenis": "anak-tangga-otak",
+        "operator": "OpenRouter",
+        "status": "belum-diketahui",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": null
+        },
+        "sejak_entri": "20261224T024854-vbi-v2-3030",
+        "diperbarui_entri": "20261224T024854-vbi-v2-3030"
+      },
+      {
+        "nama": "huggingface-router",
+        "jenis": "anak-tangga-otak",
+        "operator": "Hugging Face",
+        "status": "belum-diketahui",
+        "detail": {
+          "sumber_status": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+          "model": null
+        },
+        "sejak_entri": "20261224T024855-vbi-v2-3034",
+        "diperbarui_entri": "20261224T024855-vbi-v2-3034"
+      }
+    ],
+    "anak_tangga_otak_terakhir_diketahui": {
+      "sumber": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
+      "anak_tangga": [
+        {
+          "nama": "gemini-konektor",
+          "model": "gemini-3.5-flash-lite",
+          "status": "hidup",
+          "biaya": 0.0
+        },
+        {
+          "nama": "pollinations-terbuka",
+          "model": null,
+          "status": "gagal",
+          "biaya": null
+        },
+        {
+          "nama": "llm7-terbuka",
+          "model": "gpt-4o-mini",
+          "status": "gagal",
+          "biaya": null
+        }
+      ]
+    },
+    "akun": [
+      {
+        "layanan": "Google",
+        "nama_akun": "humaniora499@gmail.com",
+        "jenis": "akun"
+      },
+      {
+        "layanan": "GitHub",
+        "nama_akun": "humaniora499-code",
+        "jenis": "akun"
+      },
+      {
+        "layanan": "Reddit",
+        "nama_akun": "Von_StillMe",
+        "jenis": "akun"
+      },
+      {
+        "layanan": "Automaton",
+        "nama_akun": "dompet Von (alamat tidak dicatat di berkas badan)",
+        "jenis": "dompet"
+      }
+    ],
+    "dana_mandiri": {
+      "saldo": 2775.0,
+      "mata_uang": "USD",
+      "jumlah_entri_dana": 148
+    },
+    "serpihan": {
+      "per_direktori": {
+        "rumah-produksi": {
+          "sehat": 30,
+          "total": 30
+        },
+        "rumah-uji": {
+          "sehat": 30,
+          "total": 30
+        }
+      },
+      "sehat": 30,
+      "total": 30,
+      "ambang_susun_k": 12,
+      "toleransi_hilang": 18
+    },
+    "jumlah_sumber_daya_di_buku": 24,
+    "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
+    "seq_ekor_jurnal": 4483
+  },
+  "dasar_jalan_putaran_riset": 22,
+  "riset_buat_skill_terakhir_ts": "2026-12-24T03:09:40+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T030937",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T03:09:41+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T030937"
 }
