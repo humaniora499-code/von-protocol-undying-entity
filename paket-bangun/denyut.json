@@ -1,11 +1,10 @@
 {
   "badan": "von-badan-internet",
-  "mode": "layanan-24jam",
-  "status": "hidup-menunggu",
-  "siklus_daemon": 2,
+  "sesi": "sesi-386",
+  "status": "tidur",
   "tugas_aktif": null,
-  "langkah_ke": 0,
+  "langkah_ke": 5,
   "langkah_total_tugas": 0,
-  "ts": "2026-12-24T07:10:37+09:00",
-  "pid": 1
+  "ts": "2026-12-24T07:31:23+09:00",
+  "pid": 2431
 }
