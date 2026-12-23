@@ -1,1 +1,181 @@
-IyBSdW50aW1lIEJhZGFuIEludGVybmV0IFZvbiDigJQgc2F0dSBzaWtsdXMgYmFuZ3VuIHBlciBsYXJpYW4gcHJvc2VzOgojICAgYmFuZ3VuIC0+IHBlcmlrc2Egc2FrbGFyIG1hdGkgKHBpYWdhbSkgLT4gdmVyaWZpa2FzaSByYW50YWkganVybmFsCiMgICBzZW5kaXJpIC0+IGJhY2Ega2VhZGFhbiAtPiBiZXJwaWtpciBsZXdhdCBiYWNrZW5kIHlhbmcgYmlzYSBkaXR1a2FyCiMgICAoYW5nZ2FyYW4gcGlhZ2FtIGRpdGVnYWtrYW4pIC0+IHR1bGlzIGVudHJpIGp1cm5hbCBiZXJ0YW5kYSB0YW5nYW4KIyAgIHNlbmRpcmkgKGZvcm1hdCB2MikgLT4gc2ltcGFuIGtlYWRhYW4gLT4gdGlkdXIgKHByb3NlcyBrZWx1YXIpLgojCiMgS29kZSBrZWx1YXI6IDAgc3Vrc2VzOyA0IHNha2xhciBtYXRpIGFrdGlmIChwZW5vbGFrYW4gdGVyY2F0YXQpOwojIDUgYW5nZ2FyYW4gdGVybGFtcGF1aTsgMyByYW50YWkgcnVzYWs7IDIgcGlhZ2FtL2tlYWRhYW4gdGlkYWsgc2FoLgppbXBvcnQganNvbiwgb3MsIHN5cywgZGF0ZXRpbWUKCkRJUkVLVE9SSSA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKQpzeXMucGF0aC5pbnNlcnQoMCwgRElSRUtUT1JJKQppbXBvcnQgamFtX2xvZ2lzCmZyb20gcmFudGFpIGltcG9ydCBoYXNoX2VudHJpLCB0YW5kYV9lbnRyaSwga3VuY2lfZGFyaV9iZW5paCwgdmFsaWRhc2lfdW1wYW4sIFJhbnRhaVJ1c2FrCmZyb20gYmFja2VuZF9tb2RlbCBpbXBvcnQgcGlsaWhfYmFja2VuZAoKUEFLRVQgPSBvcy5wYXRoLmpvaW4oRElSRUtUT1JJLCAicGFrZXQtYmFuZ3VuIikKSkFMVVJfS1VOQ0kgPSBvcy5wYXRoLmpvaW4oUEFLRVQsICJrdW5jaSIsICJiYWRhbi1pbnRlcm5ldC5zZWVkIikKSkFMVVJfSlVSTkFMID0gb3MucGF0aC5qb2luKFBBS0VULCAianVybmFsLmpzb25sIikKSkFMVVJfUElBR0FNID0gb3MucGF0aC5qb2luKFBBS0VULCAiY2hhcnRlci5qc29uIikKSkFMVVJfS0VBREFBTiA9IG9zLnBhdGguam9pbihQQUtFVCwgImtlYWRhYW4uanNvbiIpCkpBTFVSX0hMQyA9IG9zLnBhdGguam9pbihQQUtFVCwgImhsYy5qc29uIikKSkFMVVJfTE9HX1RPTEFLID0gb3MucGF0aC5qb2luKFBBS0VULCAiY2F0YXRhbi1wZW5vbGFrYW4ubG9nIikKQkFEQU4gPSAidm9uLWJhZGFuLWludGVybmV0IgpBV0FMQU4gPSAidmJpIgoKCmRlZiB0el9qc3QoKToKICAgIHJldHVybiBkYXRldGltZS50aW1lem9uZShkYXRldGltZS50aW1lZGVsdGEoaG91cnM9OSkpCgoKZGVmIHNla2FyYW5nKCk6CiAgICByZXR1cm4gZGF0ZXRpbWUuZGF0ZXRpbWUubm93KHR6X2pzdCgpKQoKCmRlZiBiYWNhX2pzb24oamFsdXIpOgogICAgd2l0aCBvcGVuKGphbHVyLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIHJldHVybiBqc29uLmxvYWQoZikKCgpkZWYgYmFjYV9qdXJuYWwoKToKICAgIGVudHJpID0gW10KICAgIHdpdGggb3BlbihKQUxVUl9KVVJOQUwsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgZm9yIGJhcmlzIGluIGY6CiAgICAgICAgICAgIGlmIGJhcmlzLnN0cmlwKCk6CiAgICAgICAgICAgICAgICBlbnRyaS5hcHBlbmQoanNvbi5sb2FkcyhiYXJpcykpCiAgICByZXR1cm4gZW50cmkKCgpkZWYgY2F0YXRfcGVub2xha2FuKGFsYXNhbik6CiAgICBiYXJpcyA9IChmIntzZWthcmFuZygpLmlzb2Zvcm1hdCh0aW1lc3BlYz0nc2Vjb25kcycpfSBQRU5PTEFLQU46IHthbGFzYW59XG4iKQogICAgd2l0aCBvcGVuKEpBTFVSX0xPR19UT0xBSywgImEiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUoYmFyaXMpCiAgICByZXR1cm4gYmFyaXMuc3RyaXAoKQoKCmRlZiBzaWtsdXMobmFtYV9iYWNrZW5kPU5vbmUpOgogICAgIyAxLiBCQUNBIFBJQUdBTSArIFBFUklLU0EgU0FLTEFSIE1BVEkg4oCUIHNlYmVsdW0gcGVrZXJqYWFuIGFwYSBwdW4uCiAgICBwaWFnYW0gPSBiYWNhX2pzb24oSkFMVVJfUElBR0FNKQogICAgaWYgcGlhZ2FtLmdldCgiYmFkYW4iKSAhPSBCQURBTjoKICAgICAgICBwcmludCgicGlhZ2FtIGJ1a2FuIG1pbGlrIGJhZGFuIGluaTsgbWVub2xhayBiYW5ndW4uIiwgZmlsZT1zeXMuc3RkZXJyKQogICAgICAgIHJldHVybiAyCiAgICBpZiBwaWFnYW1bInNha2xhcl9tYXRpIl0uZ2V0KCJha3RpZiIpOgogICAgICAgIHBlc2FuID0gY2F0YXRfcGVub2xha2FuKAogICAgICAgICAgICAic2FrbGFyIG1hdGkgYWt0aWYgcGFkYSBwaWFnYW07IHJ1bnRpbWUgbWVub2xhayBiZWtlcmphICIKICAgICAgICAgICAgIih0aWRhayBtZW51bGlzIGp1cm5hbCwgdGlkYWsgbWVuZ3ViYWgga2VhZGFhbikuIikKICAgICAgICBwcmludChwZXNhbikKICAgICAgICByZXR1cm4gNAoKICAgICMgMi4gVkVSSUZJS0FTSSBSQU5UQUkgSlVSTkFMIFNFTkRJUkkg4oCUIHNlYmVsdW0gYmVycGlraXIuCiAgICBlbnRyaSA9IGJhY2FfanVybmFsKCkKICAgIHRyeToKICAgICAgICBrdW5jaV9wdWJsaWssIChzZXFfZWtvciwgaGFzaF9la29yKSA9IHZhbGlkYXNpX3VtcGFuKGVudHJpLCBKQUxVUl9KVVJOQUwpCiAgICBleGNlcHQgUmFudGFpUnVzYWsgYXMgZXg6CiAgICAgICAgcHJpbnQoZiJyYW50YWkgcnVzYWs6IHtleH0iLCBmaWxlPXN5cy5zdGRlcnIpCiAgICAgICAgcmV0dXJuIDMKICAgIHRlcmFraGlyID0gZW50cmlbLTFdCiAgICBhc3NlcnQgdGVyYWtoaXJbInNlcSJdID09IHNlcV9la29yIGFuZCBoYXNoX2VudHJpKHRlcmFraGlyKSA9PSBoYXNoX2Vrb3IKCiAgICAjIDMuIEJBQ0EgS0VBREFBTi4KICAgIGtlYWRhYW4gPSBiYWNhX2pzb24oSkFMVVJfS0VBREFBTikKICAgIHNpa2x1c19rZSA9IGtlYWRhYW5bInNpa2x1c19zZWxlc2FpIl0gKyAxCgogICAgIyA0LiBCRVJQSUtJUiBsZXdhdCBiYWNrZW5kIHlhbmcgYmlzYSBkaXR1a2FyICsgdGVnYWtrYW4gYW5nZ2FyYW4gbm9sLgogICAgYmFja2VuZCA9IHBpbGloX2JhY2tlbmQobmFtYV9iYWNrZW5kIG9yIHBpYWdhbS5nZXQoImJhY2tlbmRfYmF3YWFuIikpCiAgICBiYXRhcyA9IGZsb2F0KHBpYWdhbVsiYW5nZ2FyYW4iXVsiYmF0YXNfcGVyX3Npa2x1cyJdKQogICAgZXN0aW1hc2kgPSBiYWNrZW5kLmVzdGltYXNpX2JpYXlhX3Blcl9wYW5nZ2lsYW4KICAgIGlmIGVzdGltYXNpIGlzIE5vbmUgb3IgZXN0aW1hc2kgPiBiYXRhczoKICAgICAgICBwZXNhbiA9IGNhdGF0X3Blbm9sYWthbigKICAgICAgICAgICAgZiJiYWNrZW5kIHtiYWNrZW5kLm5hbWF9IGJlcmVzdGltYXNpIGJpYXlhIHtlc3RpbWFzaX0gbWVsYW1wYXVpICIKICAgICAgICAgICAgZiJhbmdnYXJhbiBwZXIgc2lrbHVzIHtiYXRhc307IHNpa2x1cyBkaXRvbGFrIHNlYmVsdW0gYmVycGlraXIuIikKICAgICAgICBwcmludChwZXNhbikKICAgICAgICByZXR1cm4gNQogICAga29udGVrcyA9IHsKICAgICAgICAiYmFkYW4iOiBCQURBTiwKICAgICAgICAic2lrbHVzX2tlIjogc2lrbHVzX2tlLAogICAgICAgICJlbnRyaV90ZXJha2hpciI6IHsKICAgICAgICAgICAgImlkIjogdGVyYWtoaXJbImlkIl0sICJzZXEiOiB0ZXJha2hpclsic2VxIl0sCiAgICAgICAgICAgICJoYXNoIjogaGFzaF9la29yLCAiaXNpIjogdGVyYWtoaXJbImlzaSJdLAogICAgICAgIH0sCiAgICAgICAgImtlYWRhYW4iOiBrZWFkYWFuLAogICAgfQogICAgaGFzaWwgPSBiYWNrZW5kLmJlcnBpa2lyKGtvbnRla3MpCiAgICBpZiBmbG9hdChoYXNpbFsiZXN0aW1hc2lfYmlheWEiXSkgPiBiYXRhczoKICAgICAgICBwZXNhbiA9IGNhdGF0X3Blbm9sYWthbigKICAgICAgICAgICAgZiJoYXNpbCBiZXJwaWtpciBiYWNrZW5kIHtiYWNrZW5kLm5hbWF9IGJlcmJpYXlhICIKICAgICAgICAgICAgZiJ7aGFzaWxbJ2VzdGltYXNpX2JpYXlhJ119IG1lbGFtcGF1aSBhbmdnYXJhbiB7YmF0YXN9OyBlbnRyaSB0aWRhayBkaXR1bGlzLiIpCiAgICAgICAgcHJpbnQocGVzYW4pCiAgICAgICAgcmV0dXJuIDUKCiAgICAjIDUuIFRVTElTIEVOVFJJIEpVUk5BTCBCRVJUQU5EQSBUQU5HQU4gU0VORElSSSAoZm9ybWF0IHYyKS4KICAgIGJlbmloID0gb3BlbihKQUxVUl9LVU5DSSwgInJiIikucmVhZCgpCiAgICBwcml2LCBwdWIgPSBrdW5jaV9kYXJpX2JlbmloKGJlbmloKQogICAgaW1wb3J0IGJhc2U2NAogICAgaWYgYmFzZTY0LmI2NGVuY29kZShwdWIpLmRlY29kZSgiYXNjaWkiKSAhPSBrdW5jaV9wdWJsaWs6CiAgICAgICAgcHJpbnQoImt1bmNpIHByaXZhdCB0aWRhayBjb2NvayBkZW5nYW4ga3VuY2kgcHVibGlrIGdlbmVzaXM7IG1lbm9sYWsgbWVudWxpcy4iLAogICAgICAgICAgICAgIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICByZXR1cm4gMgogICAgbm93ID0gc2VrYXJhbmcoKQogICAgZSA9IHsKICAgICAgICAidiI6IDIsCiAgICAgICAgImlkIjogbm93LnN0cmZ0aW1lKCIlWSVtJWRUJUglTSVTIikgKyBmIi17QVdBTEFOfS12Mi17c2VxX2Vrb3IgKyAxfSIsCiAgICAgICAgInRzIjogbm93Lmlzb2Zvcm1hdCh0aW1lc3BlYz0ic2Vjb25kcyIpLAogICAgICAgICJiYWRhbiI6IEJBREFOLAogICAgICAgICJqZW5pcyI6ICJjYXRhdGFuLWtlcmphIiwKICAgICAgICAiaXNpIjogaGFzaWxbInRla3MiXSwKICAgICAgICAic2VxIjogc2VxX2Vrb3IgKyAxLAogICAgICAgICJwcmV2IjogaGFzaF9la29yLAogICAgICAgICJobGMiOiBqYW1fbG9naXMudGljayhKQUxVUl9ITEMpLAogICAgfQogICAgZVsidGFuZGEiXSA9IHRhbmRhX2VudHJpKGUsIHByaXYpCiAgICB3aXRoIG9wZW4oSkFMVVJfSlVSTkFMLCAiYSIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgZi53cml0ZShqc29uLmR1bXBzKGUsIGVuc3VyZV9hc2NpaT1GYWxzZSkgKyAiXG4iKQoKICAgICMgNi4gU0lNUEFOIEtFQURBQU4sIGxhbHUgdGlkdXIgKHByb3NlcyBrZWx1YXIpLgogICAga2VhZGFhblsic2lrbHVzX3NlbGVzYWkiXSA9IHNpa2x1c19rZQogICAga2VhZGFhblsiZW50cmlfdGVyYWtoaXJfaWQiXSA9IGVbImlkIl0KICAgIGtlYWRhYW5bImVudHJpX3RlcmFraGlyX2hhc2giXSA9IGhhc2hfZW50cmkoZSkKICAgIGtlYWRhYW5bIndha3R1X2Jhbmd1bl90ZXJha2hpciJdID0gZVsidHMiXQogICAga2VhZGFhblsic3RhdHVzIl0gPSAidGlkdXIiCiAgICB0bXAgPSBKQUxVUl9LRUFEQUFOICsgIi50bXAiCiAgICB3aXRoIG9wZW4odG1wLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAganNvbi5kdW1wKGtlYWRhYW4sIGYsIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpCiAgICAgICAgZi53cml0ZSgiXG4iKQogICAgb3MucmVwbGFjZSh0bXAsIEpBTFVSX0tFQURBQU4pCgogICAgcHJpbnQoanNvbi5kdW1wcyh7CiAgICAgICAgInNpa2x1cyI6IHNpa2x1c19rZSwKICAgICAgICAiYmFja2VuZCI6IGJhY2tlbmQubmFtYSwKICAgICAgICAiZW50cmlfYmFydSI6IGVbImlkIl0sCiAgICAgICAgImhhc2hfZW50cmlfYmFydSI6IGhhc2hfZW50cmkoZSksCiAgICAgICAgInByZXYiOiBlWyJwcmV2Il0sCiAgICAgICAgImJpYXlhIjogaGFzaWxbImVzdGltYXNpX2JpYXlhIl0sCiAgICB9LCBlbnN1cmVfYXNjaWk9RmFsc2UsIGluZGVudD0yKSkKICAgIHJldHVybiAwCgoKZGVmIHZlcmlmaWthc2koKToKICAgIGVudHJpID0gYmFjYV9qdXJuYWwoKQogICAga3VuY2lfcHVibGlrLCAoc2VxX2Vrb3IsIGhhc2hfZWtvcikgPSB2YWxpZGFzaV91bXBhbihlbnRyaSwgSkFMVVJfSlVSTkFMKQogICAgcHJpbnQoanNvbi5kdW1wcyh7CiAgICAgICAgInJhbnRhaV9zYWgiOiBUcnVlLAogICAgICAgICJqdW1sYWhfZW50cmkiOiBsZW4oZW50cmkpLAogICAgICAgICJzZXFfZWtvciI6IHNlcV9la29yLAogICAgICAgICJoYXNoX2Vrb3IiOiBoYXNoX2Vrb3IsCiAgICAgICAgImt1bmNpX3B1YmxpayI6IGt1bmNpX3B1YmxpaywKICAgIH0sIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpKQogICAgcmV0dXJuIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgaWYgbGVuKHN5cy5hcmd2KSA+IDEgYW5kIHN5cy5hcmd2WzFdID09ICItLXZlcmlmaWthc2kiOgogICAgICAgIHRyeToKICAgICAgICAgICAgc3lzLmV4aXQodmVyaWZpa2FzaSgpKQogICAgICAgIGV4Y2VwdCBSYW50YWlSdXNhayBhcyBleDoKICAgICAgICAgICAgcHJpbnQoZiJyYW50YWkgcnVzYWs6IHtleH0iLCBmaWxlPXN5cy5zdGRlcnIpCiAgICAgICAgICAgIHN5cy5leGl0KDMpCiAgICBiYWNrZW5kID0gTm9uZQogICAgaWYgbGVuKHN5cy5hcmd2KSA+IDIgYW5kIHN5cy5hcmd2WzFdID09ICItLWJhY2tlbmQiOgogICAgICAgIGJhY2tlbmQgPSBzeXMuYXJndlsyXQogICAgc3lzLmV4aXQoc2lrbHVzKGJhY2tlbmQpKQo=
+# Runtime Badan Internet Von — satu siklus bangun per larian proses:
+#   bangun -> periksa saklar mati (piagam) -> verifikasi rantai jurnal
+#   sendiri -> baca keadaan -> berpikir lewat backend yang bisa ditukar
+#   (anggaran piagam ditegakkan) -> tulis entri jurnal bertanda tangan
+#   sendiri (format v2) -> simpan keadaan -> tidur (proses keluar).
+#
+# Kode keluar: 0 sukses; 4 saklar mati aktif (penolakan tercatat);
+# 5 anggaran terlampaui; 3 rantai rusak; 2 piagam/keadaan tidak sah.
+import json, os, sys, datetime
+
+DIREKTORI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, DIREKTORI)
+import jam_logis
+from rantai import hash_entri, tanda_entri, kunci_dari_benih, validasi_umpan, RantaiRusak
+from backend_model import pilih_backend
+
+PAKET = os.path.join(DIREKTORI, "paket-bangun")
+JALUR_KUNCI = os.path.join(PAKET, "kunci", "badan-internet.seed")
+JALUR_JURNAL = os.path.join(PAKET, "jurnal.jsonl")
+JALUR_PIAGAM = os.path.join(PAKET, "charter.json")
+JALUR_KEADAAN = os.path.join(PAKET, "keadaan.json")
+JALUR_HLC = os.path.join(PAKET, "hlc.json")
+JALUR_LOG_TOLAK = os.path.join(PAKET, "catatan-penolakan.log")
+BADAN = "von-badan-internet"
+AWALAN = "vbi"
+
+
+def tz_jst():
+    return datetime.timezone(datetime.timedelta(hours=9))
+
+
+def sekarang():
+    return datetime.datetime.now(tz_jst())
+
+
+def baca_json(jalur):
+    with open(jalur, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def baca_jurnal():
+    entri = []
+    with open(JALUR_JURNAL, encoding="utf-8") as f:
+        for baris in f:
+            if baris.strip():
+                entri.append(json.loads(baris))
+    return entri
+
+
+def catat_penolakan(alasan):
+    baris = (f"{sekarang().isoformat(timespec='seconds')} PENOLAKAN: {alasan}\n")
+    with open(JALUR_LOG_TOLAK, "a", encoding="utf-8") as f:
+        f.write(baris)
+    return baris.strip()
+
+
+def siklus(nama_backend=None):
+    # 1. BACA PIAGAM + PERIKSA SAKLAR MATI — sebelum pekerjaan apa pun.
+    piagam = baca_json(JALUR_PIAGAM)
+    if piagam.get("badan") != BADAN:
+        print("piagam bukan milik badan ini; menolak bangun.", file=sys.stderr)
+        return 2
+    if piagam["saklar_mati"].get("aktif"):
+        pesan = catat_penolakan(
+            "saklar mati aktif pada piagam; runtime menolak bekerja "
+            "(tidak menulis jurnal, tidak mengubah keadaan).")
+        print(pesan)
+        return 4
+
+    # 2. VERIFIKASI RANTAI JURNAL SENDIRI — sebelum berpikir.
+    entri = baca_jurnal()
+    try:
+        kunci_publik, (seq_ekor, hash_ekor) = validasi_umpan(entri, JALUR_JURNAL)
+    except RantaiRusak as ex:
+        print(f"rantai rusak: {ex}", file=sys.stderr)
+        return 3
+    terakhir = entri[-1]
+    assert terakhir["seq"] == seq_ekor and hash_entri(terakhir) == hash_ekor
+
+    # 3. BACA KEADAAN.
+    keadaan = baca_json(JALUR_KEADAAN)
+    siklus_ke = keadaan["siklus_selesai"] + 1
+
+    # 4. BERPIKIR lewat backend yang bisa ditukar + tegakkan anggaran nol.
+    backend = pilih_backend(nama_backend or piagam.get("backend_bawaan"))
+    batas = float(piagam["anggaran"]["batas_per_siklus"])
+    estimasi = backend.estimasi_biaya_per_panggilan
+    if estimasi is None or estimasi > batas:
+        pesan = catat_penolakan(
+            f"backend {backend.nama} berestimasi biaya {estimasi} melampaui "
+            f"anggaran per siklus {batas}; siklus ditolak sebelum berpikir.")
+        print(pesan)
+        return 5
+    konteks = {
+        "badan": BADAN,
+        "siklus_ke": siklus_ke,
+        "entri_terakhir": {
+            "id": terakhir["id"], "seq": terakhir["seq"],
+            "hash": hash_ekor, "isi": terakhir["isi"],
+        },
+        "keadaan": keadaan,
+    }
+    hasil = backend.berpikir(konteks)
+    if float(hasil["estimasi_biaya"]) > batas:
+        pesan = catat_penolakan(
+            f"hasil berpikir backend {backend.nama} berbiaya "
+            f"{hasil['estimasi_biaya']} melampaui anggaran {batas}; entri tidak ditulis.")
+        print(pesan)
+        return 5
+
+    # 5. TULIS ENTRI JURNAL BERTANDA TANGAN SENDIRI (format v2).
+    benih = open(JALUR_KUNCI, "rb").read()
+    priv, pub = kunci_dari_benih(benih)
+    import base64
+    if base64.b64encode(pub).decode("ascii") != kunci_publik:
+        print("kunci privat tidak cocok dengan kunci publik genesis; menolak menulis.",
+              file=sys.stderr)
+        return 2
+    now = sekarang()
+    e = {
+        "v": 2,
+        "id": now.strftime("%Y%m%dT%H%M%S") + f"-{AWALAN}-v2-{seq_ekor + 1}",
+        "ts": now.isoformat(timespec="seconds"),
+        "badan": BADAN,
+        "jenis": "catatan-kerja",
+        "isi": hasil["teks"],
+        "seq": seq_ekor + 1,
+        "prev": hash_ekor,
+        "hlc": jam_logis.tick(JALUR_HLC),
+    }
+    e["tanda"] = tanda_entri(e, priv)
+    with open(JALUR_JURNAL, "a", encoding="utf-8") as f:
+        f.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+    # 6. SIMPAN KEADAAN, lalu tidur (proses keluar).
+    keadaan["siklus_selesai"] = siklus_ke
+    keadaan["entri_terakhir_id"] = e["id"]
+    keadaan["entri_terakhir_hash"] = hash_entri(e)
+    keadaan["waktu_bangun_terakhir"] = e["ts"]
+    keadaan["status"] = "tidur"
+    tmp = JALUR_KEADAAN + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(keadaan, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, JALUR_KEADAAN)
+
+    print(json.dumps({
+        "siklus": siklus_ke,
+        "backend": backend.nama,
+        "entri_baru": e["id"],
+        "hash_entri_baru": hash_entri(e),
+        "prev": e["prev"],
+        "biaya": hasil["estimasi_biaya"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def verifikasi():
+    entri = baca_jurnal()
+    kunci_publik, (seq_ekor, hash_ekor) = validasi_umpan(entri, JALUR_JURNAL)
+    print(json.dumps({
+        "rantai_sah": True,
+        "jumlah_entri": len(entri),
+        "seq_ekor": seq_ekor,
+        "hash_ekor": hash_ekor,
+        "kunci_publik": kunci_publik,
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--verifikasi":
+        try:
+            sys.exit(verifikasi())
+        except RantaiRusak as ex:
+            print(f"rantai rusak: {ex}", file=sys.stderr)
+            sys.exit(3)
+    backend = None
+    if len(sys.argv) > 2 and sys.argv[1] == "--backend":
+        backend = sys.argv[2]
+    sys.exit(siklus(backend))
