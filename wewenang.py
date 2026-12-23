@@ -1,1 +1,169 @@
-IyBNb2R1bCBXZXdlbmFuZyBCZXJkaXJpIEJhZGFuIEludGVybmV0IFZvbi4KIwojIE1lbmVnYWtrYW4gUGlhZ2FtIFdld2VuYW5nIEJlcmRpcmkgKGNoYXJ0ZXIuanNvbiB2ZXJzaSAzKTogc2V0aWFwCiMgcGVyYnVhdGFuIHJ1bnRpbWUgZGlrbGFzaWZpa2FzaWthbiBTRUJFTFVNIGRpbGFrdWthbiBtZW5qYWRpOgojICAgS2VsYXMgQSDigJQgSkFMQU4gU0VORElSSTogdGFucGEgaXppbiwgdGFucGEgbGFwb3JhbiB3YWppYi4KIyAgIEtlbGFzIEIg4oCUIEpBTEFOICsgTEFQT1IgVEVSQ0FUQVQ6IGphbGFuIGRpIGJhd2FoIHdld2VuYW5nIGJlcmRpcmksCiMgICAgICAgICAgICAgd2FqaWIgbWVuaW5nZ2Fsa2FuIGVudHJpIGp1cm5hbCAibGFwb3Jhbi13ZXdlbmFuZyIuCiMgICBLZWxhcyBDIOKAlCBCRVJIRU5USSBEQU4gTUlOVEEgSVpJTjogdGlkYWsgcGVybmFoIGphbGFuIHNlbmRpcmk7CiMgICAgICAgICAgICAgZGlibG9raXIsIGRpY2F0YXQgc2ViYWdhaSBlbnRyaSBqdXJuYWwgIndld2VuYW5nLXRvbGFrIgojICAgICAgICAgICAgIGRhbiBiYXJpcyBsb2cgcGVub2xha2FuLgojIFBlcmJ1YXRhbiB5YW5nIHRpZGFrIGRpa2VuYWwgcGlhZ2FtIGRpcGVybGFrdWthbiBzZWJhZ2FpIEtlbGFzIEMKIyAoZ2FnYWwtdGVydHV0dXAgLyBmYWlsLWNsb3NlZCkuCiMKIyBSZWdpc3RyYXNpIHBpYWdhbTogcGlhZ2FtIHYzIG1lbWJhd2EgYmlkYW5nICJyZWdpc3RyYXNpIiBiZXJpc2kKIyBoYXNoICsgdGFuZGEgdGFuZ2FuIEVkMjU1MTkgYXRhcyBiZW50dWsga2Fub25pcyBwaWFnYW0uIEJlbnR1awojIGthbm9uaXMgbWVuZ2VjdWFsaWthbiBiaWRhbmcgInJlZ2lzdHJhc2kiIGl0dSBzZW5kaXJpIGRhbiBrZWFkYWFuCiMgZGluYW1pcyAic2FrbGFyX21hdGkuYWt0aWYiIChzYWtsYXIgYWRhbGFoIGtlbmRhbGkgaGlkdXAgcGVtaWxpaywKIyBidWthbiB0ZWtzIGJlcmRpcmkpLiBSdW50aW1lIGhhbnlhIE1FTVZFUklGSUtBU0kgcmVnaXN0cmFzaTsgeWFuZwojIG1lcmVnaXN0cmFzaSB1bGFuZyBhZGFsYWggYWxhdCBwZW1pbGlrIChuYWlrX3BpYWdhbV92My5weSAvCiMgYnVhdF9wYWtldC5weSksIHRpZGFrIHBlcm5haCBydW50aW1lLgppbXBvcnQgY29weSwgaGFzaGxpYiwganNvbiwgb3MKCmZyb20gcmFudGFpIGltcG9ydCB2ZXJpZmlrYXNpX2J5dGUKCkJFUktBU19QRU5DQUJVVEFOID0gInBlbmNhYnV0YW4uanNvbiIKCgpkZWYgYmVudHVrX2thbm9uaXNfcGlhZ2FtKHBpYWdhbSk6CiAgICBzYWxpbiA9IGNvcHkuZGVlcGNvcHkocGlhZ2FtKQogICAgc2FsaW4ucG9wKCJyZWdpc3RyYXNpIiwgTm9uZSkKICAgIHNha2xhciA9IHNhbGluLmdldCgic2FrbGFyX21hdGkiKQogICAgaWYgaXNpbnN0YW5jZShzYWtsYXIsIGRpY3QpOgogICAgICAgIHNha2xhci5wb3AoImFrdGlmIiwgTm9uZSkKICAgIHJldHVybiBqc29uLmR1bXBzKHNhbGluLCBzb3J0X2tleXM9VHJ1ZSwgc2VwYXJhdG9ycz0oIiwiLCAiOiIpLAogICAgICAgICAgICAgICAgICAgICAgZW5zdXJlX2FzY2lpPUZhbHNlKS5lbmNvZGUoInV0Zi04IikKCgpkZWYgaGFzaF9waWFnYW0ocGlhZ2FtKToKICAgIHJldHVybiBoYXNobGliLnNoYTI1NihiZW50dWtfa2Fub25pc19waWFnYW0ocGlhZ2FtKSkuaGV4ZGlnZXN0KCkKCgpkZWYgdmVyaWZpa2FzaV9yZWdpc3RyYXNpKHBpYWdhbSwga3VuY2lfcHVibGlrX2dlbmVzaXNfYjY0KToKICAgICIiIktlbWJhbGlrYW4gKHNhaDogYm9vbCwgcmluY2lhbjogZGljdCkuIFNhaCBoYW55YSBiaWxhIGhhc2ggY29jb2ssCiAgICBrdW5jaSByZWdpc3RyYXNpIHNhbWEgZGVuZ2FuIGt1bmNpIHB1YmxpayBnZW5lc2lzIHVtcGFuIHNlbmRpcmksCiAgICBkYW4gdGFuZGEgdGFuZ2FuIEVkMjU1MTkgYXRhcyBiZW50dWsga2Fub25pcyB0ZXJ2ZXJpZmlrYXNpLiIiIgogICAgcmVnID0gcGlhZ2FtLmdldCgicmVnaXN0cmFzaSIpCiAgICBpZiBub3QgaXNpbnN0YW5jZShyZWcsIGRpY3QpOgogICAgICAgIHJldHVybiBGYWxzZSwgeyJhbGFzYW4iOiAicGlhZ2FtIHRpZGFrIG1lbWJhd2EgcmVnaXN0cmFzaSJ9CiAgICBoID0gaGFzaF9waWFnYW0ocGlhZ2FtKQogICAgaWYgcmVnLmdldCgiaGFzaF9waWFnYW0iKSAhPSBoOgogICAgICAgIHJldHVybiBGYWxzZSwgeyJhbGFzYW4iOiAiaGFzaCBwaWFnYW0gdGlkYWsgY29jb2sgZGVuZ2FuIHJlZ2lzdHJhc2kiLAogICAgICAgICAgICAgICAgICAgICAgICJoYXNoX2hpdHVuZyI6IGgsICJoYXNoX3JlZ2lzdHJhc2kiOiByZWcuZ2V0KCJoYXNoX3BpYWdhbSIpfQogICAgaWYgcmVnLmdldCgia3VuY2lfcHVibGlrIikgIT0ga3VuY2lfcHVibGlrX2dlbmVzaXNfYjY0OgogICAgICAgIHJldHVybiBGYWxzZSwgeyJhbGFzYW4iOiAia3VuY2kgcmVnaXN0cmFzaSBidWthbiBrdW5jaSBnZW5lc2lzIGJhZGFuIGluaSJ9CiAgICBpZiBub3QgdmVyaWZpa2FzaV9ieXRlKGJlbnR1a19rYW5vbmlzX3BpYWdhbShwaWFnYW0pLCByZWcuZ2V0KCJ0YW5kYSIsICIiKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAga3VuY2lfcHVibGlrX2dlbmVzaXNfYjY0KToKICAgICAgICByZXR1cm4gRmFsc2UsIHsiYWxhc2FuIjogInRhbmRhIHRhbmdhbiByZWdpc3RyYXNpIHRpZGFrIHNhaCJ9CiAgICByZXR1cm4gVHJ1ZSwgeyJoYXNoX3BpYWdhbSI6IGgsICJ3YWt0dV9yZWdpc3RyYXNpIjogcmVnLmdldCgid2FrdHVfcmVnaXN0cmFzaSIpfQoKCmRlZiBwZW5jYWJ1dGFuX2FrdGlmKGRpcmVrdG9yaV9wYWtldCk6CiAgICAiIiJXZXdlbmFuZyBiZXJkaXJpIGRpY2FidXQgYmlsYSBiZXJrYXMgcGVuY2FidXRhbiBhZGEgZGkgcGFrZXQKICAgIGJhbmd1biBkYW4gbWVueWF0YWthbiBkaWNhYnV0PXRydWUuIEhhbnlhIHBlbWlsaWsgeWFuZyBtZW1idWF0CiAgICBhdGF1IG1lbmdoYXB1cyBiZXJrYXMgaW5pLiIiIgogICAgamFsdXIgPSBvcy5wYXRoLmpvaW4oZGlyZWt0b3JpX3Bha2V0LCBCRVJLQVNfUEVOQ0FCVVRBTikKICAgIGlmIG5vdCBvcy5wYXRoLmV4aXN0cyhqYWx1cik6CiAgICAgICAgcmV0dXJuIEZhbHNlLCBOb25lCiAgICB0cnk6CiAgICAgICAgd2l0aCBvcGVuKGphbHVyLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgICAgICBkYXRhID0ganNvbi5sb2FkKGYpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGV4OgogICAgICAgICMgQmVya2FzIHBlbmNhYnV0YW4gcnVzYWsgZGlwZXJsYWt1a2FuIHNlYmFnYWkgcGVuY2FidXRhbgogICAgICAgICMgKGdhZ2FsLXRlcnR1dHVwKTogbGViaWggYW1hbiBiZXJoZW50aSBkYXJpcGFkYSBqYWxhbi4KICAgICAgICByZXR1cm4gVHJ1ZSwgeyJhbGFzYW4iOiBmImJlcmthcyBwZW5jYWJ1dGFuIHRpZGFrIHRlcmJhY2E6IHtleH0ifQogICAgaWYgZGF0YS5nZXQoImRpY2FidXQiKToKICAgICAgICByZXR1cm4gVHJ1ZSwgZGF0YQogICAgcmV0dXJuIEZhbHNlLCBkYXRhCgoKZGVmIHBldGFfa2VsYXMocGlhZ2FtKToKICAgICIiIkJhbmd1biBwZXRhIHBlcmJ1YXRhbiAtPiBrZWxhcyBkYXJpIHBpYWdhbSB2My4iIiIKICAgIHBldGEgPSB7fQogICAgd2IgPSBwaWFnYW0uZ2V0KCJ3ZXdlbmFuZ19iZXJkaXJpIiwge30pCiAgICBmb3Iga2VsYXMsIGlzaSBpbiB3Yi5nZXQoImtlbGFzIiwge30pLml0ZW1zKCk6CiAgICAgICAgZm9yIHBlcmJ1YXRhbiBpbiBpc2kuZ2V0KCJwZXJidWF0YW4iLCBbXSk6CiAgICAgICAgICAgIHBldGFbcGVyYnVhdGFuXSA9IGtlbGFzCiAgICByZXR1cm4gcGV0YQoKCmNsYXNzIFdld2VuYW5nOgogICAgIiIiUGVtZXJpa3NhIHdld2VuYW5nIHNhdHUgc2VzaS4gcGVudWxpczogb2JqZWsgUGVudWxpc0p1cm5hbAogICAgcnVudGltZSAoYm9sZWggTm9uZSBiaWxhIGp1cm5hbCBiZWx1bSBib2xlaCBkaXR1bGlzLCBtaXNhbG55YQogICAgc2ViZWx1bSByYW50YWkgdGVydmVyaWZpa2FzaSDigJQgZGFsYW0ga2VhZGFhbiBpdHUga2VsYXMgQi9DIHRpZGFrCiAgICBib2xlaCB0ZXJqYWRpKS4gY2F0YXRfbG9nOiBmdW5nc2kgcGVuY2F0YXQgcGVub2xha2FuIGtlIGxvZy4iIiIKCiAgICBkZWYgX19pbml0X18oc2VsZiwgcGlhZ2FtLCBwZW51bGlzPU5vbmUsIGNhdGF0X2xvZz1Ob25lKToKICAgICAgICBzZWxmLnBpYWdhbSA9IHBpYWdhbQogICAgICAgIHNlbGYucGV0YSA9IHBldGFfa2VsYXMocGlhZ2FtKQogICAgICAgIHNlbGYuYmF3YWFuID0gcGlhZ2FtLmdldCgid2V3ZW5hbmdfYmVyZGlyaSIsIHt9KS5nZXQoCiAgICAgICAgICAgICJiYXdhYW5fcGVyYnVhdGFuX3Rha19kaWtlbmFsIiwgIkMiKQogICAgICAgIHNlbGYucGVudWxpcyA9IHBlbnVsaXMKICAgICAgICBzZWxmLmNhdGF0X2xvZyA9IGNhdGF0X2xvZwogICAgICAgIHNlbGYudGVyY2F0YXQgPSB7IkEiOiAwLCAiQiI6IDAsICJDIjogMH0KCiAgICBkZWYga2VsYXMoc2VsZiwgcGVyYnVhdGFuKToKICAgICAgICByZXR1cm4gc2VsZi5wZXRhLmdldChwZXJidWF0YW4sIHNlbGYuYmF3YWFuKQoKICAgIGRlZiBwZXJpa3NhKHNlbGYsIHBlcmJ1YXRhbiwga2V0ZXJhbmdhbj0iIik6CiAgICAgICAgIiIiS2xhc2lmaWthc2lrYW4gZGFuIHRlZ2Fra2FuLiBLZW1iYWxpa2FuIGRpY3QgaGFzaWw6CiAgICAgICAge3BlcmJ1YXRhbiwga2VsYXMsIGRpaXppbmthbiwgYWxhc2FuP30uIEtlbGFzIEE6IGxhbmdzdW5nLgogICAgICAgIEtlbGFzIEI6IHR1bGlzIGVudHJpIGxhcG9yYW4td2V3ZW5hbmcgZHVsdSwgbGFsdSBpemlua2FuLgogICAgICAgIEtlbGFzIEM6IHR1bGlzIGVudHJpIHdld2VuYW5nLXRvbGFrICsgbG9nLCBUSURBSyBkaWl6aW5rYW4uIiIiCiAgICAgICAgayA9IHNlbGYua2VsYXMocGVyYnVhdGFuKQogICAgICAgIHNlbGYudGVyY2F0YXRba10gPSBzZWxmLnRlcmNhdGF0LmdldChrLCAwKSArIDEKICAgICAgICB2ZXJzaSA9IHNlbGYucGlhZ2FtLmdldCgidmVyc2kiLCAzKQogICAgICAgIGlmIGsgPT0gIkEiOgogICAgICAgICAgICByZXR1cm4geyJwZXJidWF0YW4iOiBwZXJidWF0YW4sICJrZWxhcyI6ICJBIiwgImRpaXppbmthbiI6IFRydWV9CiAgICAgICAgaWYgayA9PSAiQiI6CiAgICAgICAgICAgIGlmIHNlbGYucGVudWxpcyBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAgIHNlbGYucGVudWxpcy50dWxpcygKICAgICAgICAgICAgICAgICAgICAibGFwb3Jhbi13ZXdlbmFuZyIsCiAgICAgICAgICAgICAgICAgICAgZiJQZXJidWF0YW4ga2VsYXMgQiBkaWphbGFua2FuIGRpIGJhd2FoIFdld2VuYW5nICIKICAgICAgICAgICAgICAgICAgICBmIkJlcmRpcmkgdnt2ZXJzaX06IHtwZXJidWF0YW59LiB7a2V0ZXJhbmdhbn0iLnN0cmlwKCkpCiAgICAgICAgICAgIHJldHVybiB7InBlcmJ1YXRhbiI6IHBlcmJ1YXRhbiwgImtlbGFzIjogIkIiLCAiZGlpemlua2FuIjogVHJ1ZX0KICAgICAgICBhbGFzYW4gPSAoZiJwZXJidWF0YW4ga2VsYXMgQyBESUJMT0tJUiBvbGVoIFdld2VuYW5nIEJlcmRpcmkgdnt2ZXJzaX06ICIKICAgICAgICAgICAgICAgICAgZiJ7cGVyYnVhdGFufS4ge2tldGVyYW5nYW59IFBlcmJ1YXRhbiBrZWxhcyBDIHRpZGFrICIKICAgICAgICAgICAgICAgICAgZiJwZXJuYWggamFsYW4gc2VuZGlyaTsgbWVudW5nZ3UgaXppbiBwZW1pbGlrIChIYW4pLiIpLnN0cmlwKCkKICAgICAgICBpZiBzZWxmLmNhdGF0X2xvZyBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5jYXRhdF9sb2coYWxhc2FuKQogICAgICAgIGlmIHNlbGYucGVudWxpcyBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5wZW51bGlzLnR1bGlzKCJ3ZXdlbmFuZy10b2xhayIsIGFsYXNhbikKICAgICAgICByZXR1cm4geyJwZXJidWF0YW4iOiBwZXJidWF0YW4sICJrZWxhcyI6ICJDIiwKICAgICAgICAgICAgICAgICJkaWl6aW5rYW4iOiBGYWxzZSwgImFsYXNhbiI6IGFsYXNhbn0KCgpkZWYgc3RhdHVzX3dld2VuYW5nKHBpYWdhbSwgZGlyZWt0b3JpX3Bha2V0LCBrdW5jaV9wdWJsaWtfZ2VuZXNpc19iNjQ9Tm9uZSk6CiAgICAiIiJSaW5na2FzYW4gc2lzYSB3ZXdlbmFuZyBiZXJkaXJpIHVudHVrIHBlcmludGFoIC0tc3RhdHVzLXdld2VuYW5nLgogICAgTXVybmkgbWVtYmFjYTsgdGlkYWsgbWVudWxpcyBhcGEgcHVuLiIiIgogICAgd2IgPSBwaWFnYW0uZ2V0KCJ3ZXdlbmFuZ19iZXJkaXJpIiwge30pCiAgICBkaWNhYnV0LCBpbmZvX2NhYnV0ID0gcGVuY2FidXRhbl9ha3RpZihkaXJla3RvcmlfcGFrZXQpCiAgICByZWdpc3RyYXNpID0geyJ0ZXJlZ2lzdHJhc2kiOiBpc2luc3RhbmNlKHBpYWdhbS5nZXQoInJlZ2lzdHJhc2kiKSwgZGljdCl9CiAgICBpZiBrdW5jaV9wdWJsaWtfZ2VuZXNpc19iNjQ6CiAgICAgICAgc2FoLCByaW5jaWFuID0gdmVyaWZpa2FzaV9yZWdpc3RyYXNpKHBpYWdhbSwga3VuY2lfcHVibGlrX2dlbmVzaXNfYjY0KQogICAgICAgIHJlZ2lzdHJhc2lbInNhaCJdID0gc2FoCiAgICAgICAgcmVnaXN0cmFzaS51cGRhdGUocmluY2lhbikKICAgIGFuZ2dhcmFuID0gcGlhZ2FtLmdldCgiYW5nZ2FyYW4iLCB7fSkKICAgIGtlbGFzID0ge30KICAgIGZvciBrLCBpc2kgaW4gd2IuZ2V0KCJrZWxhcyIsIHt9KS5pdGVtcygpOgogICAgICAgIGtlbGFzW2tdID0geyJuYW1hIjogaXNpLmdldCgibmFtYSIpLAogICAgICAgICAgICAgICAgICAgICJqdW1sYWhfcGVyYnVhdGFuIjogbGVuKGlzaS5nZXQoInBlcmJ1YXRhbiIsIFtdKSksCiAgICAgICAgICAgICAgICAgICAgInBlcmJ1YXRhbiI6IGlzaS5nZXQoInBlcmJ1YXRhbiIsIFtdKX0KICAgIHJldHVybiB7CiAgICAgICAgImJhZGFuIjogcGlhZ2FtLmdldCgiYmFkYW4iKSwKICAgICAgICAidmVyc2lfcGlhZ2FtIjogcGlhZ2FtLmdldCgidmVyc2kiKSwKICAgICAgICAic2F0dV9kYXNhciI6IHBpYWdhbS5nZXQoInNhdHVfZGFzYXIiKSwKICAgICAgICAid2V3ZW5hbmdfYmVybGFrdSI6IChub3QgZGljYWJ1dCkgYW5kIG5vdCBwaWFnYW0uZ2V0KCJzYWtsYXJfbWF0aSIsIHt9KS5nZXQoImFrdGlmIiksCiAgICAgICAgInNha2xhcl9tYXRpX2FrdGlmIjogYm9vbChwaWFnYW0uZ2V0KCJzYWtsYXJfbWF0aSIsIHt9KS5nZXQoImFrdGlmIikpLAogICAgICAgICJwZW5jYWJ1dGFuX2FrdGlmIjogZGljYWJ1dCwKICAgICAgICAicGVuY2FidXRhbl9pbmZvIjogaW5mb19jYWJ1dCwKICAgICAgICAicmVnaXN0cmFzaSI6IHJlZ2lzdHJhc2ksCiAgICAgICAgImFuZ2dhcmFuIjogewogICAgICAgICAgICAibWF0YV91YW5nIjogYW5nZ2FyYW4uZ2V0KCJtYXRhX3VhbmciKSwKICAgICAgICAgICAgImJhdGFzX3RvdGFsIjogYW5nZ2FyYW4uZ2V0KCJiYXRhc190b3RhbCIpLAogICAgICAgICAgICAiYmF0YXNfcGVyX3Npa2x1cyI6IGFuZ2dhcmFuLmdldCgiYmF0YXNfcGVyX3Npa2x1cyIpLAogICAgICAgICAgICAic2lzYV93ZXdlbmFuZ19iZWxhbmphIjogYW5nZ2FyYW4uZ2V0KCJiYXRhc190b3RhbCIsIDApLAogICAgICAgIH0sCiAgICAgICAgImtlbGFzIjoga2VsYXMsCiAgICAgICAgImJhd2Fhbl9wZXJidWF0YW5fdGFrX2Rpa2VuYWwiOiB3Yi5nZXQoImJhd2Fhbl9wZXJidWF0YW5fdGFrX2Rpa2VuYWwiKSwKICAgIH0K
+# Modul Wewenang Berdiri Badan Internet Von.
+#
+# Menegakkan Piagam Wewenang Berdiri (charter.json versi 3): setiap
+# perbuatan runtime diklasifikasikan SEBELUM dilakukan menjadi:
+#   Kelas A — JALAN SENDIRI: tanpa izin, tanpa laporan wajib.
+#   Kelas B — JALAN + LAPOR TERCATAT: jalan di bawah wewenang berdiri,
+#             wajib meninggalkan entri jurnal "laporan-wewenang".
+#   Kelas C — BERHENTI DAN MINTA IZIN: tidak pernah jalan sendiri;
+#             diblokir, dicatat sebagai entri jurnal "wewenang-tolak"
+#             dan baris log penolakan.
+# Perbuatan yang tidak dikenal piagam diperlakukan sebagai Kelas C
+# (gagal-tertutup / fail-closed).
+#
+# Registrasi piagam: piagam v3 membawa bidang "registrasi" berisi
+# hash + tanda tangan Ed25519 atas bentuk kanonis piagam. Bentuk
+# kanonis mengecualikan bidang "registrasi" itu sendiri dan keadaan
+# dinamis "saklar_mati.aktif" (saklar adalah kendali hidup pemilik,
+# bukan teks berdiri). Runtime hanya MEMVERIFIKASI registrasi; yang
+# meregistrasi ulang adalah alat pemilik (naik_piagam_v3.py /
+# buat_paket.py), tidak pernah runtime.
+import copy, hashlib, json, os
+
+from rantai import verifikasi_byte
+
+BERKAS_PENCABUTAN = "pencabutan.json"
+
+
+def bentuk_kanonis_piagam(piagam):
+    salin = copy.deepcopy(piagam)
+    salin.pop("registrasi", None)
+    saklar = salin.get("saklar_mati")
+    if isinstance(saklar, dict):
+        saklar.pop("aktif", None)
+    return json.dumps(salin, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False).encode("utf-8")
+
+
+def hash_piagam(piagam):
+    return hashlib.sha256(bentuk_kanonis_piagam(piagam)).hexdigest()
+
+
+def verifikasi_registrasi(piagam, kunci_publik_genesis_b64):
+    """Kembalikan (sah: bool, rincian: dict). Sah hanya bila hash cocok,
+    kunci registrasi sama dengan kunci publik genesis umpan sendiri,
+    dan tanda tangan Ed25519 atas bentuk kanonis terverifikasi."""
+    reg = piagam.get("registrasi")
+    if not isinstance(reg, dict):
+        return False, {"alasan": "piagam tidak membawa registrasi"}
+    h = hash_piagam(piagam)
+    if reg.get("hash_piagam") != h:
+        return False, {"alasan": "hash piagam tidak cocok dengan registrasi",
+                       "hash_hitung": h, "hash_registrasi": reg.get("hash_piagam")}
+    if reg.get("kunci_publik") != kunci_publik_genesis_b64:
+        return False, {"alasan": "kunci registrasi bukan kunci genesis badan ini"}
+    if not verifikasi_byte(bentuk_kanonis_piagam(piagam), reg.get("tanda", ""),
+                           kunci_publik_genesis_b64):
+        return False, {"alasan": "tanda tangan registrasi tidak sah"}
+    return True, {"hash_piagam": h, "waktu_registrasi": reg.get("waktu_registrasi")}
+
+
+def pencabutan_aktif(direktori_paket):
+    """Wewenang berdiri dicabut bila berkas pencabutan ada di paket
+    bangun dan menyatakan dicabut=true. Hanya pemilik yang membuat
+    atau menghapus berkas ini."""
+    jalur = os.path.join(direktori_paket, BERKAS_PENCABUTAN)
+    if not os.path.exists(jalur):
+        return False, None
+    try:
+        with open(jalur, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as ex:
+        # Berkas pencabutan rusak diperlakukan sebagai pencabutan
+        # (gagal-tertutup): lebih aman berhenti daripada jalan.
+        return True, {"alasan": f"berkas pencabutan tidak terbaca: {ex}"}
+    if data.get("dicabut"):
+        return True, data
+    return False, data
+
+
+def peta_kelas(piagam):
+    """Bangun peta perbuatan -> kelas dari piagam v3."""
+    peta = {}
+    wb = piagam.get("wewenang_berdiri", {})
+    for kelas, isi in wb.get("kelas", {}).items():
+        for perbuatan in isi.get("perbuatan", []):
+            peta[perbuatan] = kelas
+    return peta
+
+
+class Wewenang:
+    """Pemeriksa wewenang satu sesi. penulis: objek PenulisJurnal
+    runtime (boleh None bila jurnal belum boleh ditulis, misalnya
+    sebelum rantai terverifikasi — dalam keadaan itu kelas B/C tidak
+    boleh terjadi). catat_log: fungsi pencatat penolakan ke log."""
+
+    def __init__(self, piagam, penulis=None, catat_log=None):
+        self.piagam = piagam
+        self.peta = peta_kelas(piagam)
+        self.bawaan = piagam.get("wewenang_berdiri", {}).get(
+            "bawaan_perbuatan_tak_dikenal", "C")
+        self.penulis = penulis
+        self.catat_log = catat_log
+        self.tercatat = {"A": 0, "B": 0, "C": 0}
+
+    def kelas(self, perbuatan):
+        return self.peta.get(perbuatan, self.bawaan)
+
+    def periksa(self, perbuatan, keterangan=""):
+        """Klasifikasikan dan tegakkan. Kembalikan dict hasil:
+        {perbuatan, kelas, diizinkan, alasan?}. Kelas A: langsung.
+        Kelas B: tulis entri laporan-wewenang dulu, lalu izinkan.
+        Kelas C: tulis entri wewenang-tolak + log, TIDAK diizinkan."""
+        k = self.kelas(perbuatan)
+        self.tercatat[k] = self.tercatat.get(k, 0) + 1
+        versi = self.piagam.get("versi", 3)
+        if k == "A":
+            return {"perbuatan": perbuatan, "kelas": "A", "diizinkan": True}
+        if k == "B":
+            if self.penulis is not None:
+                self.penulis.tulis(
+                    "laporan-wewenang",
+                    f"Perbuatan kelas B dijalankan di bawah Wewenang "
+                    f"Berdiri v{versi}: {perbuatan}. {keterangan}".strip())
+            return {"perbuatan": perbuatan, "kelas": "B", "diizinkan": True}
+        alasan = (f"perbuatan kelas C DIBLOKIR oleh Wewenang Berdiri v{versi}: "
+                  f"{perbuatan}. {keterangan} Perbuatan kelas C tidak "
+                  f"pernah jalan sendiri; menunggu izin pemilik (Han).").strip()
+        if self.catat_log is not None:
+            self.catat_log(alasan)
+        if self.penulis is not None:
+            self.penulis.tulis("wewenang-tolak", alasan)
+        return {"perbuatan": perbuatan, "kelas": "C",
+                "diizinkan": False, "alasan": alasan}
+
+
+def status_wewenang(piagam, direktori_paket, kunci_publik_genesis_b64=None):
+    """Ringkasan sisa wewenang berdiri untuk perintah --status-wewenang.
+    Murni membaca; tidak menulis apa pun."""
+    wb = piagam.get("wewenang_berdiri", {})
+    dicabut, info_cabut = pencabutan_aktif(direktori_paket)
+    registrasi = {"teregistrasi": isinstance(piagam.get("registrasi"), dict)}
+    if kunci_publik_genesis_b64:
+        sah, rincian = verifikasi_registrasi(piagam, kunci_publik_genesis_b64)
+        registrasi["sah"] = sah
+        registrasi.update(rincian)
+    anggaran = piagam.get("anggaran", {})
+    kelas = {}
+    for k, isi in wb.get("kelas", {}).items():
+        kelas[k] = {"nama": isi.get("nama"),
+                    "jumlah_perbuatan": len(isi.get("perbuatan", [])),
+                    "perbuatan": isi.get("perbuatan", [])}
+    return {
+        "badan": piagam.get("badan"),
+        "versi_piagam": piagam.get("versi"),
+        "satu_dasar": piagam.get("satu_dasar"),
+        "wewenang_berlaku": (not dicabut) and not piagam.get("saklar_mati", {}).get("aktif"),
+        "saklar_mati_aktif": bool(piagam.get("saklar_mati", {}).get("aktif")),
+        "pencabutan_aktif": dicabut,
+        "pencabutan_info": info_cabut,
+        "registrasi": registrasi,
+        "anggaran": {
+            "mata_uang": anggaran.get("mata_uang"),
+            "batas_total": anggaran.get("batas_total"),
+            "batas_per_siklus": anggaran.get("batas_per_siklus"),
+            "sisa_wewenang_belanja": anggaran.get("batas_total", 0),
+        },
+        "kelas": kelas,
+        "bawaan_perbuatan_tak_dikenal": wb.get("bawaan_perbuatan_tak_dikenal"),
+    }
