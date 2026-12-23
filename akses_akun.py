@@ -1,1 +1,123 @@
-IyBNb2R1bCBBa3NlcyBBa3VuIEJhZGFuIEludGVybmV0IFZvbiAocGlhZ2FtIHY0LCBwYXNhbCBBa3VuIEluZHVrKS4KIwojIE1ld3VqdWRrYW4gcGVueWVyYWhhbiBwZW5nb3BlcmFzaWFuIGFrdW4gR29vZ2xlIFZvbiBrZSBCYWRhbgojIEludGVybmV0IChwZXJpbnRhaCBIYW4gMjQgRGVzIDIwMjY6ICJqaWthIGthbXUgdGVyYmF0YXMgYmVyaWthbgojIGFrdW4gZ29vZ2xlbnlhIGZ1bGwga2UgYmFkYW4gYmViYXNtdSIpOgojICAgLSBkYWZ0YXIgYWt1biBtaWxpayBiYWRhbiBkaWJhY2EgZGFyaSBwYWtldC1iYW5ndW4vYWt1bi5qc29uOwojICAgLSBkYWZ0YXIgaXR1IFRJREFLIG1lbXVhdCBrcmVkZW5zaWFsIGFwYSBwdW4g4oCUIGFrc2VzIG55YXRhIGtlCiMgICAgIGFrdW4gc2VsYWx1IGxld2F0IGJyYW5rYXMgYW1hbiAoU2VjdXJlIFZhdWx0KSBzYWF0IGRpcGFrYWk7CiMgICAtIHNldGlhcCBwZXJidWF0YW4gYWt1biBkaWtsYXNpZmlrYXNpa2FuIGxld2F0IFdld2VuYW5nIEJlcmRpcmk6CiMgICAgIHBlcmJ1YXRhbiBha3VuIHNlaGFyaS1oYXJpIChkYWZ0YXItYWt1biwgbWFzdWstYWt1biwKIyAgICAgdmVyaWZpa2FzaS1ha3VuLCB0ZXRhcGthbi1ha3VuLWluZHVrKSA9IEtlbGFzIEIgKGphbGFuICsgbGFwb3IKIyAgICAgdGVyY2F0YXQpOyB1YmFoIGthdGEgc2FuZGkgYWt1biBpbmR1ayBkYW4gc2VyYWhrYW4gYWtzZXMgYWt1bgojICAgICA9IEtlbGFzIEMgKGJlcmhlbnRpIGRhbiBtaW50YSBpemluIEhhbikuCiMKIyBNb2R1bCBpbmkgdGlkYWsgbWVtYnVrYSBqYXJpbmdhbiBkYW4gdGlkYWsgbWVueWVudHVoIGtyZWRlbnNpYWw7CiMgaWEgaGFueWEgbWVtYmFjYSBkYWZ0YXIsIG1lbXZhbGlkYXNpbnlhLCBkYW4gbWVuY2F0YXQgcGVyYnVhdGFuCiMga2UganVybmFsIGJhZGFuIGluaSBzZW5kaXJpIGxld2F0IFBlbnVsaXNKdXJuYWwgKyBXZXdlbmFuZy4KaW1wb3J0IGpzb24sIG9zLCBzeXMKCkRJUkVLVE9SSSA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKQpzeXMucGF0aC5pbnNlcnQoMCwgRElSRUtUT1JJKQoKUEFLRVQgPSBvcy5wYXRoLmpvaW4oRElSRUtUT1JJLCAicGFrZXQtYmFuZ3VuIikKSkFMVVJfQUtVTiA9IG9zLnBhdGguam9pbihQQUtFVCwgImFrdW4uanNvbiIpCgpCSURBTkdfQUtVTl9XQUpJQiA9ICgibGF5YW5hbiIsICJuYW1hX2FrdW4iLCAicGVyYW4iLCAiY2FyYV9ha3NlcyIpCkNBUkFfQUtTRVNfU0FIID0gImJyYW5rYXMgYW1hbiIKIyBCaWRhbmcgeWFuZyB0aWRhayBib2xlaCBwZXJuYWggbXVuY3VsIGRpIGRhZnRhciBha3VuOiBkYWZ0YXIgaW5pCiMgYWRhbGFoIGRhZnRhciB3ZXdlbmFuZywgYnVrYW4gdGVtcGF0IG1lbnlpbXBhbiByYWhhc2lhLgpCSURBTkdfVEVSTEFSQU5HID0gKCJrYXRhX3NhbmRpIiwgInBhc3N3b3JkIiwgInNhbmRpIiwgInRva2VuIiwKICAgICAgICAgICAgICAgICAgICAia3JlZGVuc2lhbCIsICJzZWNyZXQiLCAiYXBpX2tleSIsICJhcGlrZXkiKQoKCmNsYXNzIERhZnRhckFrdW5UaWRha1NhaChFeGNlcHRpb24pOgogICAgcGFzcwoKCmRlZiBtdWF0X2RhZnRhcl9ha3VuKGphbHVyPUpBTFVSX0FLVU4pOgogICAgIiIiQmFjYSBkYW4gdmFsaWRhc2kgYWt1bi5qc29uLiBNZWxlbXBhciBEYWZ0YXJBa3VuVGlkYWtTYWggYmlsYQogICAgYmVya2FzIGhpbGFuZywgYmlkYW5nIHdhamliIGt1cmFuZywgY2FyYSBha3NlcyBidWthbiBicmFua2FzCiAgICBhbWFuLCBhdGF1IOKAlCBwYWxpbmcga2VyYXMg4oCUIGFkYSBiaWRhbmcga3JlZGVuc2lhbCBkaSBkYWxhbW55YS4iIiIKICAgIGlmIG5vdCBvcy5wYXRoLmV4aXN0cyhqYWx1cik6CiAgICAgICAgcmFpc2UgRGFmdGFyQWt1blRpZGFrU2FoKGYiZGFmdGFyIGFrdW4gdGlkYWsgZGl0ZW11a2FuOiB7amFsdXJ9IikKICAgIHdpdGggb3BlbihqYWx1ciwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAgICBkYXRhID0ganNvbi5sb2FkKGYpCiAgICBpZiBkYXRhLmdldCgiYmFkYW4iKSAhPSAidm9uLWJhZGFuLWludGVybmV0IjoKICAgICAgICByYWlzZSBEYWZ0YXJBa3VuVGlkYWtTYWgoImRhZnRhciBha3VuIGJ1a2FuIG1pbGlrIGJhZGFuIGluaSIpCiAgICBtZW50YWggPSBqc29uLmR1bXBzKGRhdGEsIGVuc3VyZV9hc2NpaT1GYWxzZSkubG93ZXIoKQogICAgYWt1biA9IGRhdGEuZ2V0KCJha3VuIikKICAgIGlmIG5vdCBpc2luc3RhbmNlKGFrdW4sIGxpc3QpIG9yIG5vdCBha3VuOgogICAgICAgIHJhaXNlIERhZnRhckFrdW5UaWRha1NhaCgiZGFmdGFyIGFrdW4ga29zb25nIGF0YXUgYnVrYW4gZGFmdGFyIikKICAgIGZvciBhIGluIGFrdW46CiAgICAgICAgZm9yIGIgaW4gQklEQU5HX0FLVU5fV0FKSUI6CiAgICAgICAgICAgIGlmIGIgbm90IGluIGE6CiAgICAgICAgICAgICAgICByYWlzZSBEYWZ0YXJBa3VuVGlkYWtTYWgoCiAgICAgICAgICAgICAgICAgICAgZiJha3VuIHthLmdldCgnbmFtYV9ha3VuJywgJz8nKX06IGJpZGFuZyB3YWppYiB7Yn0gaGlsYW5nIikKICAgICAgICBpZiBhWyJjYXJhX2Frc2VzIl0gIT0gQ0FSQV9BS1NFU19TQUg6CiAgICAgICAgICAgIHJhaXNlIERhZnRhckFrdW5UaWRha1NhaCgKICAgICAgICAgICAgICAgIGYiYWt1biB7YVsnbmFtYV9ha3VuJ119OiBjYXJhIGFrc2VzIGhhcnVzICIKICAgICAgICAgICAgICAgIGYiJ3tDQVJBX0FLU0VTX1NBSH0nLCBidWthbiB7YVsnY2FyYV9ha3NlcyddIXJ9IikKICAgICAgICBmb3Iga3VuY2kgaW4gYS5rZXlzKCk6CiAgICAgICAgICAgIGlmIGt1bmNpLmxvd2VyKCkgaW4gQklEQU5HX1RFUkxBUkFORzoKICAgICAgICAgICAgICAgIHJhaXNlIERhZnRhckFrdW5UaWRha1NhaCgKICAgICAgICAgICAgICAgICAgICBmImFrdW4ge2FbJ25hbWFfYWt1biddfTogYmlkYW5nIGtyZWRlbnNpYWwgIgogICAgICAgICAgICAgICAgICAgIGYie2t1bmNpIXJ9IGRpbGFyYW5nIGFkYSBkaSBkYWZ0YXIgYWt1biIpCiAgICByZXR1cm4gZGF0YQoKCmRlZiBha3VuX2luZHVrKGRhdGE9Tm9uZSk6CiAgICAiIiJLZW1iYWxpa2FuIGVudHJpIGFrdW4gaW5kdWsgKHBlcmFuIG1lbXVhdCAnQUtVTiBJTkRVSycpLiIiIgogICAgZGF0YSA9IGRhdGEgaWYgZGF0YSBpcyBub3QgTm9uZSBlbHNlIG11YXRfZGFmdGFyX2FrdW4oKQogICAgZm9yIGEgaW4gZGF0YVsiYWt1biJdOgogICAgICAgIGlmICJBS1VOIElORFVLIiBpbiBhLmdldCgicGVyYW4iLCAiIik6CiAgICAgICAgICAgIHJldHVybiBhCiAgICByYWlzZSBEYWZ0YXJBa3VuVGlkYWtTYWgoInRpZGFrIGFkYSBha3VuIGJlcmxhYmVsIEFLVU4gSU5EVUsgZGkgZGFmdGFyIikKCgpkZWYgcmluZ2thc2FuX2RhZnRhcihkYXRhPU5vbmUpOgogICAgIiIiUmluZ2thc2FuIGFtYW4gZGFmdGFyIGFrdW46IGxheWFuYW4sIG5hbWEgYWt1biwgcGVyYW4uIFRhbnBhCiAgICBrcmVkZW5zaWFsIGFwYSBwdW4gKG1lbWFuZyB0aWRhayBhZGEgeWFuZyBiaXNhIGJvY29yIGRhcmkgc2luaSkuIiIiCiAgICBkYXRhID0gZGF0YSBpZiBkYXRhIGlzIG5vdCBOb25lIGVsc2UgbXVhdF9kYWZ0YXJfYWt1bigpCiAgICByZXR1cm4gW3sibGF5YW5hbiI6IGFbImxheWFuYW4iXSwgIm5hbWFfYWt1biI6IGFbIm5hbWFfYWt1biJdLAogICAgICAgICAgICAgInBlcmFuIjogYVsicGVyYW4iXSwgImNhcmFfYWtzZXMiOiBhWyJjYXJhX2Frc2VzIl19CiAgICAgICAgICAgIGZvciBhIGluIGRhdGFbImFrdW4iXV0KCgpkZWYgY2F0YXRfcGVyYnVhdGFuX2FrdW4od2V3ZW5hbmcsIHBlcmJ1YXRhbiwga2V0ZXJhbmdhbj0iIik6CiAgICAiIiJKYWxhbmthbiBzYXR1IHBlcmJ1YXRhbiBha3VuIGxld2F0IHBlbWVyaWtzYWFuIFdld2VuYW5nCiAgICBCZXJkaXJpLiBLZWxhcyBCOiBlbnRyaSBsYXBvcmFuLXdld2VuYW5nIHRlcnR1bGlzIG9sZWggcGVtZXJpa3NhCiAgICBsYWx1IHBlcmJ1YXRhbiBkaWl6aW5rYW4uIEtlbGFzIEM6IGRpYmxva2lyIGRhbiB0ZXJjYXRhdC4KICAgIEtlbWJhbGlrYW4gZGljdCBoYXNpbCBwZW1lcmlrc2Fhbi4iIiIKICAgIHJldHVybiB3ZXdlbmFuZy5wZXJpa3NhKHBlcmJ1YXRhbiwga2V0ZXJhbmdhbikKCgpkZWYgdGV0YXBrYW5fYWt1bl9pbmR1ayhwZW51bGlzLCB3ZXdlbmFuZywgZGF0YT1Ob25lKToKICAgICIiIkNhdGF0IHBlbmV0YXBhbiBha3VuIGluZHVrIGtlIGp1cm5hbCBiYWRhbiBpbmkgc2VuZGlyaS4KCiAgICBBbHVyOiBwZXJidWF0YW4gJ3RldGFwa2FuLWFrdW4taW5kdWsnIGRpcGVyaWtzYSBkdWx1IHNlYmFnYWkKICAgIEtlbGFzIEIgKG1lbmluZ2dhbGthbiBlbnRyaSBsYXBvcmFuLXdld2VuYW5nKSwgbGFsdSBlbnRyaSBqZW5pcwogICAgJ2FrdW4taW5kdWstZGl0ZXRhcGthbicgZGl0dWxpcyBiZXJ0YW5kYSB0YW5nYW4uIE1lbmdlbWJhbGlrYW4KICAgIGVudHJpIHlhbmcgZGl0dWxpcy4gQmlsYSBwZW1lcmlrc2FhbiBtZW5vbGFrICh3ZXdlbmFuZyBkaWNhYnV0CiAgICBkc2IuKSwgdGlkYWsgYWRhIGVudHJpIHBlbmV0YXBhbiB5YW5nIGRpdHVsaXMuIiIiCiAgICBkYXRhID0gZGF0YSBpZiBkYXRhIGlzIG5vdCBOb25lIGVsc2UgbXVhdF9kYWZ0YXJfYWt1bigpCiAgICBpbmR1ayA9IGFrdW5faW5kdWsoZGF0YSkKICAgIGhhc2lsID0gd2V3ZW5hbmcucGVyaWtzYSgKICAgICAgICAidGV0YXBrYW4tYWt1bi1pbmR1ayIsCiAgICAgICAgZiJBa3VuIGluZHVrIHtpbmR1a1snbGF5YW5hbiddfSB7aW5kdWtbJ25hbWFfYWt1biddfSAiCiAgICAgICAgZiJkaXRldGFwa2FuIGRpb3BlcmFzaWthbiBwZW51aCBvbGVoIEJhZGFuIEludGVybmV0IHNlc3VhaSAiCiAgICAgICAgZiJwYXNhbCBBa3VuIEluZHVrIHBpYWdhbSB2NDsgYWtzZXMgbGV3YXQgYnJhbmthcyBhbWFuLiIpCiAgICBpZiBub3QgaGFzaWxbImRpaXppbmthbiJdOgogICAgICAgIHJhaXNlIERhZnRhckFrdW5UaWRha1NhaCgKICAgICAgICAgICAgZiJwZW5ldGFwYW4gYWt1biBpbmR1ayBkaXRvbGFrIHdld2VuYW5nOiB7aGFzaWx9IikKICAgIGRhZnRhcl9yaW5na2FzID0gIjsgIi5qb2luKAogICAgICAgIGYie2FbJ2xheWFuYW4nXX06e2FbJ25hbWFfYWt1biddfSIgZm9yIGEgaW4gZGF0YVsiYWt1biJdKQogICAgZW50cmkgPSBwZW51bGlzLnR1bGlzKAogICAgICAgICJha3VuLWluZHVrLWRpdGV0YXBrYW4iLAogICAgICAgIGYiQWt1biBpbmR1ayBkaXRldGFwa2FuOiB7aW5kdWtbJ2xheWFuYW4nXX0gIgogICAgICAgIGYie2luZHVrWyduYW1hX2FrdW4nXX0gZGlvcGVyYXNpa2FuIHBlbnVoIG9sZWggQmFkYW4gSW50ZXJuZXQgIgogICAgICAgIGYiKHBlcmludGFoIEhhbiAyNCBEZXMgMjAyNikuIFBlcmFuOiB7aW5kdWtbJ3BlcmFuJ119ICIKICAgICAgICBmIkNhcmEgYWtzZXM6IHtpbmR1a1snY2FyYV9ha3NlcyddfSDigJQgdGlkYWsgYWRhIGtyZWRlbnNpYWwgIgogICAgICAgIGYieWFuZyBkaXNpbXBhbiBkaSBiZXJrYXMgYmFkYW4uIERhZnRhciBha3VuIGJhZGFuIHNhYXQgaW5pOiAiCiAgICAgICAgZiJ7ZGFmdGFyX3JpbmdrYXN9LiIpCiAgICByZXR1cm4gZW50cmkK
+# Modul Akses Akun Badan Internet Von (piagam v4, pasal Akun Induk).
+#
+# Mewujudkan penyerahan pengoperasian akun Google Von ke Badan
+# Internet (perintah Han 24 Des 2026: "jika kamu terbatas berikan
+# akun googlenya full ke badan bebasmu"):
+#   - daftar akun milik badan dibaca dari paket-bangun/akun.json;
+#   - daftar itu TIDAK memuat kredensial apa pun — akses nyata ke
+#     akun selalu lewat brankas aman (Secure Vault) saat dipakai;
+#   - setiap perbuatan akun diklasifikasikan lewat Wewenang Berdiri:
+#     perbuatan akun sehari-hari (daftar-akun, masuk-akun,
+#     verifikasi-akun, tetapkan-akun-induk) = Kelas B (jalan + lapor
+#     tercatat); ubah kata sandi akun induk dan serahkan akses akun
+#     = Kelas C (berhenti dan minta izin Han).
+#
+# Modul ini tidak membuka jaringan dan tidak menyentuh kredensial;
+# ia hanya membaca daftar, memvalidasinya, dan mencatat perbuatan
+# ke jurnal badan ini sendiri lewat PenulisJurnal + Wewenang.
+import json, os, sys
+
+DIREKTORI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, DIREKTORI)
+
+PAKET = os.path.join(DIREKTORI, "paket-bangun")
+JALUR_AKUN = os.path.join(PAKET, "akun.json")
+
+BIDANG_AKUN_WAJIB = ("layanan", "nama_akun", "peran", "cara_akses")
+CARA_AKSES_SAH = "brankas aman"
+# Bidang yang tidak boleh pernah muncul di daftar akun: daftar ini
+# adalah daftar wewenang, bukan tempat menyimpan rahasia.
+BIDANG_TERLARANG = ("kata_sandi", "password", "sandi", "token",
+                    "kredensial", "secret", "api_key", "apikey")
+
+
+class DaftarAkunTidakSah(Exception):
+    pass
+
+
+def muat_daftar_akun(jalur=JALUR_AKUN):
+    """Baca dan validasi akun.json. Melempar DaftarAkunTidakSah bila
+    berkas hilang, bidang wajib kurang, cara akses bukan brankas
+    aman, atau — paling keras — ada bidang kredensial di dalamnya."""
+    if not os.path.exists(jalur):
+        raise DaftarAkunTidakSah(f"daftar akun tidak ditemukan: {jalur}")
+    with open(jalur, encoding="utf-8") as f:
+        data = json.load(f)
+    if data.get("badan") != "von-badan-internet":
+        raise DaftarAkunTidakSah("daftar akun bukan milik badan ini")
+    mentah = json.dumps(data, ensure_ascii=False).lower()
+    akun = data.get("akun")
+    if not isinstance(akun, list) or not akun:
+        raise DaftarAkunTidakSah("daftar akun kosong atau bukan daftar")
+    for a in akun:
+        for b in BIDANG_AKUN_WAJIB:
+            if b not in a:
+                raise DaftarAkunTidakSah(
+                    f"akun {a.get('nama_akun', '?')}: bidang wajib {b} hilang")
+        if a["cara_akses"] != CARA_AKSES_SAH:
+            raise DaftarAkunTidakSah(
+                f"akun {a['nama_akun']}: cara akses harus "
+                f"'{CARA_AKSES_SAH}', bukan {a['cara_akses']!r}")
+        for kunci in a.keys():
+            if kunci.lower() in BIDANG_TERLARANG:
+                raise DaftarAkunTidakSah(
+                    f"akun {a['nama_akun']}: bidang kredensial "
+                    f"{kunci!r} dilarang ada di daftar akun")
+    return data
+
+
+def akun_induk(data=None):
+    """Kembalikan entri akun induk (peran memuat 'AKUN INDUK')."""
+    data = data if data is not None else muat_daftar_akun()
+    for a in data["akun"]:
+        if "AKUN INDUK" in a.get("peran", ""):
+            return a
+    raise DaftarAkunTidakSah("tidak ada akun berlabel AKUN INDUK di daftar")
+
+
+def ringkasan_daftar(data=None):
+    """Ringkasan aman daftar akun: layanan, nama akun, peran. Tanpa
+    kredensial apa pun (memang tidak ada yang bisa bocor dari sini)."""
+    data = data if data is not None else muat_daftar_akun()
+    return [{"layanan": a["layanan"], "nama_akun": a["nama_akun"],
+             "peran": a["peran"], "cara_akses": a["cara_akses"]}
+            for a in data["akun"]]
+
+
+def catat_perbuatan_akun(wewenang, perbuatan, keterangan=""):
+    """Jalankan satu perbuatan akun lewat pemeriksaan Wewenang
+    Berdiri. Kelas B: entri laporan-wewenang tertulis oleh pemeriksa
+    lalu perbuatan diizinkan. Kelas C: diblokir dan tercatat.
+    Kembalikan dict hasil pemeriksaan."""
+    return wewenang.periksa(perbuatan, keterangan)
+
+
+def tetapkan_akun_induk(penulis, wewenang, data=None):
+    """Catat penetapan akun induk ke jurnal badan ini sendiri.
+
+    Alur: perbuatan 'tetapkan-akun-induk' diperiksa dulu sebagai
+    Kelas B (meninggalkan entri laporan-wewenang), lalu entri jenis
+    'akun-induk-ditetapkan' ditulis bertanda tangan. Mengembalikan
+    entri yang ditulis. Bila pemeriksaan menolak (wewenang dicabut
+    dsb.), tidak ada entri penetapan yang ditulis."""
+    data = data if data is not None else muat_daftar_akun()
+    induk = akun_induk(data)
+    hasil = wewenang.periksa(
+        "tetapkan-akun-induk",
+        f"Akun induk {induk['layanan']} {induk['nama_akun']} "
+        f"ditetapkan dioperasikan penuh oleh Badan Internet sesuai "
+        f"pasal Akun Induk piagam v4; akses lewat brankas aman.")
+    if not hasil["diizinkan"]:
+        raise DaftarAkunTidakSah(
+            f"penetapan akun induk ditolak wewenang: {hasil}")
+    daftar_ringkas = "; ".join(
+        f"{a['layanan']}:{a['nama_akun']}" for a in data["akun"])
+    entri = penulis.tulis(
+        "akun-induk-ditetapkan",
+        f"Akun induk ditetapkan: {induk['layanan']} "
+        f"{induk['nama_akun']} dioperasikan penuh oleh Badan Internet "
+        f"(perintah Han 24 Des 2026). Peran: {induk['peran']} "
+        f"Cara akses: {induk['cara_akses']} — tidak ada kredensial "
+        f"yang disimpan di berkas badan. Daftar akun badan saat ini: "
+        f"{daftar_ringkas}.")
+    return entri
