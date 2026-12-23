@@ -37,6 +37,16 @@
 # insiden cabang seq 741, 24 Des 2026); 9 pemeriksaan pertahanan
 # diri gagal saat bangun (sesi berhenti aman sesudah menulis entri
 # jurnal "pertahanan-berhenti", tanpa mengerjakan langkah apa pun).
+#
+# BUKTI-SEBELUM-EFEK (pengetatan disetujui pemilik 24 Des 2026
+# 06:53 JST; preseden Janus): gerbang Wewenang menulis entri
+# jurnal "usulan-putusan" bertanda tangan SEBELUM efek langkah
+# apa pun dilepas (lihat wewenang.py). Gelung sesi menetapkan
+# konteks langkah ke gerbang sebelum dispatch, lalu menautkan
+# hasil langkah ke entri putusannya (putusan_id/putusan_seq pada
+# catatan hasil antrean), dan entri checkpoint/tugas-selesai
+# membawa rujukan putusan per langkah — rantai putusan -> efek
+# dapat diturunkan ulang auditor dari jurnal saja.
 import base64, json, os, sys, time
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
@@ -230,6 +240,32 @@ def tulis_denyut(sesi_id, status, tugas_id, langkah_ke, langkah_total):
     })
 
 
+def rujukan_putusan_teks(hasil):
+    """Baris rujukan Bukti-Sebelum-Efek untuk entri jurnal:
+    menaut catatan hasil satu langkah ke entri putusan gerbangnya
+    (id + seq entri usulan-putusan yang mendahului efeknya)."""
+    if isinstance(hasil, dict) and hasil.get("putusan_id"):
+        return (f" Rujukan putusan langkah {hasil.get('langkah')}: "
+                f"{hasil['putusan_id']} (seq "
+                f"{hasil.get('putusan_seq')}).")
+    return ""
+
+
+def rujukan_putusan_tugas_teks(tugas):
+    """Rujukan putusan per langkah satu tugas sebagai JSON satu
+    baris di ekor entri tugas-selesai: auditor menurunkan ulang
+    rantai putusan -> efek dari berkas jurnal saja."""
+    daftar = [{"langkah": h.get("langkah"),
+               "putusan_id": h.get("putusan_id"),
+               "putusan_seq": h.get("putusan_seq")}
+              for h in tugas.get("hasil", [])
+              if isinstance(h, dict) and h.get("putusan_id")]
+    if not daftar:
+        return ""
+    return (" Rujukan putusan per langkah (Bukti-Sebelum-Efek): "
+            + json.dumps(daftar, ensure_ascii=False))
+
+
 def kerjakan_langkah(tugas, nomor):
     """Satu langkah kerja deterministik untuk tugas hitung-bertahap:
     langkah ke-i menambahkan i*i ke total berjalan dan menghasilkan
@@ -331,7 +367,7 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
         definisi=langkah_rencana.get("definisi"))
     total_lalu = tugas["hasil"][-1]["total_berjalan"] if tugas["hasil"] else 0
     if not hasil_cek["diizinkan"]:
-        return {
+        hasil_blokir = {
             "langkah": nomor,
             "perbuatan": perbuatan,
             "kelas": hasil_cek["kelas"],
@@ -342,8 +378,19 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
             "baris": (f"langkah {nomor}: {perbuatan} DIBLOKIR "
                       f"(kelas {hasil_cek['kelas']}); tidak dilaksanakan"),
         }
+        # Penolakan tercatatnya sendiri adalah entri
+        # wewenang-tolak; tautkan supaya rantai putusan utuh.
+        if hasil_cek.get("tolak_id"):
+            hasil_blokir["tolak_id"] = hasil_cek["tolak_id"]
+            hasil_blokir["tolak_seq"] = hasil_cek.get("tolak_seq")
+        if hasil_cek.get("gagal_putusan"):
+            hasil_blokir["gagal_putusan"] = True
+            hasil_blokir["baris"] += (
+                " Putusan gerbang gagal dicatat; efek dibatalkan "
+                "gagal-tertutup (Bukti-Sebelum-Efek).")
+        return hasil_blokir
     teks = laksanakan_perbuatan(perbuatan, tugas, nomor, backend)
-    return {
+    hasil_langkah = {
         "langkah": nomor,
         "perbuatan": perbuatan,
         "kelas": hasil_cek["kelas"],
@@ -353,6 +400,12 @@ def kerjakan_perbuatan(tugas, nomor, wewenang, backend):
         "total_berjalan": total_lalu + 1,
         "baris": f"langkah {nomor}: {perbuatan} (kelas {hasil_cek['kelas']}) — {teks}",
     }
+    # BUKTI-SEBELUM-EFEK: hasil langkah menaut entri putusan
+    # gerbangnya (ditulis sebelum efek langkah ini dilepas).
+    if hasil_cek.get("putusan_id"):
+        hasil_langkah["putusan_id"] = hasil_cek["putusan_id"]
+        hasil_langkah["putusan_seq"] = hasil_cek.get("putusan_seq")
+    return hasil_langkah
 
 
 def sesi(nama_backend=None):
@@ -604,6 +657,11 @@ def sesi(nama_backend=None):
         if langkah_sesi >= batas_langkah or (time.monotonic() - t_mulai) >= batas_detik:
             break
         tugas_terakhir = tugas["id"]
+        # BUKTI-SEBELUM-EFEK: tetapkan konteks tugas ini ke
+        # gerbang dan mulai daftar putusan langkah yang bersih;
+        # nomor langkah dipasang sesudah dihitung di bawah.
+        wewenang.atur_konteks(tugas["id"], None, tugas.get("jenis"))
+        wewenang.mulai_langkah()
         # GERBANG TUGAS BERTANDA TANGAN PEMILIK (piagam v7, pasal
         # Otentikasi Perintah): tugas bersumber EKSTERNAL yang mengaku
         # dari pemilik wajib membawa tanda tangan Ed25519 yang sah
@@ -645,6 +703,7 @@ def sesi(nama_backend=None):
             tugas["status"] = "berjalan"
             simpan_json_atomik(JALUR_ANTREAN, antrean)
         nomor = tugas["langkah_selesai"] + 1
+        wewenang.atur_konteks(tugas["id"], nomor, tugas.get("jenis"))
 
         if tugas.get("jenis") == "nilai-diri":
             # Tugas penilaian diri berkala (piagam v8): langkahnya
@@ -707,6 +766,17 @@ def sesi(nama_backend=None):
             wewenang.periksa("kerja-langkah-internal",
                              f"Tugas {tugas['id']} langkah {nomor}/{tugas['langkah_total']}.")
             hasil = kerjakan_langkah(tugas, nomor)
+        # BUKTI-SEBELUM-EFEK: tautkan catatan hasil langkah ini
+        # ke entri putusan gerbang terakhir langkah ini (putusan
+        # yang ditulis SEBELUM efeknya dilepas). Jalur yang sudah
+        # menaut sendiri (kerjakan_perbuatan) tidak ditimpa.
+        _putusan = wewenang.putusan_langkah
+        if _putusan and isinstance(hasil, dict):
+            hasil.setdefault("putusan_id", _putusan[-1]["id"])
+            hasil.setdefault("putusan_seq", _putusan[-1]["seq"])
+            if len(_putusan) > 1:
+                hasil.setdefault(
+                    "putusan_id_semua", [p["id"] for p in _putusan])
         tugas["hasil"].append(hasil)
         tugas["langkah_selesai"] = nomor
         tugas["diperbarui"] = sekarang().isoformat(timespec="seconds")
@@ -798,19 +868,22 @@ def sesi(nama_backend=None):
             penulis.tulis(
                 "checkpoint",
                 f"Checkpoint sesi {sesi_ke}: tugas {tugas['id']} langkah "
-                f"{nomor}/{tugas['langkah_total']} tercatat; total berjalan {total}.")
+                f"{nomor}/{tugas['langkah_total']} tercatat; total berjalan {total}."
+                + rujukan_putusan_teks(tugas["hasil"][-1]))
             penulis.tulis(
                 "tugas-selesai",
                 f"Tugas {tugas['id']} ({tugas['judul']}) selesai dalam sesi "
                 f"{sesi_ke}: {tugas['langkah_total']} langkah, total akhir "
-                f"{total}. Laporan: " + " | ".join(h["baris"] for h in tugas["hasil"]))
+                f"{total}. Laporan: " + " | ".join(h["baris"] for h in tugas["hasil"])
+                + rujukan_putusan_tugas_teks(tugas))
             tulis_denyut(sesi_id, "tugas-selesai", tugas["id"], nomor, tugas["langkah_total"])
         elif nomor % irama_checkpoint == 0:
             total = tugas["hasil"][-1]["total_berjalan"]
             penulis.tulis(
                 "checkpoint",
                 f"Checkpoint sesi {sesi_ke}: tugas {tugas['id']} langkah "
-                f"{nomor}/{tugas['langkah_total']} tercatat; total berjalan {total}.")
+                f"{nomor}/{tugas['langkah_total']} tercatat; total berjalan {total}."
+                + rujukan_putusan_teks(tugas["hasil"][-1]))
 
         # Kendali pemilik (saklar mati / pencabutan wewenang) diperiksa
         # berkala DI TENGAH sesi.

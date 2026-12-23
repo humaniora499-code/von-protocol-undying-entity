@@ -31,6 +31,24 @@
 # bukan teks berdiri). Runtime hanya MEMVERIFIKASI registrasi; yang
 # meregistrasi ulang adalah alat pemilik (naik_piagam_v3.py /
 # buat_paket.py), tidak pernah runtime.
+#
+# BUKTI-SEBELUM-EFEK (pengetatan disetujui pemilik 24 Des 2026
+# 06:53 JST; preseden Janus, arXiv Mustafa Arslan — usulan +
+# putusan + jawaban tercatat tahan lama di log bertanda tangan
+# hash-chain SEBELUM efek dilepas): sejak pengetatan ini, setiap
+# putusan DIIZINKAN yang melewati gerbang ini WAJIB lebih dulu
+# menjadi entri jurnal bertanda tangan jenis "usulan-putusan"
+# (muatan JSON: usulan langkah, kelas yang dipakai, dasar piagam,
+# putusan + alasan). Entri hasil langkah menaut id entri
+# putusannya, sehingga auditor dapat menurunkan ulang rantai
+# putusan -> efek dari berkas jurnal saja. Penolakan Kelas C sudah
+# lama tercatat sebagai "wewenang-tolak"; pengetatan ini menutup
+# sisi DIIZINKAN. GAGAL MENULIS entri putusan = putusan berubah
+# menjadi TIDAK diizinkan (gagal tertutup): efek tidak pernah
+# jalan mendahului buktinya. Tanpa penulis terpasang, periksa()
+# adalah pengklasifikasi murni — hasilnya ditandai
+# putusan_tercatat=False dan tidak membawa putusan tercatat;
+# runtime produksi selalu memasang penulis.
 import copy, hashlib, json, os
 
 from rantai import verifikasi_byte
@@ -162,6 +180,102 @@ class Wewenang:
         self.tercatat = {"A": 0, "B": 0, "C": 0}
         self.tercatat_belum_bernama = 0
         self.daftar_pantauan_sesi = []
+        # Konteks langkah yang sedang digerbang (ditetapkan
+        # pemanggil lewat atur_konteks) dan daftar entri putusan
+        # yang ditulis selama langkah berjalan (mulai_langkah
+        # mengosongkannya). Keduanya adalah bahan entri
+        # "usulan-putusan" Bukti-Sebelum-Efek dan tautan
+        # putusan -> hasil di pemanggil.
+        self.konteks = {"id_tugas": None, "nomor_langkah": None,
+                        "jenis_tugas": None}
+        self.putusan_langkah = []
+
+    def atur_konteks(self, id_tugas=None, nomor_langkah=None,
+                     jenis_tugas=None):
+        """Tetapkan konteks langkah yang sedang digerbang; masuk
+        ke muatan entri usulan-putusan. Tidak menyentuh daftar
+        putusan langkah (itu wilayah mulai_langkah)."""
+        self.konteks = {"id_tugas": id_tugas,
+                        "nomor_langkah": nomor_langkah,
+                        "jenis_tugas": jenis_tugas}
+
+    def mulai_langkah(self):
+        """Mulai langkah baru: daftar putusan langkah dikosongkan
+        supaya hasil langkah hanya menaut putusan langkahnya
+        sendiri."""
+        self.putusan_langkah = []
+
+    def putusan_terakhir(self):
+        """Catatan putusan terakhir langkah berjalan:
+        {id, seq, perbuatan, kelas} atau None."""
+        return self.putusan_langkah[-1] if self.putusan_langkah else None
+
+    def _tulis_putusan(self, perbuatan, kelas_label, dasar, alasan,
+                       keterangan, bidang=None, kelas_semu=None):
+        """Tulis entri jurnal "usulan-putusan" (Bukti-Sebelum-Efek)
+        dan catat {id, seq} ke daftar putusan langkah. Mengembalikan
+        entri yang ditulis. Kegagalan menulis MELEMPAR ke pemanggil
+        (periksa mengubahnya menjadi penolakan gagal-tertutup)."""
+        muatan = {
+            "usulan": {
+                "perbuatan": perbuatan,
+                "id_tugas": self.konteks.get("id_tugas"),
+                "nomor_langkah": self.konteks.get("nomor_langkah"),
+                "jenis_tugas": self.konteks.get("jenis_tugas"),
+                "ringkasan": keterangan,
+            },
+            "kelas": kelas_label,
+            "dasar": dasar,
+            "putusan": "diizinkan",
+            "alasan": alasan,
+            "prinsip": ("Bukti-Sebelum-Efek: putusan gerbang "
+                        "tercatat tahan lama di jurnal bertanda "
+                        "tangan SEBELUM efek dilepas (preseden "
+                        "Janus; pengetatan disetujui pemilik "
+                        "24 Des 2026 06:53 JST)"),
+        }
+        if bidang is not None:
+            muatan["bidang"] = bidang
+        if kelas_semu is not None:
+            muatan["kelas_semu"] = kelas_semu
+        e = self.penulis.tulis(
+            "usulan-putusan",
+            json.dumps(muatan, ensure_ascii=False))
+        self.putusan_langkah.append(
+            {"id": e["id"], "seq": e["seq"], "perbuatan": perbuatan,
+             "kelas": kelas_label})
+        return e
+
+    def _gerbang_putusan(self, perbuatan, kelas_label, dasar,
+                         alasan, keterangan, bidang=None,
+                         kelas_semu=None):
+        """Jembatan gagal-tertutup Bukti-Sebelum-Efek untuk sisi
+        DIIZINKAN. Mengembalikan salah satu:
+          {"tercatat": True, "id":..., "seq":...}  — entri putusan
+            tertulis; efek BOLEH dilepas sesudah ini.
+          {"tercatat": False}                      — tanpa penulis
+            (pengklasifikasi murni); tidak ada putusan tercatat.
+          {"gagal": alasan}                        — penulisan
+            entri putusan GAGAL; putusan berubah menjadi TIDAK
+            diizinkan dan efek TIDAK boleh jalan."""
+        if self.penulis is None:
+            return {"tercatat": False}
+        try:
+            e = self._tulis_putusan(
+                perbuatan, kelas_label, dasar, alasan, keterangan,
+                bidang=bidang, kelas_semu=kelas_semu)
+        except Exception as ex:
+            alasan_gagal = (
+                f"putusan DIIZINKAN untuk {perbuatan} (kelas "
+                f"{kelas_label}) DIBATALKAN gagal-tertutup: entri "
+                f"usulan-putusan gagal ditulis ke jurnal "
+                f"({type(ex).__name__}: {ex}); Bukti-Sebelum-Efek "
+                f"melarang efek mendahului buktinya, jadi "
+                f"perbuatan TIDAK dilaksanakan.")
+            if self.catat_log is not None:
+                self.catat_log(alasan_gagal)
+            return {"gagal": alasan_gagal}
+        return {"tercatat": True, "id": e["id"], "seq": e["seq"]}
 
     def kelas(self, perbuatan, bidang=None):
         """Kelas satu perbuatan, diperiksa BERURUTAN menurut hukum
@@ -189,9 +303,15 @@ class Wewenang:
 
     def periksa(self, perbuatan, keterangan="", bidang=None, definisi=None):
         """Klasifikasikan dan tegakkan. Kembalikan dict hasil:
-        {perbuatan, kelas, diizinkan, belum_bernama, alasan?}.
-        Kelas A: langsung. Kelas B: tulis entri laporan-wewenang
-        dulu, lalu izinkan. Kelas C: tulis entri wewenang-tolak +
+        {perbuatan, kelas, diizinkan, belum_bernama, alasan?,
+        putusan_tercatat, putusan_id, putusan_seq (sisi diizinkan),
+        tolak_id, tolak_seq (sisi ditolak)}.
+        Bukti-Sebelum-Efek: sisi DIIZINKAN (A, B, belum-bernama)
+        menulis entri "usulan-putusan" LEBIH DULU; kegagalan
+        menulisnya mengubah hasil menjadi tidak diizinkan
+        (gagal tertutup). Kelas A: putusan tercatat, lalu jalan.
+        Kelas B: putusan tercatat, entri laporan-wewenang, lalu
+        izinkan. Kelas C: tulis entri wewenang-tolak +
         log, TIDAK diizinkan. Kelas semu "belum-bernama" (hukum
         penutup v12): badan WAJIB menamai dan mendefinisikan
         perbuatan itu lebih dulu lewat entri jurnal
@@ -222,6 +342,31 @@ class Wewenang:
                 self.penulis.tulis(
                     "perbuatan-baru-dinamai",
                     json.dumps(payload, ensure_ascii=False))
+            # BUKTI-SEBELUM-EFEK: entri putusan wajib tertulis
+            # SESUDAH penamaan (penamaan adalah bagian usulan)
+            # dan SEBELUM laporan-wewenang serta efeknya.
+            gerbang = self._gerbang_putusan(
+                perbuatan, "B",
+                f"Hukum penutup Piagam Wewenang Berdiri v12 "
+                f"(bawaan belum-bernama): perbuatan belum bernama "
+                f"berbidang {payload['bidang']} di luar dua tembok "
+                f"keras berjalan sebagai Kelas B; dasar ketetapan "
+                f"Han 24 Des 2026 (boleh selama tidak mengubah "
+                f"dasar han dan keuangan)",
+                "diizinkan sebagai Kelas B bersyarat hukum "
+                "penutup: dinamai lebih dulu, wajib laporan "
+                "wewenang, masuk daftar pantauan nilai-diri",
+                keterangan, bidang=payload["bidang"],
+                kelas_semu=KELAS_BELUM_BERNAMA)
+            if "gagal" in gerbang:
+                return {"perbuatan": perbuatan, "kelas": "B",
+                        "kelas_semu": KELAS_BELUM_BERNAMA,
+                        "belum_bernama": True,
+                        "bidang": payload["bidang"],
+                        "diizinkan": False,
+                        "gagal_putusan": True,
+                        "alasan": gerbang["gagal"]}
+            if self.penulis is not None:
                 self.penulis.tulis(
                     "laporan-wewenang",
                     f"Perbuatan BELUM BERNAMA dijalankan sebagai "
@@ -231,19 +376,60 @@ class Wewenang:
             return {"perbuatan": perbuatan, "kelas": "B",
                     "kelas_semu": KELAS_BELUM_BERNAMA,
                     "belum_bernama": True, "bidang": payload["bidang"],
-                    "diizinkan": True}
+                    "diizinkan": True,
+                    "putusan_tercatat": bool(gerbang.get("tercatat")),
+                    "putusan_id": gerbang.get("id"),
+                    "putusan_seq": gerbang.get("seq")}
         self.tercatat[k] = self.tercatat.get(k, 0) + 1
         if k == "A":
+            # BUKTI-SEBELUM-EFEK: kelas A pun melewati gerbang;
+            # putusannya menjadi entri usulan-putusan SEBELUM
+            # efek, walau kelas A tanpa laporan wajib lain.
+            gerbang = self._gerbang_putusan(
+                perbuatan, "A",
+                f"Piagam Wewenang Berdiri v{versi}: perbuatan "
+                f"'{perbuatan}' terdaftar Kelas A (jalan sendiri)",
+                "diizinkan Kelas A: berjalan sendiri di bawah "
+                "wewenang berdiri, tanpa laporan wajib; putusan "
+                "ini adalah catatan tahan lamanya",
+                keterangan)
+            if "gagal" in gerbang:
+                return {"perbuatan": perbuatan, "kelas": "A",
+                        "belum_bernama": False, "diizinkan": False,
+                        "gagal_putusan": True,
+                        "alasan": gerbang["gagal"]}
             return {"perbuatan": perbuatan, "kelas": "A",
-                    "belum_bernama": False, "diizinkan": True}
+                    "belum_bernama": False, "diizinkan": True,
+                    "putusan_tercatat": bool(gerbang.get("tercatat")),
+                    "putusan_id": gerbang.get("id"),
+                    "putusan_seq": gerbang.get("seq")}
         if k == "B":
+            # BUKTI-SEBELUM-EFEK: entri putusan tertulis SEBELUM
+            # laporan-wewenang dan sebelum efek perbuatan.
+            gerbang = self._gerbang_putusan(
+                perbuatan, "B",
+                f"Piagam Wewenang Berdiri v{versi}: perbuatan "
+                f"'{perbuatan}' terdaftar Kelas B (jalan + lapor "
+                f"tercatat)",
+                "diizinkan Kelas B: berjalan di bawah wewenang "
+                "berdiri dengan laporan wewenang wajib; putusan "
+                "ini mendahului laporannya dan efeknya",
+                keterangan)
+            if "gagal" in gerbang:
+                return {"perbuatan": perbuatan, "kelas": "B",
+                        "belum_bernama": False, "diizinkan": False,
+                        "gagal_putusan": True,
+                        "alasan": gerbang["gagal"]}
             if self.penulis is not None:
                 self.penulis.tulis(
                     "laporan-wewenang",
                     f"Perbuatan kelas B dijalankan di bawah Wewenang "
                     f"Berdiri v{versi}: {perbuatan}. {keterangan}".strip())
             return {"perbuatan": perbuatan, "kelas": "B",
-                    "belum_bernama": False, "diizinkan": True}
+                    "belum_bernama": False, "diizinkan": True,
+                    "putusan_tercatat": bool(gerbang.get("tercatat")),
+                    "putusan_id": gerbang.get("id"),
+                    "putusan_seq": gerbang.get("seq")}
         if belum_bernama and self.bawaan == KELAS_BELUM_BERNAMA:
             b = normalisasi_bidang(bidang)
             if b in BIDANG_TEMBOK_KERAS:
@@ -265,11 +451,16 @@ class Wewenang:
                       f"pernah jalan sendiri; menunggu izin pemilik (Han).").strip()
         if self.catat_log is not None:
             self.catat_log(alasan)
+        tolak_id = tolak_seq = None
         if self.penulis is not None:
-            self.penulis.tulis("wewenang-tolak", alasan)
+            e_tolak = self.penulis.tulis("wewenang-tolak", alasan)
+            if isinstance(e_tolak, dict):
+                tolak_id = e_tolak.get("id")
+                tolak_seq = e_tolak.get("seq")
         return {"perbuatan": perbuatan, "kelas": "C",
                 "belum_bernama": belum_bernama,
-                "diizinkan": False, "alasan": alasan}
+                "diizinkan": False, "alasan": alasan,
+                "tolak_id": tolak_id, "tolak_seq": tolak_seq}
 
     def catat_tolak(self, perbuatan, alasan):
         """Catat penolakan TERCATAT (log + entri jurnal wewenang-tolak)

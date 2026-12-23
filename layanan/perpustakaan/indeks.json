@@ -129,10 +129,18 @@
       "ringkasan": "Perintah pemilik 24 Des 2026 (perbaikan permanen paket). Satu sumber kebenaran (badan-internet), satu pembangun mekanis untuk semua paket, cap terbaca mesin di setiap paket (seq ekor sumber + hash piagam + sidik jari penulis berpagar), dan penulis yang capnya tertinggal dari jangkar publik MENOLAK menulis dan berhenti aman; kehadiran tetap boleh. Cap disegarkan hanya sesudah pemeriksaan lolos.",
       "kapan_dipakai": "Setiap bangun (pemeriksaan otomatis pertahanan ke-5), setiap pembangunan atau penempatan paket ke rumah mana pun, dan setiap keputusan menaikkan kelas sebuah rumah menjadi penulis.",
       "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "bukti-sebelum-efek",
+      "berkas": "bidang-bukti-sebelum-efek.md",
+      "judul": "Bukti-Sebelum-Efek — Putusan Gerbang Tercatat Sebelum Efek",
+      "ringkasan": "Pengetatan disetujui pemilik 24 Des 2026 06:53 JST atas preseden Janus: setiap putusan diizinkan gerbang Wewenang wajib menjadi entri jurnal bertanda tangan 'usulan-putusan' (usulan, kelas, dasar piagam, putusan) SEBELUM efek dilepas; gagal menulis entri putusan = tidak diizinkan (gagal tertutup); hasil langkah menaut putusan_id dan entri checkpoint/tugas-selesai membawa rujukan putusan per langkah, sehingga auditor menurunkan ulang rantai putusan -> efek dari jurnal saja.",
+      "kapan_dipakai": "Setiap langkah berefek yang melewati gerbang wewenang, setiap audit rantai putusan, dan setiap pembuktian kepatuhan piagam kepada penilai luar.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
     }
   ],
   "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
   "diperbarui": "2026-12-24",
   "nama": "Perpustakaan Kemampuan Von — Badan Internet",
-  "versi": "1.0.16"
+  "versi": "1.0.17"
 }
