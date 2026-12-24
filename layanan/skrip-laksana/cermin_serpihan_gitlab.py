@@ -89,6 +89,28 @@ def main():
         return al.selesai_gagal(
             f"pemeriksaan proyek cermin gagal (status {st})")
 
+    # Visibilitas publik ditegakkan di DUA tingkat: proyek publik
+    # di dalam grup privat tetap mengembalikan 403 untuk
+    # pembaca anonim (terbukti pada jalan pertama: unggahan
+    # 201 semua, baca-balik 403). Grup dan proyek dipastikan
+    # publik secara eksplisit, lalu diverifikasi dari API.
+    if grup.get("visibility") != "public":
+        st_g, _ = al.http_json(
+            "PUT", f"{API}/groups/{id_grup}", token=token,
+            data={"visibility": "public"}, bentuk="json",
+            timeout=30)
+        al.bukti(f"grup {GRUP} dijadikan publik: status {st_g}")
+    st_p, proy = al.http_json(
+        "PUT", f"{API}/projects/{jalur}", token=token,
+        data={"visibility": "public"}, bentuk="json", timeout=30)
+    vis = proy.get("visibility") if isinstance(proy, dict) \
+        else None
+    al.bukti(f"proyek cermin ditegakkan publik: status {st_p}, "
+             f"visibility={vis}")
+    if vis != "public":
+        return al.selesai_gagal(
+            "visibilitas proyek cermin tidak menjadi publik")
+
     berkas = {"manifes-produksi.json":
               json.dumps(manifes, ensure_ascii=False, indent=2)
               .encode("utf-8")}

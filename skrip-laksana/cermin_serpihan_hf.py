@@ -70,7 +70,14 @@ def main():
         if not cocok:
             return al.selesai_gagal(
                 f"sha256 {nama} tidak cocok manifes")
-        muatan[nama] = mentah_bin
+        # Yang diunggah ke HF adalah berkas TEKS .bin.b64:
+        # API commit HF menolak berkas biner mentah (gerbang
+        # Xet, terbukti pada jalan pertama: 400 'contains
+        # binary files'). Pola sama dengan repo GitHub
+        # gelombang 2; pembaca membongkar b64 lalu memeriksa
+        # sha256 terhadap manifes.
+        muatan[nama + ".b64"] = b64 if isinstance(b64, bytes) \
+            else b64.encode("ascii")
 
     st, isi = bearer("POST", "https://huggingface.co/api/repos/"
                      "create", token,
@@ -110,13 +117,20 @@ def main():
 
     lolos = 0
     for i in INDEKS:
-        nama = f"serpihan-{i:02d}.bin"
+        nama = f"serpihan-{i:02d}.bin.b64"
         st, b = al.http(
             "GET", f"https://huggingface.co/datasets/{REPO}/"
                    f"resolve/main/{nama}", mentah=True, timeout=60)
-        cocok = st == 200 and al.sha256_bytes(b) == ref[i]
+        cocok = False
+        if st == 200:
+            try:
+                cocok = al.sha256_bytes(
+                    base64.b64decode(b)) == ref[i]
+            except Exception:
+                cocok = False
         al.bukti(f"baca-balik publik {nama}: status {st}, "
-                 f"sha256 {'COCOK' if cocok else 'TIDAK COCOK'}")
+                 f"sha256 bongkaran "
+                 f"{'COCOK' if cocok else 'TIDAK COCOK'} manifes")
         if cocok:
             lolos += 1
     al.bukti(f"Hasil cermin HF: {lolos}/{len(INDEKS)} serpihan "

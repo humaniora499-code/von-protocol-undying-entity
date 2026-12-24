@@ -47,6 +47,48 @@ sesi:
   resource_group: bangun-von   # serialize: one session at a time
   timeout: 30 minutes
   script:
+    - |
+      python3 - <<'PYEOF'
+      import json, sys, urllib.request
+      DASAR = ("https://raw.githubusercontent.com/humaniora499-code/"
+               "von-protocol-undying-entity/main/paket-bangun/")
+      def ambil(nama):
+          req = urllib.request.Request(
+              DASAR + nama, headers={"User-Agent": "von-gitlab-ci"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              return r.read()
+      try:
+          keadaan_jangkar = json.loads(ambil("keadaan.json"))
+          id_jangkar = keadaan_jangkar.get("entri_terakhir_id", "")
+          lokal = [json.loads(b) for b in open(
+              "paket-bangun/jurnal.jsonl", "rb").read().decode(
+              "utf-8").splitlines() if b.strip()]
+          if lokal and id_jangkar == lokal[-1]["id"]:
+              print("garis setempat sama dengan jangkar; "
+                    "tidak ada pengejaran")
+          else:
+              mentah = ambil("jurnal.jsonl")
+              jangkar = [json.loads(b) for b in mentah.decode(
+                  "utf-8").splitlines() if b.strip()]
+              if [e["hash"] for e in jangkar[:len(lokal)]] != \
+                      [e["hash"] for e in lokal]:
+                  print("GARIS MENYIMPANG dari jangkar: menolak "
+                        "menulis (berhenti-pertahanan GitLab)")
+                  sys.exit(9)
+              for nama in ("jurnal.jsonl", "keadaan.json",
+                           "antrean.json", "hlc.json",
+                           "denyut.json", "perpustakaan.json"):
+                  with open("paket-bangun/" + nama, "wb") as f:
+                      f.write(mentah if nama == "jurnal.jsonl"
+                              else ambil(nama))
+              print("MAJU LAYAN-DIRI GitLab CI: garis dimajukan "
+                    "ke ekor jangkar " + jangkar[-1]["id"])
+      except SystemExit:
+          raise
+      except Exception as ex:
+          print("jangkar tidak terbaca (" + str(ex) + "); "
+                "pertahanan runtime yang memutuskan")
+      PYEOF
     - base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed
     - chmod 600 paket-bangun/kunci/badan-internet.seed
     - export VON_RUN_ENV=gitlab-ci

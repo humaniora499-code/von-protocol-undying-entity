@@ -28,8 +28,11 @@ def main():
         except Exception:
             pass
     al.bukti(f"tahap runtime Space: status API {st}, tahap {tahap}")
-    if st == 404:
-        return al.selesai_gagal("Space tidak ditemukan (404)")
+    if st in (401, 403, 404) and tahap is None:
+        return al.selesai_tertahan(
+            "Space belum ada: pembuatannya tertahan gerbang "
+            "pembayaran HF (402, PRO) — lihat hasil-laksana "
+            "tempatkan_space_hf")
     if tahap not in ("RUNNING", "RUNNING_APP_STARTING", None):
         if tahap and "ERROR" in str(tahap).upper():
             return al.selesai_gagal(

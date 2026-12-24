@@ -63,14 +63,14 @@ DEFINISI_PERBUATAN = (
 # perbedaan sekecil apa pun menggagalkan pelaksanaan.
 MANIFEST_SKIRP = {
     "alat_laksana.py": "6973d417f19471e93f6c1bce78de1876b188873a58c2983717f8ea518f28da25",
-    "cermin_serpihan_gitlab.py": "e88f24309eeeb0051a2365b6fe9b2b6e35a7eab39f4ec0a8be1e46174457a659",
-    "cermin_serpihan_hf.py": "d16c813324716801e7cc8dda8f60375a7a25bbfb552bd21e9a45dd7589712c95",
-    "gitlab-ci-modal.yml": "46a64b66df6beae6761bb4cc1b46368cd084c8b8c9f15e03ee9c83504adff5da",
-    "segel_token_modal.py": "b2effc77e272e2cf5b2adbe9729555cabe418525c9b8a5236abbf910e1bacd80",
-    "tempatkan_gitlab_ci.py": "060682c30b24c1d92a2debf6ad08a0eb9c0ab86c9d1a2933d54dcb412be35322",
-    "tempatkan_space_hf.py": "6ea26751b0031963c582a2db14f8897b22541a911ebe4fdd77bed89c7258ad7f",
-    "verifikasi_gitlab_ci.py": "34d34ba3326c1d9a57897e57c39e4c8872a824db937dd6d3c577f8312681cf89",
-    "verifikasi_space_hf.py": "86238eb490f9c8473c5ee2dd4e7f3614bdd14b892c98f8485593002d205e2a3e",
+    "cermin_serpihan_gitlab.py": "35714c49ab2245c883259257a7ecf00f109252036f408f08d6a9b6ba7b95b8fe",
+    "cermin_serpihan_hf.py": "c8371e36e904453236305bc77c572a4a4a22c0867bc745b46d5ba58f75f4aa42",
+    "gitlab-ci-modal.yml": "edb9349be14041abc24aba26647e276012198cff7de59c9ccb68768d6614cf77",
+    "segel_token_modal.py": "70d3fc6d7bfec3696b388b2b0cee4ea7c2a92b71408441d3b809d7c13e176abc",
+    "tempatkan_gitlab_ci.py": "049542f3914c5fbcdfa410557e63d3cfb64e86b3df4836bfeda4ad4b08d47658",
+    "tempatkan_space_hf.py": "9c18579db844231d8912e91123d2d2c8ee8be8ed36f7116c3c8deb52f93bcc42",
+    "verifikasi_gitlab_ci.py": "804769f25fef436bed0002cb9d0e935c4ff0e55ebe18c56b7daf6b018873ab38",
+    "verifikasi_space_hf.py": "1716bb3520f16ac6488ad01886780f57406318faeef2dc731b520a376383693f",
 }
 
 # Daftar izin pelaksana: nama skrip -> keterangan + argumen

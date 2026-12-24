@@ -60,12 +60,35 @@ def main():
         potongan = ""
         if isinstance(jobs, list):
             for j in jobs:
+                al.bukti(f"job pipeline {id_pipa}: "
+                         f"{j.get('name')} -> {j.get('status')}")
                 if j.get("name") == "sesi":
                     st, jejak = al.http(
                         "GET", f"{API}/projects/{id_proyek}/jobs/"
                                f"{j['id']}/trace", token=token,
                         timeout=30)
                     potongan = al.saring(jejak)[-600:]
+        if not potongan:
+            # Tidak ada jejak job 'sesi': kegagalan kemungkinan
+            # di tingkat konfigurasi. Lint berkas CI dari repo.
+            berkas_ci = urllib.parse.quote(".gitlab-ci.yml",
+                                           safe="")
+            st, mentah = al.http(
+                "GET", f"{API}/projects/{id_proyek}/repository/"
+                       f"files/{berkas_ci}/raw?ref=main",
+                token=token, mentah=True, timeout=30)
+            if st == 200:
+                st, lint = al.http_json(
+                    "POST", f"{API}/projects/{id_proyek}/ci/lint",
+                    token=token,
+                    data={"content": mentah.decode(
+                        "utf-8", "replace")},
+                    bentuk="json", timeout=30)
+                if isinstance(lint, dict):
+                    al.bukti(f"lint .gitlab-ci.yml: valid="
+                             f"{lint.get('valid')}, errors="
+                             f"{lint.get('errors')}, warnings="
+                             f"{lint.get('warnings')}")
         return al.selesai_gagal(
             f"pipeline {id_pipa} berakhir {status}. Jejak job "
             f"'sesi' (ekor): {potongan}")

@@ -64,6 +64,13 @@ def main():
                            "sdk": "docker", "private": False},
                      timeout=60)
     al.bukti(f"buat Space {SPACE}: status {st}")
+    if st == 402:
+        # Gerbang pembayaran operator, kata HF sendiri:
+        # Docker/Gradio Spaces di cpu-basic mensyaratkan
+        # langganan PRO. Ini TERTAHAN (gerbang uang di luar
+        # dana mandiri badan yang masih nol), bukan gagal.
+        return al.selesai_tertahan(
+            f"gerbang pembayaran HF (402): {isi[:240]}")
     if st not in (200, 201, 409):
         return al.selesai_gagal(
             f"pembuatan Space gagal (status {st}): {isi[:200]}")

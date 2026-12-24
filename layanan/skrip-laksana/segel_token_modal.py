@@ -29,6 +29,14 @@ MODEL_ROUTER_CALON = [
     "meta-llama/Llama-3.1-8B-Instruct",
     "Qwen/Qwen2.5-7B-Instruct",
     "microsoft/Phi-3.5-mini-instruct",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen2.5-72B-Instruct",
+    "deepseek-ai/DeepSeek-R1",
+    "moonshotai/Kimi-K2-Instruct",
+    "google/gemma-3-27b-it",
+    "microsoft/Phi-4",
+    "HuggingFaceTB/SmolLM3-3B",
 ]
 
 
@@ -135,7 +143,7 @@ def main():
         gagal.append(f"whoami toko HF {st}")
     st_router, model_ok = None, None
     for model in MODEL_ROUTER_CALON:
-        st_c, _ = panggil_bearer(
+        st_c, isi_c = panggil_bearer(
             "POST",
             "https://router.huggingface.co/v1/chat/completions",
             hf_toko,
@@ -145,8 +153,11 @@ def main():
                   "max_tokens": 4},
             timeout=60)
         st_router = st_c
+        potong = al.saring(str(isi_c))[:180] \
+            if st_c != 200 else ""
         al.bukti(f"HF Inference Router model {model}: "
-                 f"status {st_c}")
+                 f"status {st_c}"
+                 f"{' — ' + potong if potong else ''}")
         if st_c == 200:
             model_ok = model
             break
