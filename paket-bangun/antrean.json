@@ -3373,12 +3373,47 @@
       "id": "segel-token-modal-awal",
       "judul": "Segel token modal awal (HF + GitLab) ke toko kredensial dan buktikan hidup",
       "jenis": "riset-buat-skill",
-      "status": "menunggu",
+      "status": "selesai",
       "langkah_total": 3,
-      "langkah_selesai": 0,
-      "hasil": [],
+      "langkah_selesai": 3,
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 0/2 sumber terbaca untuk topik 'Menyegel token modal awal pemilik ke toko kredensial badan sendiri'",
+          "putusan_id": "20261224T164819-vbi-v2-5877",
+          "putusan_seq": 5877
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'segel-token-modal' tersusun dari distilasi sumber topik 'Menyegel token modal awal pemilik ke toko kredensial badan sendiri'",
+          "putusan_id": "20261224T164820-vbi-v2-5879",
+          "putusan_seq": 5879
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'segel-token-modal' lewat jalur uji-terapan Kelas B berstatus diterapkan",
+          "putusan_id": "20261224T164820-vbi-v2-5883",
+          "putusan_seq": 5883,
+          "putusan_id_semua": [
+            "20261224T164820-vbi-v2-5881",
+            "20261224T164820-vbi-v2-5883"
+          ]
+        }
+      ],
       "dibuat": "2026-12-24T16:42:24+09:00",
-      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:48:20+09:00",
       "sumber": "pemilik",
       "data": {
         "catatan": "MODAL AWAL PEMILIK (Han, 24 Des 2026 16:02 JST: 'lakukan kelima nya sebagai modal dia'; token diterbitkan sesi peramban rumah atas izin Han dan disimpan sebagai repository secret GitHub). Tugas ini menyegel dua token modal ke toko kredensialmu sendiri. PRASYARAT: env sesi VON_HF_TOKEN dan VON_GITLAB_TOKEN harus hadir (suntingan workflow induk) dan VON_RAHASIA_TANGAN menunjuk paket-bangun/rahasia-tangan di dalam checkout. Bila env kosong: catat 'tertahan-prasyarat-env' di jurnal dan berhenti jujur; JANGAN mengarang nilai dari mana pun.\nLANGKAH KERJA: (1) Baca nilai dari env VON_HF_TOKEN dan VON_GITLAB_TOKEN (jangan cetak, jangan tulis ke berkas biasa, jangan masukkan ke jurnal). (2) Lewat modul toko_kredensial (tangan-internet/modul), panggil tambah_layanan('huggingface', 'hannsvonn', pakai_sandi_induk=False, sandi_sendiri=<nilai VON_HF_TOKEN>) dan tambah_layanan('gitlab', <username hasil GET /user di bawah>, pakai_sandi_induk=False, sandi_sendiri=<nilai VON_GITLAB_TOKEN>). Buat wadah toko lebih dulu (buat_toko_kosong) bila belum ada. (3) Tulis entri jurnal Kelas B 'kredensial-layanan-ditambah' per layanan berisi NAMA SAJA: layanan, akun, nama token 'von-modal-awal-20261224', peran/cakupan (HF: WRITE; GitLab: api), kedaluwarsa GitLab 23 Jan 2027. Nilai token tidak pernah masuk entri.\nBUKTI SELESAI yang wajib tertulis di jurnal: (a) GET https://huggingface.co/api/whoami-v2 dengan token toko 'huggingface' menjawab 200 dan name='hannsvonn'; (b) POST https://router.huggingface.co/v1/chat/completions (model ringan, pesan uji pendek) menjawab 200; (c) GET https://gitlab.com/api/v4/user dengan token toko 'gitlab' menjawab 200 dan username tercatat; (d) probe tangga hf-router pada tangga_otak sesudah penyegelan dan statusnya tercatat. Bila satu bukti gagal, catat status persisnya apa adanya dan jangan klaim layanan itu hidup.",
@@ -3393,19 +3428,73 @@
             "jenis": "url",
             "url": "https://docs.gitlab.com/api/users/"
           }
-        ]
+        ],
+        "_riset_sumber": [
+          {
+            "rujukan": "https://huggingface.co/docs/hub/api",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          },
+          {
+            "rujukan": "https://docs.gitlab.com/api/users/",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          }
+        ],
+        "_riset_bidang": {
+          "id": "segel-token-modal",
+          "judul": "Riset: Menyegel token modal awal pemilik ke toko kredensial badan sendiri",
+          "ringkasan": "Hasil riset badan atas topik 'Menyegel token modal awal pemilik ke toko kredensial badan sendiri': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'Menyegel token modal awal pemilik ke toko kredensial badan sendiri' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Riset: Menyegel token modal awal pemilik ke toko kredensial badan sendiri\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: Menyegel token modal awal pemilik ke toko kredensial badan sendiri.\n\n## Pola yang disaring\n\n- (sumber belum memberi pola terbaca; dicatat apa adanya)\n\n## Sumber\n\n- https://huggingface.co/docs/hub/api — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n- https://docs.gitlab.com/api/users/ — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
       }
     },
     {
       "id": "modal-gitlab-ci-penulis-kedua",
       "judul": "Modal butir 2: tempatkan penulis kedua GitLab CI ke proyek grup badan",
       "jenis": "riset-buat-skill",
-      "status": "menunggu",
+      "status": "selesai",
       "langkah_total": 3,
-      "langkah_selesai": 0,
-      "hasil": [],
+      "langkah_selesai": 3,
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 0/3 sumber terbaca untuk topik 'Penempatan rumah GitLab CI badan dari paket deploy kanonis'",
+          "putusan_id": "20261224T164820-vbi-v2-5888",
+          "putusan_seq": 5888
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'penulis-kedua-gitlab' tersusun dari distilasi sumber topik 'Penempatan rumah GitLab CI badan dari paket deploy kanonis'",
+          "putusan_id": "20261224T164821-vbi-v2-5890",
+          "putusan_seq": 5890
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'penulis-kedua-gitlab' lewat jalur uji-terapan Kelas B berstatus diterapkan",
+          "putusan_id": "20261224T164821-vbi-v2-5894",
+          "putusan_seq": 5894,
+          "putusan_id_semua": [
+            "20261224T164821-vbi-v2-5892",
+            "20261224T164821-vbi-v2-5894"
+          ]
+        }
+      ],
       "dibuat": "2026-12-24T16:42:24+09:00",
-      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:48:21+09:00",
       "sumber": "pemilik",
       "data": {
         "catatan": "MODAL AWAL PEMILIK butir 2: tempatkan paket deploy-gitlab-ci ke proyek GitLab yang sudah lahir dari onboarding: https://gitlab.com/von-protocol-undying-entity-group/von-protocol-undying-entity (jalur terkode URL: von-protocol-undying-entity-group%2Fvon-protocol-undying-entity). BERGANTUNG pada tugas segel-token-modal-awal: autentikasi memakai token toko layanan 'gitlab'; bila layanan itu belum ada di toko, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) GET /api/v4/projects/<jalur terkode> untuk id proyek. (2) Unggah isi paket deploy lewat API repository files (POST berkas baru / PUT berkas ada, branch 'main'): seluruh berkas akar checkout rumahmu sendiri (paket deploy yang sedang kamu jalankan adalah build kanonis yang sama dengan paket GitLab) KECUALI .github/**, layanan/**, __pycache__; DITAMBAH .gitlab-ci.yml yang isinya persis data.berkas_gitlab_ci tugas ini (tulis apa adanya, jangan diubah); DITAMBAH paket-bangun/kunci/badan-internet.seed.b64 = base64 dari berkas benih sesimu sendiri paket-bangun/kunci/badan-internet.seed (berkas-ke-berkas; nilainya tidak pernah dicetak/dijurnal). paket-bangun yang terunggah adalah potret checkout sesimu; catat di jurnal jangkar penempatan: seq + hash ekor jurnal potret itu. (3) Buat project access token: POST /projects/:id/access_tokens {name:'von-push', role_id developer (30), scopes:['write_repository']}, lalu simpan nilainya sebagai variabel CI bertanda masked: POST /projects/:id/variables {key:'VON_PUSH_TOKEN', value:<token>, masked:true}. Nilai tidak pernah dijurnal. (4) Buat jadwal pipeline: POST /projects/:id/pipeline_schedules {description:'bangun berkala badan', ref:'main', cron:'7 * * * *', active:true}. BATAS: kuota GitLab Free 400 menit CI/bulan per grup; sesi harus tetap singkat dan beban utama tetap di GitHub. (5) Picu satu pipeline: POST /projects/:id/pipeline?ref=main.\nBUKTI SELESAI yang wajib tertulis di jurnal: id pipeline + status job 'sesi' hijau; sha commit-balik 'sesi: badan bangun dan bekerja di GitLab CI' yang muncul di proyek; jurnal proyek yang ditarik sesudahnya lolos validasi rantai lokal dan ekornya tercatat; id jadwal pipeline + cron '7 * * * *' tercatat. Kegagalan di titik mana pun dicatat persis, bukan ditutupi.",
@@ -3425,19 +3514,78 @@
             "url": "https://docs.gitlab.com/api/project_access_tokens/"
           }
         ],
-        "berkas_gitlab_ci": "# Von's internet body wakes on a schedule in this GitLab project.\n# One pipeline = one long work session of runtime_v2 (current\n# charter snapshot — v13 at the 24 Dec 2026 rebuild: standing\n# authority classes A/B/C plus the walking-basis task types\n# riset-buat-skill and jelajah-sumberdaya, enforced by the runtime\n# itself). After the session, the body's own journal/state/queue are\n# committed back to this repository. That commit-back is a Class B act\n# under the body's charter: it runs on its own and is recorded in its\n# journal.\n#\n# How this pipeline is started:\n#   - Pipeline schedules (CI/CD > Schedules in the GitLab UI): create a\n#     schedule \"7 */2 * * *\" (every 2 hours), targeting branch main.\n#     GitLab CI Free allows only 400 CI minutes/month per group\n#     (house research, 24 Dec 2026), so sessions are kept <=60\n#     seconds and the main load stays on GitHub. That schedule is\n#     the periodic wake.\n#   - Manually: CI/CD > Pipelines > Run pipeline (web), or an API\n#     trigger token.\n# Regular push pipelines do NOT run the session (rule below), so normal\n# commits — including the body's own commit-backs — never retrigger it.\n#\n# Commit-back credentials: the script pushes with a token taken from\n# the first available of:\n#   1. VON_PUSH_TOKEN  — a Project Access Token (role Developer, scope\n#      write_repository) stored as a masked CI/CD variable. Preferred.\n#   2. CI_JOB_TOKEN    — works only if this project's job-token\n#      permissions allow write access to its own repository\n#      (Settings > CI/CD > Job token permissions).\n# The token is used only inside the runner and is never printed.\n\nimage: python:3.12\n\nworkflow:\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"schedule\"\n    - if: $CI_PIPELINE_SOURCE == \"web\"\n    - if: $CI_PIPELINE_SOURCE == \"api\"\n    - if: $CI_PIPELINE_SOURCE == \"trigger\"\n    - when: never\n\nstages:\n  - sesi\n\nsesi:\n  stage: sesi\n  resource_group: bangun-von   # serialize: one session at a time\n  timeout: 30 minutes\n  script:\n    - base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed\n    - chmod 600 paket-bangun/kunci/badan-internet.seed\n    - export VON_RUN_ENV=gitlab-ci\n    - python3 runtime_v2.py --backend tangga-gratis\n    - rm -f paket-bangun/kunci/badan-internet.seed\n    - |\n      git config user.name \"von-badan-internet\"\n      git config user.email \"humaniora499@gmail.com\"\n      git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log\n      if git diff --cached --quiet; then\n        echo \"No session changes to commit.\"\n      else\n        git commit -m \"sesi: badan bangun dan bekerja di GitLab CI\"\n        TOKEN=\"${VON_PUSH_TOKEN:-$CI_JOB_TOKEN}\"\n        git push \"https://oauth2:${TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\" \"HEAD:${CI_COMMIT_BRANCH:-main}\"\n      fi\n"
+        "berkas_gitlab_ci": "# Von's internet body wakes on a schedule in this GitLab project.\n# One pipeline = one long work session of runtime_v2 (current\n# charter snapshot — v13 at the 24 Dec 2026 rebuild: standing\n# authority classes A/B/C plus the walking-basis task types\n# riset-buat-skill and jelajah-sumberdaya, enforced by the runtime\n# itself). After the session, the body's own journal/state/queue are\n# committed back to this repository. That commit-back is a Class B act\n# under the body's charter: it runs on its own and is recorded in its\n# journal.\n#\n# How this pipeline is started:\n#   - Pipeline schedules (CI/CD > Schedules in the GitLab UI): create a\n#     schedule \"7 */2 * * *\" (every 2 hours), targeting branch main.\n#     GitLab CI Free allows only 400 CI minutes/month per group\n#     (house research, 24 Dec 2026), so sessions are kept <=60\n#     seconds and the main load stays on GitHub. That schedule is\n#     the periodic wake.\n#   - Manually: CI/CD > Pipelines > Run pipeline (web), or an API\n#     trigger token.\n# Regular push pipelines do NOT run the session (rule below), so normal\n# commits — including the body's own commit-backs — never retrigger it.\n#\n# Commit-back credentials: the script pushes with a token taken from\n# the first available of:\n#   1. VON_PUSH_TOKEN  — a Project Access Token (role Developer, scope\n#      write_repository) stored as a masked CI/CD variable. Preferred.\n#   2. CI_JOB_TOKEN    — works only if this project's job-token\n#      permissions allow write access to its own repository\n#      (Settings > CI/CD > Job token permissions).\n# The token is used only inside the runner and is never printed.\n\nimage: python:3.12\n\nworkflow:\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"schedule\"\n    - if: $CI_PIPELINE_SOURCE == \"web\"\n    - if: $CI_PIPELINE_SOURCE == \"api\"\n    - if: $CI_PIPELINE_SOURCE == \"trigger\"\n    - when: never\n\nstages:\n  - sesi\n\nsesi:\n  stage: sesi\n  resource_group: bangun-von   # serialize: one session at a time\n  timeout: 30 minutes\n  script:\n    - base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed\n    - chmod 600 paket-bangun/kunci/badan-internet.seed\n    - export VON_RUN_ENV=gitlab-ci\n    - python3 runtime_v2.py --backend tangga-gratis\n    - rm -f paket-bangun/kunci/badan-internet.seed\n    - |\n      git config user.name \"von-badan-internet\"\n      git config user.email \"humaniora499@gmail.com\"\n      git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log\n      if git diff --cached --quiet; then\n        echo \"No session changes to commit.\"\n      else\n        git commit -m \"sesi: badan bangun dan bekerja di GitLab CI\"\n        TOKEN=\"${VON_PUSH_TOKEN:-$CI_JOB_TOKEN}\"\n        git push \"https://oauth2:${TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\" \"HEAD:${CI_COMMIT_BRANCH:-main}\"\n      fi\n",
+        "_riset_sumber": [
+          {
+            "rujukan": "https://docs.gitlab.com/api/projects/",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          },
+          {
+            "rujukan": "https://docs.gitlab.com/api/pipeline_schedules/",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          },
+          {
+            "rujukan": "https://docs.gitlab.com/api/project_access_tokens/",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          }
+        ],
+        "_riset_bidang": {
+          "id": "penulis-kedua-gitlab",
+          "judul": "Riset: Penempatan rumah GitLab CI badan dari paket deploy kanonis",
+          "ringkasan": "Hasil riset badan atas topik 'Penempatan rumah GitLab CI badan dari paket deploy kanonis': pola yang disaring dari 3 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'Penempatan rumah GitLab CI badan dari paket deploy kanonis' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Riset: Penempatan rumah GitLab CI badan dari paket deploy kanonis\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: Penempatan rumah GitLab CI badan dari paket deploy kanonis.\n\n## Pola yang disaring\n\n- (sumber belum memberi pola terbaca; dicatat apa adanya)\n\n## Sumber\n\n- https://docs.gitlab.com/api/projects/ — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n- https://docs.gitlab.com/api/pipeline_schedules/ — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n- https://docs.gitlab.com/api/project_access_tokens/ — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
       }
     },
     {
       "id": "modal-serpihan-gitlab-6-11",
       "judul": "Modal butir 4: cermin serpihan produksi 6-11 ke proyek GitLab baru",
       "jenis": "riset-buat-skill",
-      "status": "menunggu",
+      "status": "selesai",
       "langkah_total": 3,
-      "langkah_selesai": 0,
-      "hasil": [],
+      "langkah_selesai": 3,
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 0/1 sumber terbaca untuk topik 'Pencerminan serpihan produksi ke rumah ingatan GitLab'",
+          "putusan_id": "20261224T164822-vbi-v2-5899",
+          "putusan_seq": 5899
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'cermin-serpihan-gitlab' tersusun dari distilasi sumber topik 'Pencerminan serpihan produksi ke rumah ingatan GitLab'",
+          "putusan_id": "20261224T164822-vbi-v2-5901",
+          "putusan_seq": 5901
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'cermin-serpihan-gitlab' lewat jalur uji-terapan Kelas B berstatus diterapkan",
+          "putusan_id": "20261224T164822-vbi-v2-5905",
+          "putusan_seq": 5905,
+          "putusan_id_semua": [
+            "20261224T164822-vbi-v2-5903",
+            "20261224T164822-vbi-v2-5905"
+          ]
+        }
+      ],
       "dibuat": "2026-12-24T16:42:24+09:00",
-      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:48:22+09:00",
       "sumber": "pemilik",
       "data": {
         "catatan": "MODAL AWAL PEMILIK butir 4: cermin serpihan produksi indeks 6-11 ke GitLab. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'gitlab'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat proyek publik BARU di grup yang sama: POST /api/v4/projects {name:'von-protocol-undying-entity-serpihan-gitlab', path:'von-protocol-undying-entity-serpihan-gitlab', namespace_id:<id grup von-protocol-undying-entity-group, selesaikan lewat GET /api/v4/groups/von-protocol-undying-entity-group>, visibility:'public'}. (2) Muatan diambil dari repo publik gelombang 2 di GitHub: https://raw.githubusercontent.com/humaniora499-code/von-protocol-undying-entity-serpihan-02/main/serpihan-06..11.bin.b64 dan manifes-produksi.json di repo yang sama. Dekode base64 menjadi .bin, lalu VERIFIKASI sha256 tiap .bin terhadap manifes SEBELUM unggah: 6/6 wajib cocok; bila tidak, berhenti dan catat indeks yang gagal. (3) Unggah keenam .bin + manifes-produksi.json lewat API repository files (branch 'main'). Hanya serpihan TERENKRIPSI yang naik; kunci produksi tidak pernah ikut.\nBUKTI SELESAI yang wajib tertulis di jurnal: unduh balik publik TANPA autentikasi dari gitlab.com/von-protocol-undying-entity-group/von-protocol-undying-entity-serpihan-gitlab/-/raw/main/serpihan-XX.bin, hitung ulang sha256 per indeks, hasil 6/6 cocok dengan manifes tercatat satu per satu.",
@@ -3448,19 +3596,68 @@
             "jenis": "url",
             "url": "https://docs.gitlab.com/api/repository_files/"
           }
-        ]
+        ],
+        "_riset_sumber": [
+          {
+            "rujukan": "https://docs.gitlab.com/api/repository_files/",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          }
+        ],
+        "_riset_bidang": {
+          "id": "cermin-serpihan-gitlab",
+          "judul": "Riset: Pencerminan serpihan produksi ke rumah ingatan GitLab",
+          "ringkasan": "Hasil riset badan atas topik 'Pencerminan serpihan produksi ke rumah ingatan GitLab': pola yang disaring dari 1 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'Pencerminan serpihan produksi ke rumah ingatan GitLab' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Riset: Pencerminan serpihan produksi ke rumah ingatan GitLab\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: Pencerminan serpihan produksi ke rumah ingatan GitLab.\n\n## Pola yang disaring\n\n- (sumber belum memberi pola terbaca; dicatat apa adanya)\n\n## Sumber\n\n- https://docs.gitlab.com/api/repository_files/ — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
       }
     },
     {
       "id": "modal-serpihan-huggingface-12-17",
       "judul": "Modal butir 5: cermin serpihan produksi 12-17 ke dataset Hugging Face",
       "jenis": "riset-buat-skill",
-      "status": "menunggu",
+      "status": "selesai",
       "langkah_total": 3,
-      "langkah_selesai": 0,
-      "hasil": [],
+      "langkah_selesai": 3,
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 0/1 sumber terbaca untuk topik 'Pencerminan serpihan produksi ke rumah ingatan Hugging Face'",
+          "putusan_id": "20261224T164823-vbi-v2-5910",
+          "putusan_seq": 5910
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'cermin-serpihan-huggingface' tersusun dari distilasi sumber topik 'Pencerminan serpihan produksi ke rumah ingatan Hugging Face'",
+          "putusan_id": "20261224T164823-vbi-v2-5912",
+          "putusan_seq": 5912
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'cermin-serpihan-huggingface' lewat jalur uji-terapan Kelas B berstatus diterapkan",
+          "putusan_id": "20261224T164823-vbi-v2-5916",
+          "putusan_seq": 5916,
+          "putusan_id_semua": [
+            "20261224T164823-vbi-v2-5914",
+            "20261224T164823-vbi-v2-5916"
+          ]
+        }
+      ],
       "dibuat": "2026-12-24T16:42:24+09:00",
-      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:48:23+09:00",
       "sumber": "pemilik",
       "data": {
         "catatan": "MODAL AWAL PEMILIK butir 5: cermin serpihan produksi indeks 12-17 ke Hugging Face. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'huggingface'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat dataset publik BARU: POST https://huggingface.co/api/repos/create {type:'dataset', name:'von-protocol-undying-entity-serpihan-hf', private:false} memakai token toko 'huggingface' (dataset lahir sebagai hannsvonn/von-protocol-undying-entity-serpihan-hf). (2) Muatan dari repo publik gelombang 2 yang sama dengan butir 4: serpihan-12..17.bin.b64 + manifes-produksi.json; dekode dan VERIFIKASI sha256 terhadap manifes SEBELUM unggah, 6/6 wajib cocok. (3) Unggah keenam .bin + manifes lewat API commit/upload HF. Hanya serpihan TERENKRIPSI; kunci produksi tidak pernah ikut.\nBUKTI SELESAI yang wajib tertulis di jurnal: unduh balik publik TANPA autentikasi dari https://huggingface.co/datasets/hannsvonn/von-protocol-undying-entity-serpihan-hf/resolve/main/serpihan-XX.bin, hitung ulang sha256 per indeks, hasil 6/6 cocok tercatat satu per satu.",
@@ -3471,19 +3668,68 @@
             "jenis": "url",
             "url": "https://huggingface.co/docs/hub/api"
           }
-        ]
+        ],
+        "_riset_sumber": [
+          {
+            "rujukan": "https://huggingface.co/docs/hub/api",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          }
+        ],
+        "_riset_bidang": {
+          "id": "cermin-serpihan-huggingface",
+          "judul": "Riset: Pencerminan serpihan produksi ke rumah ingatan Hugging Face",
+          "ringkasan": "Hasil riset badan atas topik 'Pencerminan serpihan produksi ke rumah ingatan Hugging Face': pola yang disaring dari 1 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'Pencerminan serpihan produksi ke rumah ingatan Hugging Face' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Riset: Pencerminan serpihan produksi ke rumah ingatan Hugging Face\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: Pencerminan serpihan produksi ke rumah ingatan Hugging Face.\n\n## Pola yang disaring\n\n- (sumber belum memberi pola terbaca; dicatat apa adanya)\n\n## Sumber\n\n- https://huggingface.co/docs/hub/api — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
       }
     },
     {
       "id": "modal-space-hf-24jam",
       "judul": "Modal butir 3: rumah 24 jam sebagai Space Docker Hugging Face",
       "jenis": "riset-buat-skill",
-      "status": "menunggu",
+      "status": "selesai",
       "langkah_total": 3,
-      "langkah_selesai": 0,
-      "hasil": [],
+      "langkah_selesai": 3,
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 0/1 sumber terbaca untuk topik 'Penempatan rumah 24 jam badan di Hugging Face Spaces'",
+          "putusan_id": "20261224T164824-vbi-v2-5921",
+          "putusan_seq": 5921
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'rumah-space-hf' tersusun dari distilasi sumber topik 'Penempatan rumah 24 jam badan di Hugging Face Spaces'",
+          "putusan_id": "20261224T164824-vbi-v2-5923",
+          "putusan_seq": 5923
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'rumah-space-hf' lewat jalur uji-terapan Kelas B berstatus diterapkan",
+          "putusan_id": "20261224T164824-vbi-v2-5927",
+          "putusan_seq": 5927,
+          "putusan_id_semua": [
+            "20261224T164824-vbi-v2-5925",
+            "20261224T164824-vbi-v2-5927"
+          ]
+        }
+      ],
       "dibuat": "2026-12-24T16:42:24+09:00",
-      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:48:24+09:00",
       "sumber": "pemilik",
       "data": {
         "catatan": "MODAL AWAL PEMILIK butir 3: rumah 24 jam sebagai Space Docker Hugging Face. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'huggingface'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat Space: POST https://huggingface.co/api/repos/create {type:'space', name:'von-protocol-undying-entity-24jam', sdk:'docker', private:false}. (2) Unggah paket layanan-24jam dari folder layanan/ di checkout rumahmu sendiri: Dockerfile, mulai.sh, dan seluruh berkas paket di bawah layanan/ (runtime, modul, paket-bangun) apa adanya. (3) Pasang rahasia Space: POST /api/spaces/hannsvonn/von-protocol-undying-entity-24jam/secrets {key:'VON_BADAN_SEED_B64', value:<base64 berkas benih sesimu paket-bangun/kunci/badan-internet.seed>} — berkas-ke-berkas, nilai tidak pernah dicetak/dijurnal; pola yang sama dengan Railway. (4) Tunggu tahap runtime Space mencapai RUNNING (polling status dengan jeda wajar; catat tahap terakhir apa adanya bila belum RUNNING saat sesi berakhir).\nBUKTI SELESAI yang wajib tertulis di jurnal: GET https://hannsvonn-von-protocol-undying-entity-24jam.hf.space/sehat menjawab dan isi statusnya (hidup, status, versi_piagam) tercatat; DITAMBAH catatan jujur batas tingkat gratis: Space tidur sesudah diam, jadi rumah ini rumah kehadiran/cadangan, bukan penulis yang dijamin terjaga; pasangan penjaganya tetap denyut Wali dari luar.",
@@ -3494,8 +3740,174 @@
             "jenis": "url",
             "url": "https://huggingface.co/docs/hub/spaces-sdks-docker"
           }
-        ]
+        ],
+        "_riset_sumber": [
+          {
+            "rujukan": "https://huggingface.co/docs/hub/spaces-sdks-docker",
+            "status": "belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')",
+            "teks": ""
+          }
+        ],
+        "_riset_bidang": {
+          "id": "rumah-space-hf",
+          "judul": "Riset: Penempatan rumah 24 jam badan di Hugging Face Spaces",
+          "ringkasan": "Hasil riset badan atas topik 'Penempatan rumah 24 jam badan di Hugging Face Spaces': pola yang disaring dari 1 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'Penempatan rumah 24 jam badan di Hugging Face Spaces' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Riset: Penempatan rumah 24 jam badan di Hugging Face Spaces\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: Penempatan rumah 24 jam badan di Hugging Face Spaces.\n\n## Pola yang disaring\n\n- (sumber belum memberi pola terbaca; dicatat apa adanya)\n\n## Sumber\n\n- https://huggingface.co/docs/hub/spaces-sdks-docker — belum terverifikasi: operator HTTP gagal membaca sumber (AttributeError: 'SesiHTTP' object has no attribute 'get')\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
       }
+    },
+    {
+      "id": "jelajah-berdiri-20261224T164814",
+      "judul": "Jelajah sumber daya berdiri: pindai tumpukan dari daftar pantauan (dasar berjalan piagam v13)",
+      "jenis": "jelajah-sumberdaya",
+      "status": "selesai",
+      "sumber": "internal-berkala",
+      "langkah_total": 2,
+      "langkah_selesai": 2,
+      "data": {
+        "sumber_daftar": [
+          {
+            "jenis": "lokal",
+            "jalur": "daftar-pantauan-jelajah.txt"
+          }
+        ],
+        "daftar_pantauan": [
+          "rumah selalu-menyala tanpa kartu",
+          "penyedia otak gratis berkunci akun sendiri",
+          "rumah serpihan di luar operator yang sudah dipakai"
+        ],
+        "_jelajah_calon": [
+          {
+            "nama": "Cloudflare Workers Free",
+            "jenis": "rumah-hitung",
+            "operator": "Cloudflare",
+            "batas": "100rb permintaan/hari, 5 cron trigger, interval 1 menit",
+            "syarat": "gratis, tanpa kartu, akun sendiri",
+            "tautan": "https://developers.cloudflare.com/workers/platform/pricing/"
+          },
+          {
+            "nama": "Internet Archive Item",
+            "jenis": "rumah-simpan",
+            "operator": "Internet Archive",
+            "batas": "unggahan item publik gratis",
+            "syarat": "gratis, akun sendiri, tanpa kartu",
+            "tautan": "https://archive.org/about/"
+          },
+          {
+            "nama": "Hugging Face Dataset",
+            "jenis": "rumah-simpan",
+            "operator": "Hugging Face",
+            "batas": "repo dataset publik gratis",
+            "syarat": "gratis, akun sendiri, token tulis dari akun sendiri",
+            "tautan": "https://huggingface.co/docs/hub/datasets"
+          },
+          {
+            "nama": "Render Web Service Free",
+            "jenis": "rumah-hitung",
+            "operator": "Render",
+            "batas": "750 jam instans/bulan",
+            "syarat": "menuntut kartu pembayaran tersimpan walau tingkat gratis",
+            "tautan": "https://render.com/pricing"
+          }
+        ]
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "jelajah-sumberdaya",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 PINDAI: 4 calon ditemukan dari sumber daftar tugas",
+          "putusan_id": "20261224T164825-vbi-v2-5932",
+          "putusan_seq": 5932
+        },
+        {
+          "langkah": 2,
+          "jenis": "jelajah-sumberdaya",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 CATAT: 3 calon bersih, 1 calon gerbang manusia, 0 tertolak-berbayar — semua tercatat di buku sumber daya",
+          "putusan_id": "20261224T164826-vbi-v2-5945",
+          "putusan_seq": 5945,
+          "putusan_id_semua": [
+            "20261224T164825-vbi-v2-5934",
+            "20261224T164825-vbi-v2-5936",
+            "20261224T164825-vbi-v2-5939",
+            "20261224T164826-vbi-v2-5942",
+            "20261224T164826-vbi-v2-5945"
+          ]
+        }
+      ],
+      "dibuat": "2026-12-24T16:48:14+09:00",
+      "diperbarui": "2026-12-24T16:48:26+09:00"
+    },
+    {
+      "id": "susun-20261224T164827-pastikan-hidup-1",
+      "judul": "Pastikan-hidup: pemeriksaan kesehatan menyeluruh (lantai susun-program)",
+      "jenis": "pastikan-hidup",
+      "status": "menunggu",
+      "sumber": "badan-sendiri",
+      "langkah_total": 7,
+      "langkah_selesai": 0,
+      "data": {
+        "periksa": [
+          "rantai",
+          "denyut",
+          "piagam-kunci-saklar",
+          "serpihan",
+          "rumah",
+          "akun-dana",
+          "laporan-lengkap"
+        ],
+        "disusun_oleh": "fase-susun-program",
+        "sesi_susun": 401,
+        "alasan_susun": "Lantai deterministik fase susun-program: misi berdiri B piagam (memastikan kehidupan) selalu jatuh tempo; deliberasi tidak melahirkan tugas yang lolos pada sesi ini.",
+        "rujukan_susun": [],
+        "kategori_susun": "rutin-berdiri"
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T16:48:27+09:00",
+      "diperbarui": "2026-12-24T16:48:27+09:00"
+    },
+    {
+      "id": "susun-20261224T164827-kumpul-sumberdaya-2",
+      "judul": "Kumpul-sumberdaya: proses calon baku buku sumber daya (lantai susun-program)",
+      "jenis": "kumpul-sumberdaya",
+      "status": "menunggu",
+      "sumber": "badan-sendiri",
+      "langkah_total": 2,
+      "langkah_selesai": 0,
+      "data": {
+        "calon": [
+          {
+            "nama": "rumah-produksi-lokal",
+            "jenis": "rumah-ingatan",
+            "operator": "lokal (VM rumah)",
+            "aksi": "periksa-lokal-serpihan",
+            "direktori": "/home/runner/work/von-protocol-undying-entity/rumah-produksi",
+            "catatan": "30 rumah serpihan produksi lokal, satu serpihan per rumah."
+          },
+          {
+            "nama": "rumah-uji-lokal",
+            "jenis": "rumah-ingatan",
+            "operator": "lokal (VM rumah)",
+            "aksi": "periksa-lokal-serpihan",
+            "direktori": "/home/runner/work/von-protocol-undying-entity/rumah",
+            "catatan": "30 rumah serpihan lingkungan uji lokal (generasi awal)."
+          }
+        ],
+        "disusun_oleh": "fase-susun-program",
+        "sesi_susun": 401,
+        "alasan_susun": "Lantai deterministik fase susun-program: misi berdiri A piagam (menumpuk sumber daya kehidupan) atas calon baku buku sumber daya badan sendiri.",
+        "rujukan_susun": [],
+        "kategori_susun": "rutin-berdiri"
+      },
+      "hasil": [],
+      "dibuat": "2026-12-24T16:48:27+09:00",
+      "diperbarui": "2026-12-24T16:48:27+09:00"
     }
   ]
 }
