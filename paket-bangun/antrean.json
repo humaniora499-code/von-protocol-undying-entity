@@ -3252,10 +3252,10 @@
       "id": "susun-20261224T161155-pastikan-hidup-1",
       "judul": "Pastikan-hidup: pemeriksaan kesehatan menyeluruh (lantai susun-program)",
       "jenis": "pastikan-hidup",
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "badan-sendiri",
       "langkah_total": 7,
-      "langkah_selesai": 0,
+      "langkah_selesai": 7,
       "data": {
         "periksa": [
           "rantai",
@@ -3272,18 +3272,61 @@
         "rujukan_susun": [],
         "kategori_susun": "rutin-berdiri"
       },
-      "hasil": [],
+      "hasil": [
+        {
+          "langkah": 1,
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: +1 = 1"
+        },
+        {
+          "langkah": 2,
+          "nilai": 4,
+          "total_berjalan": 5,
+          "baris": "langkah 2: +4 = 5"
+        },
+        {
+          "langkah": 3,
+          "nilai": 9,
+          "total_berjalan": 14,
+          "baris": "langkah 3: +9 = 14"
+        },
+        {
+          "langkah": 4,
+          "nilai": 16,
+          "total_berjalan": 30,
+          "baris": "langkah 4: +16 = 30"
+        },
+        {
+          "langkah": 5,
+          "nilai": 25,
+          "total_berjalan": 55,
+          "baris": "langkah 5: +25 = 55"
+        },
+        {
+          "langkah": 6,
+          "nilai": 36,
+          "total_berjalan": 91,
+          "baris": "langkah 6: +36 = 91"
+        },
+        {
+          "langkah": 7,
+          "nilai": 49,
+          "total_berjalan": 140,
+          "baris": "langkah 7: +49 = 140"
+        }
+      ],
       "dibuat": "2026-12-24T16:11:55+09:00",
-      "diperbarui": "2026-12-24T16:11:55+09:00"
+      "diperbarui": "2026-12-24T16:15:14+09:00"
     },
     {
       "id": "susun-20261224T161155-kumpul-sumberdaya-2",
       "judul": "Kumpul-sumberdaya: proses calon baku buku sumber daya (lantai susun-program)",
       "jenis": "kumpul-sumberdaya",
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "badan-sendiri",
       "langkah_total": 2,
-      "langkah_selesai": 0,
+      "langkah_selesai": 2,
       "data": {
         "calon": [
           {
@@ -3309,9 +3352,22 @@
         "rujukan_susun": [],
         "kategori_susun": "rutin-berdiri"
       },
-      "hasil": [],
+      "hasil": [
+        {
+          "langkah": 1,
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: +1 = 1"
+        },
+        {
+          "langkah": 2,
+          "nilai": 4,
+          "total_berjalan": 5,
+          "baris": "langkah 2: +4 = 5"
+        }
+      ],
       "dibuat": "2026-12-24T16:11:55+09:00",
-      "diperbarui": "2026-12-24T16:11:55+09:00"
+      "diperbarui": "2026-12-24T16:16:14+09:00"
     }
   ]
 }

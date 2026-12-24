@@ -1,10 +1,10 @@
 {
   "badan": "von-badan-internet",
   "siklus_selesai": 405,
-  "entri_terakhir_id": "20261224T161155-vbi-v2-5859",
-  "entri_terakhir_hash": "96fdfb976d533d96f0bebe5334755414c8e103f231a869b5ece3b3fcd6c7b1d2",
-  "waktu_bangun_terakhir": "2026-12-24T16:11:55+09:00",
-  "status": "tidur",
+  "entri_terakhir_id": "20261224T161614-vbi-v2-5875",
+  "entri_terakhir_hash": "bcdcea16ea5344cb36ccbccf3703a49ae1de4cb21ceeb4ead8d077c96b240a4a",
+  "waktu_bangun_terakhir": "2026-12-24T16:16:14+09:00",
+  "status": "hidup-24jam",
   "sesi_selesai": 400,
   "dana_mandiri": {
     "saldo": 2775.0,
@@ -390,5 +390,6 @@
       "total": 43,
       "fraksi_badan_sendiri": 0.047
     }
-  }
+  },
+  "siklus_daemon_terakhir": 3
 }
