@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 395,
-  "entri_terakhir_id": "20261224T152810-vbi-v2-5329",
-  "entri_terakhir_hash": "ad6043d0cb2d2b7ed02c27a7da3aeb728d2c3a270b8ce0a214f388ed8460cac3",
-  "waktu_bangun_terakhir": "2026-12-24T15:28:10+09:00",
+  "siklus_selesai": 396,
+  "entri_terakhir_id": "20261224T153925-vbi-v2-5362",
+  "entri_terakhir_hash": "af08cff4df04b84f3a79cb8c300855e2756a4a135ac9a0bc6841f40d956ee6c2",
+  "waktu_bangun_terakhir": "2026-12-24T15:39:25+09:00",
   "status": "tidur",
-  "sesi_selesai": 390,
+  "sesi_selesai": 391,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -362,13 +362,13 @@
     "seq_ekor_jurnal": 5326
   },
   "dasar_jalan_putaran_riset": 45,
-  "riset_buat_skill_terakhir_ts": "2026-12-24T15:28:08+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T152807",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T15:28:09+09:00",
-  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T152807",
+  "riset_buat_skill_terakhir_ts": "2026-12-24T15:39:25+09:00",
+  "riset_buat_skill_terakhir_id": "putaran-akumulasi-berdiri",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T15:39:23+09:00",
+  "jelajah_sumberdaya_terakhir_id": "cermin-operator-sendiri-lanjutan",
   "pertahanan_terakhir": {
     "lolos": true,
-    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 5298 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 1 entri di belakang ekor), cap kesegaran cocok (cap seq 5151, jangkar seq 5297). Cap kesegaran disegarkan ke seq 5298.",
-    "ts": "2026-12-24T15:28:10+09:00"
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 5330 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 1 entri di belakang ekor), cap kesegaran cocok (cap seq 5151, jangkar seq 5329). Cap kesegaran disegarkan ke seq 5330.",
+    "ts": "2026-12-24T15:39:25+09:00"
   }
 }
