@@ -11,7 +11,8 @@
 #     itu untuk entri jurnal hasil-laksana.
 #   - Kode keluar: 0 = OK, 1 = GAGAL, 3 = TERTAHAN (gerbang atau
 #     ketergantungan belum terpenuhi; bukan kegagalan pekerjaan).
-import base64, hashlib, json, os, sys, urllib.error, urllib.request
+import base64, hashlib, json, os, sys, urllib.error, \
+    urllib.parse, urllib.request
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 AKAR_PAKET = os.path.dirname(DIREKTORI)
@@ -82,7 +83,6 @@ def http(metode, url, token=None, kepala_token="PRIVATE-TOKEN",
             req.add_header("Content-Type",
                            "application/x-ndjson")
         else:
-            import urllib.parse
             body = urllib.parse.urlencode(data).encode("utf-8")
             req.add_header("Content-Type",
                            "application/x-www-form-urlencoded")

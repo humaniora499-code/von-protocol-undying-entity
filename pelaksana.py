@@ -62,7 +62,7 @@ DEFINISI_PERBUATAN = (
 # setiap berkas. Dihitung dari berkas final saat pembangunan;
 # perbedaan sekecil apa pun menggagalkan pelaksanaan.
 MANIFEST_SKIRP = {
-    "alat_laksana.py": "ae13639b76474762e358a78648b0fa3adca8b4c3ae030c5ec6953d9ee54c6795",
+    "alat_laksana.py": "6973d417f19471e93f6c1bce78de1876b188873a58c2983717f8ea518f28da25",
     "cermin_serpihan_gitlab.py": "e88f24309eeeb0051a2365b6fe9b2b6e35a7eab39f4ec0a8be1e46174457a659",
     "cermin_serpihan_hf.py": "d16c813324716801e7cc8dda8f60375a7a25bbfb552bd21e9a45dd7589712c95",
     "gitlab-ci-modal.yml": "46a64b66df6beae6761bb4cc1b46368cd084c8b8c9f15e03ee9c83504adff5da",
