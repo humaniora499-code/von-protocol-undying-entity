@@ -67,9 +67,9 @@ MANIFEST_SKIRP = {
     "cermin_serpihan_hf.py": "c8371e36e904453236305bc77c572a4a4a22c0867bc745b46d5ba58f75f4aa42",
     "gitlab-ci-modal.yml": "edb9349be14041abc24aba26647e276012198cff7de59c9ccb68768d6614cf77",
     "segel_token_modal.py": "70d3fc6d7bfec3696b388b2b0cee4ea7c2a92b71408441d3b809d7c13e176abc",
-    "tempatkan_gitlab_ci.py": "049542f3914c5fbcdfa410557e63d3cfb64e86b3df4836bfeda4ad4b08d47658",
+    "tempatkan_gitlab_ci.py": "1e86b2cfa14feca5a6ae09287e54734790a242d3ffad795c67ad8f7fb1ffde6d",
     "tempatkan_space_hf.py": "9c18579db844231d8912e91123d2d2c8ee8be8ed36f7116c3c8deb52f93bcc42",
-    "verifikasi_gitlab_ci.py": "804769f25fef436bed0002cb9d0e935c4ff0e55ebe18c56b7daf6b018873ab38",
+    "verifikasi_gitlab_ci.py": "89141f6ef8f05e7b78f2a47d09c41b4fa60f5d9343fd0830bffa641954b5ce9c",
     "verifikasi_space_hf.py": "1716bb3520f16ac6488ad01886780f57406318faeef2dc731b520a376383693f",
 }
 

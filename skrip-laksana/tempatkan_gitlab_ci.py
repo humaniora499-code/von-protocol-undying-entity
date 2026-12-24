@@ -243,8 +243,16 @@ def main():
         timeout=30)
     id_pipa = pipa.get("id") if isinstance(pipa, dict) else None
     if st not in (200, 201) or not id_pipa:
+        pesan = al.saring(str(pipa))[:300]
+        al.bukti(f"pemicuan pipeline ditolak: status {st} — "
+                 f"{pesan}")
+        if "verif" in pesan.lower() or "identity" in \
+                pesan.lower() or "card" in pesan.lower():
+            return al.selesai_tertahan(
+                f"gerbang verifikasi akun GitLab untuk "
+                f"pipeline: {pesan}")
         return al.selesai_gagal(
-            f"pemicuan pipeline gagal (status {st})")
+            f"pemicuan pipeline gagal (status {st}): {pesan}")
     al.bukti(f"pipeline dipicu: id {id_pipa}")
     status_akhir = pipa.get("status")
     t0 = time.time()

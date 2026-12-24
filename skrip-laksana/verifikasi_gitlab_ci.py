@@ -49,6 +49,14 @@ def main():
     id_pipa, status = terakhir.get("id"), terakhir.get("status")
     al.bukti(f"pipeline terakhir ref main: id {id_pipa}, "
              f"status {status}")
+    st_d, det = al.http_json(
+        "GET", f"{API}/projects/{id_proyek}/pipelines/{id_pipa}",
+        token=token, timeout=30)
+    if isinstance(det, dict):
+        al.bukti(f"rincian pipeline {id_pipa}: sumber="
+                 f"{det.get('source')}, failure_reason="
+                 f"{det.get('failure_reason')}, yaml_errors="
+                 f"{det.get('yaml_errors')}")
     if status in ("created", "waiting_for_resource", "preparing",
                   "pending", "running", "scheduled"):
         return al.selesai_tertahan(
