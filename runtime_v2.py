@@ -18,6 +18,12 @@
 #       (piagam sesi, bawaan 2); bila aktif di tengah sesi: berhenti
 #       aman, TANPA menulis jurnal lagi, kode keluar 6
 #   -> tugas habis langkahnya: entri "tugas-selesai" + status selesai
+#   -> FASE SUSUN-PROGRAM (wajib, sebelum tidur): badan menyusun
+#      program berikutnya dari catatannya sendiri lewat
+#      musyawarah lapisan pemikir (modul susun_program) — tugas
+#      lahir bersumber "badan-sendiri", rasio asal-usul tercatat
+#      di entri "susun-program"; antrean kosong sesudah fase
+#      adalah cacat bernama, bukan keadaan sah
 #   -> antrean kosong / batas sesi: entri "sesi-selesai", simpan
 #      keadaan, tidur (proses keluar).
 #
@@ -73,6 +79,16 @@ try:
     import pemikir as _pemikir
 except Exception:  # modul pemikir belum terpasang di rumah ini
     _pemikir = None
+
+# FASE SUSUN-PROGRAM (perintah pemilik 24 Des 2026 15:41 JST):
+# langkah wajib penutup sesi — badan menyusun program
+# berikutnya dari catatannya sendiri (modul susun_program).
+# Dimuat aman seperti modul lain: kegagalan memuat dicatat
+# sebagai entri jurnal saat penutupan, bukan disembunyikan.
+try:
+    import susun_program as _susun_program
+except Exception:  # modul susun-program belum terpasang
+    _susun_program = None
 try:
     import peningkatan_kode as _peningkatan_kode
 except Exception:  # modul peningkatan kode belum terpasang
@@ -681,6 +697,7 @@ def sesi(nama_backend=None):
     berhenti_saklar = False
     alasan_henti = None
     tugas_terakhir = None
+    tugas_selesai_sesi = []
     while True:
         antrean = baca_antrean()
         tugas = next((t for t in antrean["tugas"]
@@ -927,6 +944,7 @@ def sesi(nama_backend=None):
         tugas_habis = nomor >= tugas["langkah_total"]
         if tugas_habis:
             tugas["status"] = "selesai"
+            tugas_selesai_sesi.append(tugas["id"])
             simpan_json_atomik(JALUR_ANTREAN, antrean)
             if tugas.get("jenis") == "nilai-diri":
                 # Cap waktu siklus penilaian diri terakhir: dasar
@@ -1026,6 +1044,54 @@ def sesi(nama_backend=None):
                           "langkah_sesi_ini": langkah_sesi}, ensure_ascii=False))
         return kode_keluar
 
+    # 5b. FASE SUSUN-PROGRAM (perintah pemilik 24 Des 2026
+    # 15:41 JST, "buat dia aktif diri, tanpa menunggu
+    # siapapun"): sebelum sesi boleh tidur, badan menyusun
+    # program berikutnya dari catatannya SENDIRI — musyawarah
+    # lapisan pemikir atas bahan jurnal/buku sumber daya/
+    # nilai-diri/kuotanya; tugas lahir bersumber badan-sendiri
+    # dengan alasan berujukan jurnal; rasio asal-usul tercatat
+    # di entri fasenya. Langkah wajib, bukan tugas antrean.
+    # Kegagalan fase dicatat sebagai entri jurnal
+    # susun-program-gagal; penutupan sesi tidak disembunyikan
+    # olehnya dan tidak dibatalkan olehnya.
+    teks_susun = ""
+    if _susun_program is None:
+        penulis.tulis(
+            "susun-program-gagal",
+            f"Fase susun-program sesi {sesi_ke} TIDAK berjalan: "
+            "modul susun_program tidak termuat di rumah ini. "
+            "Dicatat terbuka; antrean dibiarkan apa adanya.")
+        teks_susun = (" Fase susun-program tidak berjalan: "
+                      "modul tidak termuat (tercatat di jurnal).")
+    else:
+        try:
+            antrean_susun = baca_antrean()
+            hasil_susun = _susun_program.jalankan_fase(
+                penulis, wewenang, piagam, keadaan, antrean_susun,
+                sesi_ke, tugas_sesi_ini=tugas_selesai_sesi)
+            simpan_json_atomik(JALUR_ANTREAN, antrean_susun)
+            teks_susun = " " + hasil_susun["teks_ringkasan"]
+            keadaan["susun_program_terakhir"] = {
+                "ts": sekarang().isoformat(timespec="seconds"),
+                "entri_id": hasil_susun.get("entri_id"),
+                "mode": hasil_susun.get("mode"),
+                "tugas_lahir": len(
+                    hasil_susun.get("tugas_lahir", [])),
+                "rasio_antrean": (hasil_susun.get("rasio") or {}
+                                  ).get("antrean"),
+            }
+        except Exception as ex:
+            penulis.tulis(
+                "susun-program-gagal",
+                f"Fase susun-program sesi {sesi_ke} GAGAL: "
+                f"{type(ex).__name__}: {ex}. Dicatat terbuka; "
+                "sesi tetap ditutup dan antrean dibiarkan apa "
+                "adanya.")
+            teks_susun = (f" Fase susun-program GAGAL "
+                          f"({type(ex).__name__}: {ex}); tercatat "
+                          "di jurnal.")
+
     penulis.tulis("sesi-selesai",
                   f"Sesi {sesi_ke} selesai: {langkah_sesi} langkah dikerjakan "
                   f"dalam sesi ini. Klasifikasi Wewenang Berdiri sesi ini: "
@@ -1033,7 +1099,8 @@ def sesi(nama_backend=None):
                   f"B={wewenang.tercatat.get('B', 0)}, "
                   f"C diblokir={wewenang.tercatat.get('C', 0)}. "
                   f"Antrean tersisa: "
-                  f"{sum(1 for t in baca_antrean()['tugas'] if t['status'] in ('menunggu', 'berjalan'))} tugas.")
+                  f"{sum(1 for t in baca_antrean()['tugas'] if t['status'] in ('menunggu', 'berjalan'))} tugas."
+                  + teks_susun)
     keadaan["sesi_selesai"] = sesi_ke
     keadaan["siklus_selesai"] = int(keadaan.get("siklus_selesai", 0)) + 1
     entri = baca_jurnal()
