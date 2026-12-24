@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 403,
-  "entri_terakhir_id": "20261224T155559-vbi-v2-5726",
-  "entri_terakhir_hash": "ee1115175fb47d44bc520df78e00c8133ad7f9f1d1445d6503263a9cc5fffa60",
-  "waktu_bangun_terakhir": "2026-12-24T15:55:59+09:00",
+  "siklus_selesai": 404,
+  "entri_terakhir_id": "20261224T155903-vbi-v2-5816",
+  "entri_terakhir_hash": "5da28715f1b80800b46233819bb4747fb2918016434d86eb69375c3f2c854a94",
+  "waktu_bangun_terakhir": "2026-12-24T15:59:03+09:00",
   "status": "tidur",
-  "sesi_selesai": 398,
+  "sesi_selesai": 399,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -18,8 +18,8 @@
   "nilai_diri_terakhir_ts": "2026-12-24T02:51:42+09:00",
   "nilai_diri_terakhir_id": "uji-nilai-diri-175140",
   "perpustakaan": {
-    "versi": "1.0.17",
-    "jumlah_bidang": 18,
+    "versi": "1.0.19",
+    "jumlah_bidang": 20,
     "bidang": [
       "kemampuan-loop",
       "kemampuan-orkestra",
@@ -38,7 +38,9 @@
       "pertahanan-diri",
       "siap-agi",
       "cap-kesegaran",
-      "bukti-sebelum-efek"
+      "bukti-sebelum-efek",
+      "dasar-pemikir",
+      "peningkatan-kode-sendiri"
     ]
   },
   "sumber_daya": {
@@ -214,10 +216,10 @@
           "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": false,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T154246"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T155848"
         },
-        "sejak_entri": "20261224T154250-vbi-v2-5694",
-        "diperbarui_entri": "20261224T154250-vbi-v2-5694"
+        "sejak_entri": "20261224T155902-vbi-v2-5801",
+        "diperbarui_entri": "20261224T155902-vbi-v2-5801"
       },
       {
         "nama": "Render Web Service Free",
@@ -230,10 +232,10 @@
           "tautan_sumber_resmi": "https://render.com/pricing",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": true,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T154246"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T155848"
         },
-        "sejak_entri": "20261224T154251-vbi-v2-5703",
-        "diperbarui_entri": "20261224T154251-vbi-v2-5703"
+        "sejak_entri": "20261224T155902-vbi-v2-5810",
+        "diperbarui_entri": "20261224T155902-vbi-v2-5810"
       }
     ],
     "anak_tangga_otak_tercatat_jurnal": [
@@ -311,27 +313,8 @@
       }
     ],
     "anak_tangga_otak_terakhir_diketahui": {
-      "sumber": "uji/bukti-tangga-gratis.json @ 2026-12-24T01:39:11+09:00",
-      "anak_tangga": [
-        {
-          "nama": "gemini-konektor",
-          "model": "gemini-3.5-flash-lite",
-          "status": "hidup",
-          "biaya": 0.0
-        },
-        {
-          "nama": "pollinations-terbuka",
-          "model": null,
-          "status": "gagal",
-          "biaya": null
-        },
-        {
-          "nama": "llm7-terbuka",
-          "model": "gpt-4o-mini",
-          "status": "gagal",
-          "biaya": null
-        }
-      ]
+      "sumber": "bukti-tangga-gratis.json tidak ditemukan",
+      "anak_tangga": []
     },
     "akun": [
       {
@@ -363,33 +346,35 @@
     "serpihan": {
       "per_direktori": {
         "rumah-produksi": {
-          "sehat": 30,
-          "total": 30
+          "sehat": 0,
+          "total": 0
         },
         "rumah-uji": {
-          "sehat": 30,
-          "total": 30
+          "sehat": 0,
+          "total": 0
         }
       },
-      "sehat": 30,
-      "total": 30,
-      "ambang_susun_k": 12,
-      "toleransi_hilang": 18
+      "sehat": 0,
+      "total": 0,
+      "ambang_susun_k": null,
+      "toleransi_hilang": null
     },
     "jumlah_sumber_daya_di_buku": 24,
     "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
-    "seq_ekor_jurnal": 5703
+    "seq_ekor_jurnal": 5810
   },
-  "dasar_jalan_putaran_riset": 53,
-  "riset_buat_skill_terakhir_ts": "2026-12-24T15:42:49+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T154246",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T15:42:51+09:00",
-  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T154246",
+  "dasar_jalan_putaran_riset": 54,
+  "riset_buat_skill_terakhir_ts": "2026-12-24T15:59:01+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T155848",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T15:59:02+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T155848",
   "pertahanan_terakhir": {
     "lolos": true,
-    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 5669 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 5615, jangkar seq 5362). Cap kesegaran disegarkan ke seq 5669.",
-    "ts": "2026-12-24T15:42:51+09:00"
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 5726 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 5726, jangkar seq 5711). Cap kesegaran disegarkan ke seq 5726.",
+    "ts": "2026-12-24T15:59:03+09:00"
   },
   "nilai_model_terakhir_ts": "2026-12-24T15:38:28+09:00",
-  "nilai_model_terakhir_id": "nilai-model-20261224T153706"
+  "nilai_model_terakhir_id": "nilai-model-20261224T153706",
+  "usulan_kode_terakhir_ts": "2026-12-24T15:59:02+09:00",
+  "usulan_kode_terakhir_id": "usulan-kode-20261224T155848"
 }
