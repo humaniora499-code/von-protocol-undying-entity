@@ -153,10 +153,18 @@
       "ringkasan": "Disetujui pemilik 24 Des 2026 15:33 JST sesuai rancangan riset: badan boleh mengusulkan perubahan kecil terlokalisasi pada kodenya sendiri (entri usulan-kode Kelas B), disaring mekanis tanpa model, diuji di kotak pasir, digerbang regresi deterministik bertahap + tes pegangan tersembunyi, dan hanya diadopsi lewat entri adopsi-kode bertanda tangan kunci gerbang rumah yang materialnya tidak dapat diakses badan; inti terkunci di luar hak suntingnya; gerbang tayang pertahanan #6 membandingkan digest konfigurasi berjalan dengan digest adopsi sah terakhir / digest awal registrasi.",
       "kapan_dipakai": "Setiap kali badan hendak mengubah kodenya sendiri, setiap audit adopsi dari jurnal, dan setiap pemeriksaan digest konfigurasi saat bangun.",
       "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "menyusun-program-sendiri",
+      "berkas": "bidang-menyusun-program-sendiri.md",
+      "judul": "Menyusun Program Sendiri — Fase Aktif-Diri di Penutupan Sesi",
+      "ringkasan": "Perintah pemilik 24 Des 2026 15:41 JST: di akhir setiap sesi badan menyusun program berikutnya dari catatannya sendiri (misi berdiri, sisa jurnal, buku sumber daya, nilai-diri, kuota otak) lewat musyawarah lapisan pemikir; tugas lahir bersumber badan-sendiri dengan alasan berujukan jurnal; pembangunan wajib dicari, bukan hanya sisa diangkat; rasio asal-usul tugas tercatat per sesi; antrean kosong sesudah fase adalah cacat bernama.",
+      "kapan_dipakai": "Setiap penutupan sesi (otomatis oleh runtime), setiap audit kemandirian program badan, dan setiap penilaian apakah badan sungguh berpikir dan membangun atau hanya mencatat.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
     }
   ],
   "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
   "diperbarui": "2026-12-24",
   "nama": "Perpustakaan Kemampuan Von — Badan Internet",
-  "versi": "1.0.19"
+  "versi": "1.0.20"
 }

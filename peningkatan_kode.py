@@ -103,7 +103,8 @@ DAFTAR_MODUL = [
     "gerbang_pemilik.py", "jam_logis.py", "kunci_sesi.py",
     "pemikir.py", "perbaikan.py", "perpustakaan.py",
     "pertahanan.py", "rantai.py", "runtime.py", "runtime_v2.py",
-    "sumberdaya.py", "tangga_otak.py", "wewenang.py",
+    "sumberdaya.py", "susun_program.py", "tangga_otak.py",
+    "wewenang.py",
     "peningkatan_kode.py",
 ]
 
