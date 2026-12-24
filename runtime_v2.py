@@ -94,6 +94,16 @@ try:
 except Exception:  # modul peningkatan kode belum terpasang
     _peningkatan_kode = None
 
+# ORGAN PELAKSANA (perintah pemilik 24 Des 2026 18:20 JST):
+# jenis tugas "laksana" menjalankan skrip terdaftar dari
+# folder skrip-laksana paket sendiri lewat gerbang Wewenang
+# (modul pelaksana). Dimuat aman seperti modul lain: kegagalan
+# memuat dicatat sebagai modul-tidak-tersedia pada langkahnya.
+try:
+    import pelaksana as _pelaksana
+except Exception:  # modul pelaksana belum terpasang
+    _pelaksana = None
+
 # GELUNG PEROLEHAN KEMAMPUAN (pasal Tangan Internet): modulnya
 # tinggal di folder tangan-internet/modul di samping runtime ini.
 # Kegagalan memuatnya tidak menghentikan sesi: jenis tugas
@@ -851,6 +861,33 @@ def sesi(nama_backend=None):
                                    f"diklaim jalan")}
             else:
                 hasil = _peningkatan_kode.kerjakan_langkah_usulan_kode(
+                    tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") == "laksana":
+            # ORGAN PELAKSANA: jalankan satu skrip terdaftar
+            # dari folder skrip-laksana paket sendiri. Data
+            # tugas hanya membawa nama skrip + argumen
+            # tervalidasi (tidak pernah kode); gerbang
+            # Wewenang di dalam modul menulis usulan-putusan
+            # SEBELUM subproses jalan (Bukti-Sebelum-Efek);
+            # hasil tercatat sebagai entri hasil-laksana dan
+            # kegagalan tercatat sebagai gagal/tertahan, bukan
+            # selesai kosong.
+            if _pelaksana is None:
+                wewenang.periksa(
+                    "kerja-langkah-internal",
+                    f"Tugas {tugas['id']} langkah {nomor}: modul "
+                    f"pelaksana tidak termuat di rumah ini.")
+                hasil = {"langkah": nomor, "jenis": "laksana",
+                         "status": "modul-tidak-tersedia",
+                         "nilai": 0,
+                         "total_berjalan": (tugas["hasil"][-1]
+                                            ["total_berjalan"]
+                                            if tugas["hasil"] else 0),
+                         "baris": (f"langkah {nomor}: modul "
+                                   f"pelaksana tidak tersedia; "
+                                   f"tercatat, tidak diklaim jalan")}
+            else:
+                hasil = _pelaksana.kerjakan_langkah_laksana(
                     tugas, nomor, wewenang, piagam)
         elif tugas.get("jenis") in ("kumpul-sumberdaya", "pastikan-hidup"):
             # MISI BERDIRI UTAMA (pasal Misi Berdiri piagam): dua

@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 404,
-  "entri_terakhir_id": "20261224T160953-vbi-v2-5822",
-  "entri_terakhir_hash": "3589bbea18cfa419d6a9fea8fa85709559d9110ba7375681f51c8e61afab903a",
-  "waktu_bangun_terakhir": "2026-12-24T16:09:53+09:00",
+  "siklus_selesai": 414,
+  "entri_terakhir_id": "20261224T190335-vbi-v2-6458",
+  "entri_terakhir_hash": "c3ef3c1402431e70e67d76288616013fa52a7c2d79f650189a7ce5c269e0d4e2",
+  "waktu_bangun_terakhir": "2026-12-24T19:03:35+09:00",
   "status": "tidur",
-  "sesi_selesai": 399,
+  "sesi_selesai": 409,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -18,8 +18,8 @@
   "nilai_diri_terakhir_ts": "2026-12-24T02:51:42+09:00",
   "nilai_diri_terakhir_id": "uji-nilai-diri-175140",
   "perpustakaan": {
-    "versi": "1.0.19",
-    "jumlah_bidang": 20,
+    "versi": "1.0.20",
+    "jumlah_bidang": 21,
     "bidang": [
       "kemampuan-loop",
       "kemampuan-orkestra",
@@ -40,7 +40,8 @@
       "cap-kesegaran",
       "bukti-sebelum-efek",
       "dasar-pemikir",
-      "peningkatan-kode-sendiri"
+      "peningkatan-kode-sendiri",
+      "menyusun-program-sendiri"
     ]
   },
   "sumber_daya": {
@@ -49,7 +50,7 @@
         "nama": "rumah-produksi-lokal",
         "jenis": "rumah-ingatan",
         "operator": "lokal (VM rumah)",
-        "status": "hidup",
+        "status": "hilang",
         "detail": {
           "serpihan_sehat": 30,
           "serpihan_total": 30,
@@ -57,13 +58,14 @@
           "sumber_status": "pemeriksaan berkas lokal modul ini"
         },
         "sejak_entri": "20261224T021813-vbi-v2-762",
-        "diperbarui_entri": "20261224T021813-vbi-v2-762"
+        "diperbarui_entri": "20261224T165504-vbi-v2-5981",
+        "alasan_hilang": "direktori rumah serpihan lokal tidak ditemukan atau kosong saat pemeriksaan misi"
       },
       {
         "nama": "rumah-uji-lokal",
         "jenis": "rumah-ingatan",
         "operator": "lokal (VM rumah)",
-        "status": "hidup",
+        "status": "hilang",
         "detail": {
           "serpihan_sehat": 30,
           "serpihan_total": 30,
@@ -71,7 +73,8 @@
           "sumber_status": "pemeriksaan berkas lokal modul ini"
         },
         "sejak_entri": "20261224T021813-vbi-v2-765",
-        "diperbarui_entri": "20261224T021813-vbi-v2-765"
+        "diperbarui_entri": "20261224T165505-vbi-v2-5986",
+        "alasan_hilang": "direktori rumah serpihan lokal tidak ditemukan atau kosong saat pemeriksaan misi"
       },
       {
         "nama": "github-serpihan-01",
@@ -216,10 +219,10 @@
           "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": false,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T155848"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T190320"
         },
-        "sejak_entri": "20261224T155902-vbi-v2-5801",
-        "diperbarui_entri": "20261224T155902-vbi-v2-5801"
+        "sejak_entri": "20261224T190334-vbi-v2-6440",
+        "diperbarui_entri": "20261224T190334-vbi-v2-6440"
       },
       {
         "nama": "Render Web Service Free",
@@ -232,10 +235,10 @@
           "tautan_sumber_resmi": "https://render.com/pricing",
           "tanggal_ditemukan": "2026-12-24",
           "penanda_gerbang_manusia": true,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261224T155848"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261224T190320"
         },
-        "sejak_entri": "20261224T155902-vbi-v2-5810",
-        "diperbarui_entri": "20261224T155902-vbi-v2-5810"
+        "sejak_entri": "20261224T190334-vbi-v2-6449",
+        "diperbarui_entri": "20261224T190334-vbi-v2-6449"
       }
     ],
     "anak_tangga_otak_tercatat_jurnal": [
@@ -361,20 +364,34 @@
     },
     "jumlah_sumber_daya_di_buku": 24,
     "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
-    "seq_ekor_jurnal": 5810
+    "seq_ekor_jurnal": 6449
   },
-  "dasar_jalan_putaran_riset": 54,
-  "riset_buat_skill_terakhir_ts": "2026-12-24T15:59:01+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T155848",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T15:59:02+09:00",
-  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T155848",
+  "dasar_jalan_putaran_riset": 63,
+  "riset_buat_skill_terakhir_ts": "2026-12-24T19:03:33+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261224T190320",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-24T19:03:34+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261224T190320",
   "pertahanan_terakhir": {
     "lolos": true,
-    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 5726 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 5726, jangkar seq 5711). Cap kesegaran disegarkan ke seq 5726.",
-    "ts": "2026-12-24T15:59:03+09:00"
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 6396 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 5822, jangkar seq 6396). Cap kesegaran disegarkan ke seq 6396.",
+    "ts": "2026-12-24T19:03:35+09:00"
   },
   "nilai_model_terakhir_ts": "2026-12-24T15:38:28+09:00",
   "nilai_model_terakhir_id": "nilai-model-20261224T153706",
   "usulan_kode_terakhir_ts": "2026-12-24T15:59:02+09:00",
-  "usulan_kode_terakhir_id": "usulan-kode-20261224T155848"
+  "usulan_kode_terakhir_id": "usulan-kode-20261224T155848",
+  "susun_program_terakhir": {
+    "ts": "2026-12-24T19:03:35+09:00",
+    "entri_id": "20261224T190335-vbi-v2-6457",
+    "mode": "lantai-deterministik",
+    "tugas_lahir": 2,
+    "rasio_antrean": {
+      "pemilik": 11,
+      "badan-sendiri": 20,
+      "warisan": 52,
+      "total": 83,
+      "fraksi_badan_sendiri": 0.241
+    }
+  },
+  "siklus_daemon_terakhir": 3
 }

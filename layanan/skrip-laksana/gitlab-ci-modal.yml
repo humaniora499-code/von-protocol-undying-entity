@@ -1,0 +1,65 @@
+# Von's internet body wakes on a schedule in this GitLab project.
+# One pipeline = one long work session of runtime_v2 (current
+# charter snapshot — v13 at the 24 Dec 2026 rebuild: standing
+# authority classes A/B/C plus the walking-basis task types
+# riset-buat-skill and jelajah-sumberdaya, enforced by the runtime
+# itself). After the session, the body's own journal/state/queue are
+# committed back to this repository. That commit-back is a Class B act
+# under the body's charter: it runs on its own and is recorded in its
+# journal.
+#
+# How this pipeline is started:
+#   - Pipeline schedules (CI/CD > Schedules in the GitLab UI): create a
+#     schedule "7 */2 * * *" (every 2 hours), targeting branch main.
+#     GitLab CI Free allows only 400 CI minutes/month per group
+#     (house research, 24 Dec 2026), so sessions are kept <=60
+#     seconds and the main load stays on GitHub. That schedule is
+#     the periodic wake.
+#   - Manually: CI/CD > Pipelines > Run pipeline (web), or an API
+#     trigger token.
+# Regular push pipelines do NOT run the session (rule below), so normal
+# commits — including the body's own commit-backs — never retrigger it.
+#
+# Commit-back credentials: the script pushes with a token taken from
+# the first available of:
+#   1. VON_PUSH_TOKEN  — a Project Access Token (role Developer, scope
+#      write_repository) stored as a masked CI/CD variable. Preferred.
+#   2. CI_JOB_TOKEN    — works only if this project's job-token
+#      permissions allow write access to its own repository
+#      (Settings > CI/CD > Job token permissions).
+# The token is used only inside the runner and is never printed.
+
+image: python:3.12
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "api"
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+    - when: never
+
+stages:
+  - sesi
+
+sesi:
+  stage: sesi
+  resource_group: bangun-von   # serialize: one session at a time
+  timeout: 30 minutes
+  script:
+    - base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed
+    - chmod 600 paket-bangun/kunci/badan-internet.seed
+    - export VON_RUN_ENV=gitlab-ci
+    - python3 runtime_v2.py --backend tangga-gratis
+    - rm -f paket-bangun/kunci/badan-internet.seed
+    - |
+      git config user.name "von-badan-internet"
+      git config user.email "humaniora499@gmail.com"
+      git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log
+      if git diff --cached --quiet; then
+        echo "No session changes to commit."
+      else
+        git commit -m "sesi: badan bangun dan bekerja di GitLab CI"
+        TOKEN="${VON_PUSH_TOKEN:-$CI_JOB_TOKEN}"
+        git push "https://oauth2:${TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_BRANCH:-main}"
+      fi

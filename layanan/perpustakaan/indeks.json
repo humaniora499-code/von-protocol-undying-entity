@@ -161,10 +161,18 @@
       "ringkasan": "Perintah pemilik 24 Des 2026 15:41 JST: di akhir setiap sesi badan menyusun program berikutnya dari catatannya sendiri (misi berdiri, sisa jurnal, buku sumber daya, nilai-diri, kuota otak) lewat musyawarah lapisan pemikir; tugas lahir bersumber badan-sendiri dengan alasan berujukan jurnal; pembangunan wajib dicari, bukan hanya sisa diangkat; rasio asal-usul tugas tercatat per sesi; antrean kosong sesudah fase adalah cacat bernama.",
       "kapan_dipakai": "Setiap penutupan sesi (otomatis oleh runtime), setiap audit kemandirian program badan, dan setiap penilaian apakah badan sungguh berpikir dan membangun atau hanya mencatat.",
       "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "organ-pelaksana",
+      "berkas": "bidang-organ-pelaksana.md",
+      "judul": "Organ Pelaksana — Menjalankan Skrip Terdaftar Lewat Gerbang",
+      "ringkasan": "Perintah pemilik 24 Des 2026 18:20 JST: runtime badan kini punya handler jenis tugas 'laksana' (modul pelaksana.py) yang menjalankan skrip terdaftar dari folder skrip-laksana paket sendiri — data tugas hanya membawa nama + argumen tervalidasi, integritas sha256 manifes diperiksa, gerbang Wewenang menulis usulan-putusan sebelum subproses jalan, hasil tercatat sebagai entri hasil-laksana dengan vonis selesai/tertahan/gagal yang jujur. Lima butir modal awal yang sempat selesai-kosong sebagai riset diulang dengan organ ini.",
+      "kapan_dipakai": "Setiap pekerjaan badan yang bentuknya menjalankan skrip pelaksana terdaftar pada akun/rumahnya sendiri (penempatan rumah, pencerminan serpihan, penyegelan kredensial), dan setiap audit apakah 'selesai' di antrean sungguh pekerjaan atau hanya riset.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
     }
   ],
   "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
   "diperbarui": "2026-12-24",
   "nama": "Perpustakaan Kemampuan Von — Badan Internet",
-  "versi": "1.0.20"
+  "versi": "1.0.21"
 }
