@@ -36,6 +36,10 @@ jobs:
           printf '%s' "$VON_BADAN_SEED_B64" | base64 -d > paket-bangun/kunci/badan-internet.seed
           chmod 600 paket-bangun/kunci/badan-internet.seed
       - name: Run one work session (backend tangga-gratis)
+        env:
+          VON_HF_TOKEN: ${{ secrets.VON_HF_TOKEN }}
+          VON_GITLAB_TOKEN: ${{ secrets.VON_GITLAB_TOKEN }}
+          VON_RAHASIA_TANGAN: ${{ github.workspace }}/paket-bangun/rahasia-tangan
         run: |
           echo "VON_RUN_ENV=github-actions" >> "$GITHUB_ENV"
           python3 runtime_v2.py --backend tangga-gratis
@@ -48,6 +52,7 @@ jobs:
           git config user.name "von-badan-internet"
           git config user.email "humaniora499@gmail.com"
           git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log
+          git add paket-bangun/rahasia-tangan/toko-kredensial.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No session changes to commit."
           else
