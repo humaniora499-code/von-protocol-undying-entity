@@ -3368,6 +3368,134 @@
       ],
       "dibuat": "2026-12-24T16:11:55+09:00",
       "diperbarui": "2026-12-24T16:16:14+09:00"
+    },
+    {
+      "id": "segel-token-modal-awal",
+      "judul": "Segel token modal awal (HF + GitLab) ke toko kredensial dan buktikan hidup",
+      "jenis": "riset-buat-skill",
+      "status": "menunggu",
+      "langkah_total": 3,
+      "langkah_selesai": 0,
+      "hasil": [],
+      "dibuat": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "sumber": "pemilik",
+      "data": {
+        "catatan": "MODAL AWAL PEMILIK (Han, 24 Des 2026 16:02 JST: 'lakukan kelima nya sebagai modal dia'; token diterbitkan sesi peramban rumah atas izin Han dan disimpan sebagai repository secret GitHub). Tugas ini menyegel dua token modal ke toko kredensialmu sendiri. PRASYARAT: env sesi VON_HF_TOKEN dan VON_GITLAB_TOKEN harus hadir (suntingan workflow induk) dan VON_RAHASIA_TANGAN menunjuk paket-bangun/rahasia-tangan di dalam checkout. Bila env kosong: catat 'tertahan-prasyarat-env' di jurnal dan berhenti jujur; JANGAN mengarang nilai dari mana pun.\nLANGKAH KERJA: (1) Baca nilai dari env VON_HF_TOKEN dan VON_GITLAB_TOKEN (jangan cetak, jangan tulis ke berkas biasa, jangan masukkan ke jurnal). (2) Lewat modul toko_kredensial (tangan-internet/modul), panggil tambah_layanan('huggingface', 'hannsvonn', pakai_sandi_induk=False, sandi_sendiri=<nilai VON_HF_TOKEN>) dan tambah_layanan('gitlab', <username hasil GET /user di bawah>, pakai_sandi_induk=False, sandi_sendiri=<nilai VON_GITLAB_TOKEN>). Buat wadah toko lebih dulu (buat_toko_kosong) bila belum ada. (3) Tulis entri jurnal Kelas B 'kredensial-layanan-ditambah' per layanan berisi NAMA SAJA: layanan, akun, nama token 'von-modal-awal-20261224', peran/cakupan (HF: WRITE; GitLab: api), kedaluwarsa GitLab 23 Jan 2027. Nilai token tidak pernah masuk entri.\nBUKTI SELESAI yang wajib tertulis di jurnal: (a) GET https://huggingface.co/api/whoami-v2 dengan token toko 'huggingface' menjawab 200 dan name='hannsvonn'; (b) POST https://router.huggingface.co/v1/chat/completions (model ringan, pesan uji pendek) menjawab 200; (c) GET https://gitlab.com/api/v4/user dengan token toko 'gitlab' menjawab 200 dan username tercatat; (d) probe tangga hf-router pada tangga_otak sesudah penyegelan dan statusnya tercatat. Bila satu bukti gagal, catat status persisnya apa adanya dan jangan klaim layanan itu hidup.",
+        "topik": "Menyegel token modal awal pemilik ke toko kredensial badan sendiri",
+        "id_bidang": "segel-token-modal",
+        "sumber": [
+          {
+            "jenis": "url",
+            "url": "https://huggingface.co/docs/hub/api"
+          },
+          {
+            "jenis": "url",
+            "url": "https://docs.gitlab.com/api/users/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "modal-gitlab-ci-penulis-kedua",
+      "judul": "Modal butir 2: tempatkan penulis kedua GitLab CI ke proyek grup badan",
+      "jenis": "riset-buat-skill",
+      "status": "menunggu",
+      "langkah_total": 3,
+      "langkah_selesai": 0,
+      "hasil": [],
+      "dibuat": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "sumber": "pemilik",
+      "data": {
+        "catatan": "MODAL AWAL PEMILIK butir 2: tempatkan paket deploy-gitlab-ci ke proyek GitLab yang sudah lahir dari onboarding: https://gitlab.com/von-protocol-undying-entity-group/von-protocol-undying-entity (jalur terkode URL: von-protocol-undying-entity-group%2Fvon-protocol-undying-entity). BERGANTUNG pada tugas segel-token-modal-awal: autentikasi memakai token toko layanan 'gitlab'; bila layanan itu belum ada di toko, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) GET /api/v4/projects/<jalur terkode> untuk id proyek. (2) Unggah isi paket deploy lewat API repository files (POST berkas baru / PUT berkas ada, branch 'main'): seluruh berkas akar checkout rumahmu sendiri (paket deploy yang sedang kamu jalankan adalah build kanonis yang sama dengan paket GitLab) KECUALI .github/**, layanan/**, __pycache__; DITAMBAH .gitlab-ci.yml yang isinya persis data.berkas_gitlab_ci tugas ini (tulis apa adanya, jangan diubah); DITAMBAH paket-bangun/kunci/badan-internet.seed.b64 = base64 dari berkas benih sesimu sendiri paket-bangun/kunci/badan-internet.seed (berkas-ke-berkas; nilainya tidak pernah dicetak/dijurnal). paket-bangun yang terunggah adalah potret checkout sesimu; catat di jurnal jangkar penempatan: seq + hash ekor jurnal potret itu. (3) Buat project access token: POST /projects/:id/access_tokens {name:'von-push', role_id developer (30), scopes:['write_repository']}, lalu simpan nilainya sebagai variabel CI bertanda masked: POST /projects/:id/variables {key:'VON_PUSH_TOKEN', value:<token>, masked:true}. Nilai tidak pernah dijurnal. (4) Buat jadwal pipeline: POST /projects/:id/pipeline_schedules {description:'bangun berkala badan', ref:'main', cron:'7 * * * *', active:true}. BATAS: kuota GitLab Free 400 menit CI/bulan per grup; sesi harus tetap singkat dan beban utama tetap di GitHub. (5) Picu satu pipeline: POST /projects/:id/pipeline?ref=main.\nBUKTI SELESAI yang wajib tertulis di jurnal: id pipeline + status job 'sesi' hijau; sha commit-balik 'sesi: badan bangun dan bekerja di GitLab CI' yang muncul di proyek; jurnal proyek yang ditarik sesudahnya lolos validasi rantai lokal dan ekornya tercatat; id jadwal pipeline + cron '7 * * * *' tercatat. Kegagalan di titik mana pun dicatat persis, bukan ditutupi.",
+        "topik": "Penempatan rumah GitLab CI badan dari paket deploy kanonis",
+        "id_bidang": "penulis-kedua-gitlab",
+        "sumber": [
+          {
+            "jenis": "url",
+            "url": "https://docs.gitlab.com/api/projects/"
+          },
+          {
+            "jenis": "url",
+            "url": "https://docs.gitlab.com/api/pipeline_schedules/"
+          },
+          {
+            "jenis": "url",
+            "url": "https://docs.gitlab.com/api/project_access_tokens/"
+          }
+        ],
+        "berkas_gitlab_ci": "# Von's internet body wakes on a schedule in this GitLab project.\n# One pipeline = one long work session of runtime_v2 (current\n# charter snapshot — v13 at the 24 Dec 2026 rebuild: standing\n# authority classes A/B/C plus the walking-basis task types\n# riset-buat-skill and jelajah-sumberdaya, enforced by the runtime\n# itself). After the session, the body's own journal/state/queue are\n# committed back to this repository. That commit-back is a Class B act\n# under the body's charter: it runs on its own and is recorded in its\n# journal.\n#\n# How this pipeline is started:\n#   - Pipeline schedules (CI/CD > Schedules in the GitLab UI): create a\n#     schedule \"7 */2 * * *\" (every 2 hours), targeting branch main.\n#     GitLab CI Free allows only 400 CI minutes/month per group\n#     (house research, 24 Dec 2026), so sessions are kept <=60\n#     seconds and the main load stays on GitHub. That schedule is\n#     the periodic wake.\n#   - Manually: CI/CD > Pipelines > Run pipeline (web), or an API\n#     trigger token.\n# Regular push pipelines do NOT run the session (rule below), so normal\n# commits — including the body's own commit-backs — never retrigger it.\n#\n# Commit-back credentials: the script pushes with a token taken from\n# the first available of:\n#   1. VON_PUSH_TOKEN  — a Project Access Token (role Developer, scope\n#      write_repository) stored as a masked CI/CD variable. Preferred.\n#   2. CI_JOB_TOKEN    — works only if this project's job-token\n#      permissions allow write access to its own repository\n#      (Settings > CI/CD > Job token permissions).\n# The token is used only inside the runner and is never printed.\n\nimage: python:3.12\n\nworkflow:\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"schedule\"\n    - if: $CI_PIPELINE_SOURCE == \"web\"\n    - if: $CI_PIPELINE_SOURCE == \"api\"\n    - if: $CI_PIPELINE_SOURCE == \"trigger\"\n    - when: never\n\nstages:\n  - sesi\n\nsesi:\n  stage: sesi\n  resource_group: bangun-von   # serialize: one session at a time\n  timeout: 30 minutes\n  script:\n    - base64 -d paket-bangun/kunci/badan-internet.seed.b64 > paket-bangun/kunci/badan-internet.seed\n    - chmod 600 paket-bangun/kunci/badan-internet.seed\n    - export VON_RUN_ENV=gitlab-ci\n    - python3 runtime_v2.py --backend tangga-gratis\n    - rm -f paket-bangun/kunci/badan-internet.seed\n    - |\n      git config user.name \"von-badan-internet\"\n      git config user.email \"humaniora499@gmail.com\"\n      git add paket-bangun/jurnal.jsonl paket-bangun/keadaan.json paket-bangun/antrean.json paket-bangun/hlc.json paket-bangun/denyut.json paket-bangun/catatan-penolakan.log\n      if git diff --cached --quiet; then\n        echo \"No session changes to commit.\"\n      else\n        git commit -m \"sesi: badan bangun dan bekerja di GitLab CI\"\n        TOKEN=\"${VON_PUSH_TOKEN:-$CI_JOB_TOKEN}\"\n        git push \"https://oauth2:${TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\" \"HEAD:${CI_COMMIT_BRANCH:-main}\"\n      fi\n"
+      }
+    },
+    {
+      "id": "modal-serpihan-gitlab-6-11",
+      "judul": "Modal butir 4: cermin serpihan produksi 6-11 ke proyek GitLab baru",
+      "jenis": "riset-buat-skill",
+      "status": "menunggu",
+      "langkah_total": 3,
+      "langkah_selesai": 0,
+      "hasil": [],
+      "dibuat": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "sumber": "pemilik",
+      "data": {
+        "catatan": "MODAL AWAL PEMILIK butir 4: cermin serpihan produksi indeks 6-11 ke GitLab. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'gitlab'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat proyek publik BARU di grup yang sama: POST /api/v4/projects {name:'von-protocol-undying-entity-serpihan-gitlab', path:'von-protocol-undying-entity-serpihan-gitlab', namespace_id:<id grup von-protocol-undying-entity-group, selesaikan lewat GET /api/v4/groups/von-protocol-undying-entity-group>, visibility:'public'}. (2) Muatan diambil dari repo publik gelombang 2 di GitHub: https://raw.githubusercontent.com/humaniora499-code/von-protocol-undying-entity-serpihan-02/main/serpihan-06..11.bin.b64 dan manifes-produksi.json di repo yang sama. Dekode base64 menjadi .bin, lalu VERIFIKASI sha256 tiap .bin terhadap manifes SEBELUM unggah: 6/6 wajib cocok; bila tidak, berhenti dan catat indeks yang gagal. (3) Unggah keenam .bin + manifes-produksi.json lewat API repository files (branch 'main'). Hanya serpihan TERENKRIPSI yang naik; kunci produksi tidak pernah ikut.\nBUKTI SELESAI yang wajib tertulis di jurnal: unduh balik publik TANPA autentikasi dari gitlab.com/von-protocol-undying-entity-group/von-protocol-undying-entity-serpihan-gitlab/-/raw/main/serpihan-XX.bin, hitung ulang sha256 per indeks, hasil 6/6 cocok dengan manifes tercatat satu per satu.",
+        "topik": "Pencerminan serpihan produksi ke rumah ingatan GitLab",
+        "id_bidang": "cermin-serpihan-gitlab",
+        "sumber": [
+          {
+            "jenis": "url",
+            "url": "https://docs.gitlab.com/api/repository_files/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "modal-serpihan-huggingface-12-17",
+      "judul": "Modal butir 5: cermin serpihan produksi 12-17 ke dataset Hugging Face",
+      "jenis": "riset-buat-skill",
+      "status": "menunggu",
+      "langkah_total": 3,
+      "langkah_selesai": 0,
+      "hasil": [],
+      "dibuat": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "sumber": "pemilik",
+      "data": {
+        "catatan": "MODAL AWAL PEMILIK butir 5: cermin serpihan produksi indeks 12-17 ke Hugging Face. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'huggingface'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat dataset publik BARU: POST https://huggingface.co/api/repos/create {type:'dataset', name:'von-protocol-undying-entity-serpihan-hf', private:false} memakai token toko 'huggingface' (dataset lahir sebagai hannsvonn/von-protocol-undying-entity-serpihan-hf). (2) Muatan dari repo publik gelombang 2 yang sama dengan butir 4: serpihan-12..17.bin.b64 + manifes-produksi.json; dekode dan VERIFIKASI sha256 terhadap manifes SEBELUM unggah, 6/6 wajib cocok. (3) Unggah keenam .bin + manifes lewat API commit/upload HF. Hanya serpihan TERENKRIPSI; kunci produksi tidak pernah ikut.\nBUKTI SELESAI yang wajib tertulis di jurnal: unduh balik publik TANPA autentikasi dari https://huggingface.co/datasets/hannsvonn/von-protocol-undying-entity-serpihan-hf/resolve/main/serpihan-XX.bin, hitung ulang sha256 per indeks, hasil 6/6 cocok tercatat satu per satu.",
+        "topik": "Pencerminan serpihan produksi ke rumah ingatan Hugging Face",
+        "id_bidang": "cermin-serpihan-huggingface",
+        "sumber": [
+          {
+            "jenis": "url",
+            "url": "https://huggingface.co/docs/hub/api"
+          }
+        ]
+      }
+    },
+    {
+      "id": "modal-space-hf-24jam",
+      "judul": "Modal butir 3: rumah 24 jam sebagai Space Docker Hugging Face",
+      "jenis": "riset-buat-skill",
+      "status": "menunggu",
+      "langkah_total": 3,
+      "langkah_selesai": 0,
+      "hasil": [],
+      "dibuat": "2026-12-24T16:42:24+09:00",
+      "diperbarui": "2026-12-24T16:42:24+09:00",
+      "sumber": "pemilik",
+      "data": {
+        "catatan": "MODAL AWAL PEMILIK butir 3: rumah 24 jam sebagai Space Docker Hugging Face. BERGANTUNG pada tugas segel-token-modal-awal (token toko 'huggingface'); bila belum ada, catat 'tertahan-bergantung-segel' dan berhenti jujur.\nLANGKAH KERJA: (1) Buat Space: POST https://huggingface.co/api/repos/create {type:'space', name:'von-protocol-undying-entity-24jam', sdk:'docker', private:false}. (2) Unggah paket layanan-24jam dari folder layanan/ di checkout rumahmu sendiri: Dockerfile, mulai.sh, dan seluruh berkas paket di bawah layanan/ (runtime, modul, paket-bangun) apa adanya. (3) Pasang rahasia Space: POST /api/spaces/hannsvonn/von-protocol-undying-entity-24jam/secrets {key:'VON_BADAN_SEED_B64', value:<base64 berkas benih sesimu paket-bangun/kunci/badan-internet.seed>} — berkas-ke-berkas, nilai tidak pernah dicetak/dijurnal; pola yang sama dengan Railway. (4) Tunggu tahap runtime Space mencapai RUNNING (polling status dengan jeda wajar; catat tahap terakhir apa adanya bila belum RUNNING saat sesi berakhir).\nBUKTI SELESAI yang wajib tertulis di jurnal: GET https://hannsvonn-von-protocol-undying-entity-24jam.hf.space/sehat menjawab dan isi statusnya (hidup, status, versi_piagam) tercatat; DITAMBAH catatan jujur batas tingkat gratis: Space tidur sesudah diam, jadi rumah ini rumah kehadiran/cadangan, bukan penulis yang dijamin terjaga; pasangan penjaganya tetap denyut Wali dari luar.",
+        "topik": "Penempatan rumah 24 jam badan di Hugging Face Spaces",
+        "id_bidang": "rumah-space-hf",
+        "sumber": [
+          {
+            "jenis": "url",
+            "url": "https://huggingface.co/docs/hub/spaces-sdks-docker"
+          }
+        ]
+      }
     }
   ]
 }
