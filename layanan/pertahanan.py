@@ -441,6 +441,55 @@ def periksa(paket=None, jalur_kunci=None):
             rincian["catatan"] = ("perbandingan seq tidak "
                                   "dijalankan: rantai tidak sah")
             lap["periksa"]["cap_kesegaran"] = rincian
+
+    # 6. ADOPSI KODE (rancangan peningkatan kode sendiri,
+    #    disetujui Han 24 Des 2026 15:33 JST): bila kunci gerbang
+    #    terdaftar (berkas kunci-gerbang.json di paket dan/atau
+    #    entri registrasi di jurnal), konfigurasi kode modul
+    #    yang berjalan WAJIB sama dengan digest yang diadopsi
+    #    terakhir (atau digest awal registrasi). Ini gerbang
+    #    tayang adopsi: kode yang berubah tanpa adopsi
+    #    bertanda tangan gerbang MENOLAK menulis. Belum ada
+    #    registrasi sama sekali = penegakan belum berlaku
+    #    (dicatat, bukan gagal) — kecuali berkas registrasi
+    #    paket ada tetapi entri jurnalnya hilang, yang berarti
+    #    jurnal dirusak atau registrasi dicabut paksa: gagal.
+    rincian = {}
+    jalur_kg = os.path.join(paket, "kunci-gerbang.json")
+    kg_ada = os.path.isfile(jalur_kg)
+    try:
+        import peningkatan_kode as _pk
+        ver = _pk.verifikasi_konfigurasi(
+            os.path.dirname(os.path.abspath(paket)),
+            jalur_jurnal, jalur_kg if kg_ada else None)
+        rincian.update(ver)
+        if not ver["berlaku"]:
+            if kg_ada:
+                gagal("adopsi_kode", rincian,
+                      "Berkas kunci-gerbang.json ada di paket "
+                      "tetapi entri registrasi-kunci-gerbang "
+                      "tidak ditemukan di jurnal — registrasi "
+                      "hilang. Menolak menulis.")
+            else:
+                rincian["sah"] = None
+                rincian["catatan"] = (
+                    "penegakan adopsi kode belum berlaku: "
+                    "belum ada registrasi kunci gerbang")
+        elif not ver["sah"]:
+            gagal("adopsi_kode", rincian,
+                  "KONFIGURASI TANPA ADOPSI SAH: "
+                  + "; ".join(ver["temuan"])
+                  + ". Kode berubah tanpa adopsi bertanda "
+                    "tangan kunci gerbang rumah. Menolak "
+                    "menulis; kembalikan konfigurasi ke digest "
+                    "yang diadopsi atau tempuh siklus adopsi.")
+        else:
+            rincian["sah"] = True
+    except Exception as ex:
+        rincian["sah"] = None
+        rincian["catatan"] = (f"pemeriksaan adopsi kode tidak "
+                              f"berjalan: {ex!r}")
+    lap["periksa"]["adopsi_kode"] = rincian
     return lap
 
 

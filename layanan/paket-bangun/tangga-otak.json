@@ -1,0 +1,279 @@
+{
+  "catatan_sumber_ditolak": "Sumber yang kini menuntut kartu pembayaran (antara lain Cerebras dan Mistral API berbayar) TIDAK didaftarkan sebagai anak tangga: anggaran badan nol dan hukum tetangga baik melarang memaksa gerbang berbayar. Penolakan ini tercatat, bukan disembunyikan.",
+  "diperbarui": "2026-12-24T06:38:27+00:00",
+  "tangga": [
+    {
+      "adaptor": "gemini-konektor",
+      "catatan": "Satu-satunya anak tangga yang hidup terbukti sebelum dasar pemikir dibangun. Hanya hidup di rumah yang memasang konektor Gemini; di runner GitHub Actions pembantunya tidak ada dan anak tangga ini gugur jujur.",
+      "dasar_url": null,
+      "id": "gemini-konektor",
+      "kunci_layanan": null,
+      "kuota_harian": 500,
+      "kuota_state": {
+        "jendela": "2026-12-23",
+        "terpakai": 23
+      },
+      "model": "gemini-3.5-flash-lite",
+      "nama": "Gemini lewat konektor rumah",
+      "penyedia": "Google Gemini (konektor custom.google-gemini rumah)",
+      "peringkat": 1,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:12+00:00",
+        "hasil": "hidup",
+        "latensi_ms": 3014
+      },
+      "reset_utc": "08:00",
+      "skor_banding": 6.0,
+      "status": "hidup"
+    },
+    {
+      "adaptor": "gemini-aistudio",
+      "catatan": "Kunci dicetak badan sendiri lewat tugas antrean cetak-kunci (akun induk badan di aistudio.google.com), disegel ke toko layanan 'gemini-aistudio'.",
+      "dasar_url": "https://generativelanguage.googleapis.com",
+      "id": "gemini-aistudio",
+      "kunci_layanan": "gemini-aistudio",
+      "kuota_harian": 1000,
+      "kuota_state": {
+        "jendela": "2026-12-23",
+        "terpakai": 0
+      },
+      "model": "gemini-2.5-flash-lite",
+      "nama": "Gemini AI Studio (kunci badan sendiri)",
+      "penyedia": "Google AI Studio",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "08:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "Kuota gratis menyusut per Des 2026 (±100 panggilan/hari/model); angka registri adalah pagar internal badan.",
+      "dasar_url": "https://api.groq.com/openai/v1",
+      "id": "groq",
+      "kunci_layanan": "groq",
+      "kuota_harian": 100,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "llama-3.3-70b-versatile",
+      "nama": "Groq (kunci badan sendiri)",
+      "penyedia": "Groq",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "Rute :free ±50 panggilan/hari per akun.",
+      "dasar_url": "https://openrouter.ai/api/v1",
+      "id": "openrouter-free",
+      "kunci_layanan": "openrouter",
+      "kuota_harian": 50,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "nama": "OpenRouter :free (kunci badan sendiri)",
+      "penyedia": "OpenRouter",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "Kuota harian di registri adalah pagar internal; sumber aslinya kredit bulanan kecil untuk akun gratis.",
+      "dasar_url": "https://router.huggingface.co/v1",
+      "id": "hf-router",
+      "kunci_layanan": "huggingface",
+      "kuota_harian": 100,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "meta-llama/Llama-3.3-70B-Instruct",
+      "nama": "Hugging Face Router (token badan sendiri)",
+      "penyedia": "Hugging Face Inference Providers",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "Gratis tanpa kartu menurut peta habitat global rumah; kuota registri adalah pagar internal (batas resminya per menit).",
+      "dasar_url": "https://api.sambanova.ai/v1",
+      "id": "sambanova",
+      "kunci_layanan": "sambanova",
+      "kuota_harian": 200,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "Meta-Llama-3.3-70B-Instruct",
+      "nama": "SambaNova Cloud (kunci badan sendiri)",
+      "penyedia": "SambaNova",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "Kunci trial gratis ±1000 panggilan/bulan lintas endpoint; pagar harian registri menjaga jatah bulanan itu.",
+      "dasar_url": "https://api.cohere.ai/compatibility/v1",
+      "id": "cohere",
+      "kunci_layanan": "cohere",
+      "kuota_harian": 30,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "command-r-08-2024",
+      "nama": "Cohere (kunci badan sendiri)",
+      "penyedia": "Cohere",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "cloudflare-workers-ai",
+      "catatan": "Akun Cloudflare badan sendiri (id akun tercatat sebagai nama akun layanan di toko). Token API dibuat di akun itu dan disegel ke toko layanan 'cloudflare-workers-ai'; entri toko: akun = id akun, sandi = token.",
+      "dasar_url": "https://api.cloudflare.com",
+      "id": "cloudflare-workers-ai",
+      "kunci_layanan": "cloudflare-workers-ai",
+      "kuota_harian": 100,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "nama": "Cloudflare Workers AI (akun badan sendiri)",
+      "penyedia": "Cloudflare Workers AI",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "openai-compat",
+      "catatan": "PENTING: GitHub Models dijadwalkan pensiun 30 Jul 2026 (catatan peta habitat rumah). Di runner GitHub Actions, token GITHUB_TOKEN sesi dapat dipakai lewat env; di luar itu token akun GitHub badan sendiri dari toko.",
+      "dasar_url": "https://models.github.ai/inference",
+      "id": "github-models",
+      "kunci_layanan": "github-models",
+      "kuota_harian": 100,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "openai/gpt-4o-mini",
+      "nama": "GitHub Models (token badan sendiri)",
+      "penyedia": "GitHub Models",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "belum-ada-kunci",
+        "alasan": "kunci layanan belum tersedia di env maupun toko badan"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "belum-ada-kunci"
+    },
+    {
+      "adaptor": "pollinations",
+      "catatan": "Jatah gratis per JARINGAN (100 balasan/hari), bukan per akun: dari VM rumah sering terkuras pihak lain; dari runner GitHub lebih sering tersedia.",
+      "dasar_url": "https://text.pollinations.ai",
+      "id": "pollinations-terbuka",
+      "kunci_layanan": null,
+      "kuota_harian": 100,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "openai",
+      "nama": "Pollinations terbuka (tanpa kunci)",
+      "penyedia": "text.pollinations.ai",
+      "peringkat": null,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:15+00:00",
+        "hasil": "mati",
+        "alasan": "pollinations: HTTP 402: Free limit reached: 100 replies a day per network. It resets at 00:00 UTC, in 18 hours, or [get unlimited replies](https://enter.pollinations.ai/?ref=text) now.\n\nIf you're using someone else's app"
+      },
+      "reset_utc": "00:00",
+      "skor_banding": null,
+      "status": "mati"
+    },
+    {
+      "adaptor": "lokal",
+      "catatan": "Bukan model bahasa: lantai supaya musyawarah tidak pernah mati total. Jawabannya dinilai apa adanya dan mode tunggalnya dinyatakan jujur di entri musyawarah.",
+      "dasar_url": null,
+      "id": "lokal-deterministik",
+      "kunci_layanan": null,
+      "kuota_harian": null,
+      "kuota_state": {
+        "jendela": "2026-12-24",
+        "terpakai": 0
+      },
+      "model": "lokal-deterministik",
+      "nama": "Lokal deterministik (lantai jujur)",
+      "penyedia": "badan sendiri, tanpa jaringan",
+      "peringkat": 2,
+      "probe_terakhir": {
+        "ts": "2026-12-24T06:37:17+00:00",
+        "hasil": "hidup",
+        "latensi_ms": 0
+      },
+      "reset_utc": "00:00",
+      "skor_banding": 2.0,
+      "status": "hidup"
+    }
+  ],
+  "versi": 1,
+  "banding_terakhir": {
+    "ts": "2026-12-24T15:37:18+09:00",
+    "peringkat": [
+      "gemini-konektor",
+      "lokal-deterministik"
+    ],
+    "skor_musyawarah": null
+  }
+}

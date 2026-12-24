@@ -64,6 +64,20 @@ import perpustakaan
 import dasar_jalan
 import pertahanan
 
+# DASAR PEMIKIR (perintah Han 24 Des 2026 15:21 JST): lapisan
+# musyawarah di atas tangga otak (modul pemikir + tangga_otak).
+# Dimuat aman seperti modul tangan: kegagalan memuat tidak
+# menghentikan sesi; jenis tugas musyawarah/nilai-model dicatat
+# tidak tersedia.
+try:
+    import pemikir as _pemikir
+except Exception:  # modul pemikir belum terpasang di rumah ini
+    _pemikir = None
+try:
+    import peningkatan_kode as _peningkatan_kode
+except Exception:  # modul peningkatan kode belum terpasang
+    _peningkatan_kode = None
+
 # GELUNG PEROLEHAN KEMAMPUAN (pasal Tangan Internet): modulnya
 # tinggal di folder tangan-internet/modul di samping runtime ini.
 # Kegagalan memuatnya tidak menghentikan sesi: jenis tugas
@@ -586,6 +600,25 @@ def sesi(nama_backend=None):
     if tugas_dasar_jalan:
         simpan_json_atomik(JALUR_ANTREAN, antrean)
         simpan_json_atomik(JALUR_KEADAAN, keadaan)
+    # TUGAS BERDIRI NILAI-MODEL (dasar pemikir): probe tangga
+    # otak + uji banding tunggal lawan musyawarah berkala
+    # (bawaan 7 hari). Antrean memuat paling banyak satu tugas
+    # nilai-model yang menunggu/berjalan.
+    if _pemikir is not None:
+        tugas_nilai_model = _pemikir.pastikan_tugas_nilai_model(
+            antrean, keadaan, piagam)
+        if tugas_nilai_model is not None:
+            simpan_json_atomik(JALUR_ANTREAN, antrean)
+    # Tugas berdiri batch usulan kode sendiri terbatas
+    # (rancangan peningkatan kode sendiri, disetujui Han
+    # 24 Des 2026): siklus usulan berkala yang tunduk saringan
+    # mekanis, gerbang regresi deterministik, dan adopsi
+    # bertanda tangan kunci gerbang rumah.
+    if _peningkatan_kode is not None:
+        tugas_usulan_kode = _peningkatan_kode.pastikan_tugas_berdiri(
+            antrean, keadaan, piagam)
+        if tugas_usulan_kode is not None:
+            simpan_json_atomik(JALUR_ANTREAN, antrean)
     sesi_ke = int(keadaan.get("sesi_selesai", 0)) + 1
     sesi_id = f"sesi-{sesi_ke}"
     # Penulis + Pemeriksa Wewenang Berdiri v3 dibangun di langkah
@@ -752,6 +785,56 @@ def sesi(nama_backend=None):
             # sumberdaya).
             hasil = dasar_jalan.kerjakan_langkah_jelajah(
                 tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") in ("musyawarah", "nilai-model"):
+            # DASAR PEMIKIR: musyawarah adalah tugas berpikir
+            # berjamaah di atas tangga otak; nilai-model adalah
+            # tugas berdiri probe + uji bandingnya. Klasifikasi
+            # perbuatan (bidang berpikir) terjadi di dalam modul
+            # pemikir sebelum efek langkah.
+            if _pemikir is None:
+                wewenang.periksa(
+                    "kerja-langkah-internal",
+                    f"Tugas {tugas['id']} langkah {nomor}: modul "
+                    f"pemikir tidak termuat di rumah ini.")
+                hasil = {"langkah": nomor,
+                         "jenis": tugas.get("jenis"),
+                         "status": "modul-tidak-tersedia", "nilai": 0,
+                         "total_berjalan": (tugas["hasil"][-1]
+                                            ["total_berjalan"]
+                                            if tugas["hasil"] else 0),
+                         "baris": (f"langkah {nomor}: modul "
+                                   f"pemikir tidak tersedia; "
+                                   f"tercatat, tidak diklaim jalan")}
+            elif tugas.get("jenis") == "musyawarah":
+                hasil = _pemikir.kerjakan_langkah_musyawarah(
+                    tugas, nomor, wewenang, piagam)
+            else:
+                hasil = _pemikir.kerjakan_langkah_nilai_model(
+                    tugas, nomor, wewenang, piagam)
+        elif tugas.get("jenis") == "usulan-kode":
+            # PENINGKATAN KODE SENDIRI TERBATAS: siklus usulan
+            # kode Kelas B (saringan mekanis, kotak pasir,
+            # gerbang regresi deterministik, adopsi bertanda
+            # tangan kunci gerbang rumah). Klasifikasi
+            # perbuatan terjadi di dalam modul sebelum efek.
+            if _peningkatan_kode is None:
+                wewenang.periksa(
+                    "kerja-langkah-internal",
+                    f"Tugas {tugas['id']} langkah {nomor}: modul "
+                    f"peningkatan kode tidak termuat di rumah ini.")
+                hasil = {"langkah": nomor,
+                         "jenis": tugas.get("jenis"),
+                         "status": "modul-tidak-tersedia", "nilai": 0,
+                         "total_berjalan": (tugas["hasil"][-1]
+                                            ["total_berjalan"]
+                                            if tugas["hasil"] else 0),
+                         "baris": (f"langkah {nomor}: modul "
+                                   f"peningkatan kode tidak "
+                                   f"tersedia; tercatat, tidak "
+                                   f"diklaim jalan")}
+            else:
+                hasil = _peningkatan_kode.kerjakan_langkah_usulan_kode(
+                    tugas, nomor, wewenang, piagam)
         elif tugas.get("jenis") in ("kumpul-sumberdaya", "pastikan-hidup"):
             # MISI BERDIRI UTAMA (pasal Misi Berdiri piagam): dua
             # pekerjaan berdiri badan — menumpuk sumber daya
@@ -852,6 +935,23 @@ def sesi(nama_backend=None):
                 keadaan_berjalan["nilai_diri_terakhir_ts"] = (
                     sekarang().isoformat(timespec="seconds"))
                 keadaan_berjalan["nilai_diri_terakhir_id"] = tugas["id"]
+                simpan_json_atomik(JALUR_KEADAAN, keadaan_berjalan)
+            if tugas.get("jenis") == "nilai-model":
+                # Cap waktu uji banding terakhir: dasar
+                # penjadwalan tugas berdiri nilai-model (dasar
+                # pemikir).
+                keadaan_berjalan = baca_json(JALUR_KEADAAN)
+                keadaan_berjalan["nilai_model_terakhir_ts"] = (
+                    sekarang().isoformat(timespec="seconds"))
+                keadaan_berjalan["nilai_model_terakhir_id"] = tugas["id"]
+                simpan_json_atomik(JALUR_KEADAAN, keadaan_berjalan)
+            if tugas.get("jenis") == "usulan-kode":
+                # Cap waktu batch usulan kode terakhir: dasar
+                # penjadwalan tugas berdiri berikutnya.
+                keadaan_berjalan = baca_json(JALUR_KEADAAN)
+                keadaan_berjalan["usulan_kode_terakhir_ts"] = (
+                    sekarang().isoformat(timespec="seconds"))
+                keadaan_berjalan["usulan_kode_terakhir_id"] = tugas["id"]
                 simpan_json_atomik(JALUR_KEADAAN, keadaan_berjalan)
             if tugas.get("jenis") in ("riset-buat-skill",
                                       "jelajah-sumberdaya"):

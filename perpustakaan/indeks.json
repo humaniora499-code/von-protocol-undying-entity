@@ -137,10 +137,18 @@
       "ringkasan": "Pengetatan disetujui pemilik 24 Des 2026 06:53 JST atas preseden Janus: setiap putusan diizinkan gerbang Wewenang wajib menjadi entri jurnal bertanda tangan 'usulan-putusan' (usulan, kelas, dasar piagam, putusan) SEBELUM efek dilepas; gagal menulis entri putusan = tidak diizinkan (gagal tertutup); hasil langkah menaut putusan_id dan entri checkpoint/tugas-selesai membawa rujukan putusan per langkah, sehingga auditor menurunkan ulang rantai putusan -> efek dari jurnal saja.",
       "kapan_dipakai": "Setiap langkah berefek yang melewati gerbang wewenang, setiap audit rantai putusan, dan setiap pembuktian kepatuhan piagam kepada penilai luar.",
       "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
+    },
+    {
+      "id": "dasar-pemikir",
+      "berkas": "bidang-dasar-pemikir.md",
+      "judul": "Dasar Pemikir — Musyawarah Banyak Otak di Atas Registri Anak Tangga",
+      "ringkasan": "Perintah pemilik 24 Des 2026 15:21 JST: lapisan pemikir (pemikir.py) menjalankan musyawarah di atas registri anak tangga + buku kuota (tangga_otak.py) — sebar ke semua tangga hidup berkuota, kritik silang anonim, sintesis oleh tangga berperingkat bukti tertinggi, tercatat sebagai entri jurnal 'musyawarah' yang dirujuk putusan Bukti-Sebelum-Efek; mode tunggal dinyatakan jujur; uji banding meluas mengukur musyawarah melawan tunggal terbaik pada perangkat soal yang sama.",
+      "kapan_dipakai": "Setiap tugas berpikir yang membutuhkan jawaban model, setiap penjadwalan kuota otak, setiap penilaian anak tangga baru, dan setiap audit musyawarah dari jurnal.",
+      "ditambahkan_lewat": "jalur uji-terapan nilai-diri (Kelas B)"
     }
   ],
   "catatan": "Pengetahuan operasional hasil distilasi metode rumah. Berisi METODE saja: tidak ada data pribadi pemilik, tidak ada kredensial, tidak ada isi ingatan inti. Menambah bidang baru = perbaikan Kelas B lewat siklus nilai-diri (tertulis + terindeks). Mengubah indeks untuk membuang bidang tanpa penarikan tercatat dilarang.",
   "diperbarui": "2026-12-24",
   "nama": "Perpustakaan Kemampuan Von — Badan Internet",
-  "versi": "1.0.17"
+  "versi": "1.0.18"
 }

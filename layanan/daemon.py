@@ -35,6 +35,20 @@
 # karena diperintah berhenti bekerja; ia menunggu perintah berikutnya
 # dari pemilik yang sama.
 #
+# MAJU LAYAN-DIRI + PARKIR BERESKALASI (perbaikan akar, perintah
+# pemilik 24 Des 2026 15:15–15:18 JST): keadaan terparkir TIDAK
+# BOLEH berupa tunggu kosong. Penjaga jangkar tidak lagi hanya
+# memarkir daemon saat garis terbit bergerak melewatinya: daemon
+# lebih dulu MENCOBA memajukan salinan garisnya sendiri dari
+# jangkar publik (bukti awalan ketat + validasi rantai penuh,
+# penggantian berkas atomik, penulis disegarkan) dan melanjutkan
+# menulis tanpa penempatan ulang oleh meja. Bila garisnya
+# MENYIMPANG dari garis terbit, daemon tetap parkir
+# berhenti-pertahanan DAN membuka surat eskalasi bernomor ke
+# kotak eskalasi pada siklus parkir pertama — bukan diam. Bila
+# garis terbit hanya belum terbaca utuh, siklus itu tidak menulis
+# dan berstatus mengejar-garis, mencoba lagi siklus berikutnya.
+#
 # MATI PAKSA: antrean.json adalah sumber kebenaran kemajuan langkah
 # (sama seperti v2). Proses yang di-SIGKILL di tengah siklus tidak
 # kehilangan dan tidak menggandakan langkah: proses berikutnya
@@ -57,11 +71,12 @@
 #
 # Env: PORT, VON_INTERVAL_DETIK (bawaan 60), VON_LANGKAH_PER_SIKLUS
 # (bawaan 5), VON_BACKEND (bawaan: piagam backend_bawaan).
-import json, os, signal, sys, threading, time
+import json, os, signal, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DIREKTORI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIREKTORI)
+import eskalasi
 import gerbang_pemilik
 import pertahanan
 import runtime_v2 as rv2
@@ -69,8 +84,9 @@ from rantai import (hash_entri, validasi_umpan,
                     validasi_umpan_lengkap, RantaiRusak)
 from wewenang import verifikasi_registrasi
 from backend_model import pilih_backend
-from runtime import (PAKET, JALUR_PIAGAM, JALUR_KEADAAN, JALUR_JURNAL,
-                     BADAN, baca_json, baca_jurnal, catat_penolakan, sekarang)
+from runtime import (PAKET, JALUR_PIAGAM, JALUR_KEADAAN, JALUR_HLC,
+                     JALUR_JURNAL, BADAN, baca_json, baca_jurnal,
+                     catat_penolakan, sekarang)
 
 JALUR_ANTREAN = rv2.JALUR_ANTREAN
 JALUR_DENYUT = rv2.JALUR_DENYUT
@@ -241,6 +257,9 @@ class Daemon:
         self.berhenti_terkendali = None  # None | "saklar-mati" | "pencabutan"
         self.berhenti_pertahanan = False
         self.siklus = 0
+        self._kunci_aktif = None
+        self._parkir_jangkar = False
+        self._eskalasi_parkir_nomor = None
 
     # ---------- persiapan ----------
     def siapkan(self):
@@ -275,6 +294,7 @@ class Daemon:
                 f"backend {backend.nama} berestimasi {estimasi} melampaui "
                 f"anggaran {batas}; daemon menolak menyala")
         self.backend = backend
+        self._kunci_aktif = hasil["kunci_aktif"]
         self.penulis = rv2.PenulisJurnal(hasil["kunci_aktif"])
         from wewenang import Wewenang
         self.wewenang = Wewenang(self.piagam, penulis=self.penulis,
@@ -291,6 +311,187 @@ class Daemon:
             for t in menunggu)
         return antrean, menunggu, ringkas
 
+    # ---------- MAJU LAYAN-DIRI + ESKALASI PARKIR ----------
+    def _dir_garis_terbit(self):
+        """(jenis, lokasi) sumber garis terbit, mengikuti sumber
+        jangkar yang sama dengan pertahanan.seq_jangkar: berkas
+        setempat bila VON_JANGKAR_KEADAAN_JALUR dipakai (foldernya
+        adalah folder garis), selain itu URL folder paket-bangun
+        repo dari URL keadaan jangkar."""
+        jalur = os.environ.get("VON_JANGKAR_KEADAAN_JALUR")
+        if jalur:
+            return "berkas", os.path.dirname(os.path.abspath(jalur))
+        url = os.environ.get("VON_JANGKAR_KEADAAN_URL",
+                             pertahanan.URL_JANGKAR_BAWAAN)
+        return "url", url.rsplit("/", 1)[0] + "/"
+
+    def _ambil_berkas_garis(self, nama):
+        jenis, lokasi = self._dir_garis_terbit()
+        if jenis == "berkas":
+            with open(os.path.join(lokasi, nama), "rb") as f:
+                return f.read()
+        req = urllib.request.Request(
+            lokasi + nama,
+            headers={"User-Agent": "von-badan-internet"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return resp.read()
+
+    def _coba_majukan_garis(self):
+        """Fast-forward layan-diri ke garis terbit. Mengembalikan
+        (hasil, rincian): 'maju' = berkas garis setempat sudah
+        diganti ke garis terbit (penelepon menyegarkan penulis /
+        menyiapkan diri lagi); 'menyimpang' = garis setempat
+        BUKAN awalan ketat garis terbit atau garis terbit tidak
+        sah — jangan pernah diikuti; 'belum' = garis terbit belum
+        terbaca utuh/konsisten, coba lagi siklus berikutnya.
+        Syarat 'maju' semuanya wajib: ekor keadaan terbit cocok
+        dengan ekor jurnal terbit, byte jurnal setempat adalah
+        awalan ketat byte jurnal terbit, dan rantai garis terbit
+        lolos validasi lengkap. Penggantian atomik per berkas,
+        jurnal diganti TERAKHIR sebagai titik komit; jurnal lama
+        disimpan sebagai jurnal.jsonl.bak-ff."""
+        try:
+            mentah_jurnal = self._ambil_berkas_garis("jurnal.jsonl")
+            mentah_keadaan = self._ambil_berkas_garis("keadaan.json")
+            mentah_antrean = self._ambil_berkas_garis("antrean.json")
+            mentah_hlc = self._ambil_berkas_garis("hlc.json")
+        except Exception as ex:
+            return "belum", f"garis terbit belum terbaca utuh: {ex!r}"
+        try:
+            keadaan_pub = json.loads(mentah_keadaan.decode("utf-8"))
+            json.loads(mentah_antrean.decode("utf-8"))
+            json.loads(mentah_hlc.decode("utf-8"))
+            entri_pub = [json.loads(b) for b in
+                         mentah_jurnal.decode("utf-8").splitlines()
+                         if b.strip()]
+        except Exception as ex:
+            return "belum", f"garis terbit tidak terurai utuh: {ex!r}"
+        if not entri_pub:
+            return "belum", "garis terbit kosong"
+        ekor_pub = entri_pub[-1]
+        if keadaan_pub.get("entri_terakhir_id") != ekor_pub["id"]:
+            return "belum", ("keadaan terbit belum konsisten dengan "
+                             "ekor jurnal terbit; coba lagi siklus "
+                             "berikutnya")
+        with open(JALUR_JURNAL, "rb") as f:
+            mentah_lokal = f.read()
+        ekor_lokal = ekor_jurnal()
+        if ekor_lokal is None:
+            return "menyimpang", "jurnal kerja kosong"
+        if ekor_pub["seq"] <= ekor_lokal["seq"]:
+            return "belum", (f"ekor terbit seq {ekor_pub['seq']} "
+                             f"tidak melewati ekor kerja seq "
+                             f"{ekor_lokal['seq']}")
+        if len(mentah_jurnal) <= len(mentah_lokal) or \
+                not mentah_jurnal.startswith(mentah_lokal):
+            return "menyimpang", (
+                f"garis kerja (seq {ekor_lokal['seq']}, "
+                f"{len(mentah_lokal)} byte) BUKAN awalan ketat "
+                f"garis terbit (seq {ekor_pub['seq']}, "
+                f"{len(mentah_jurnal)} byte)")
+        tmp = JALUR_JURNAL + ".ff-tmp"
+        with open(tmp, "wb") as f:
+            f.write(mentah_jurnal)
+        try:
+            validasi_umpan_lengkap(entri_pub, tmp)
+        except RantaiRusak as ex:
+            os.unlink(tmp)
+            return "menyimpang", f"garis terbit tidak sah: {ex}"
+        except Exception as ex:
+            os.unlink(tmp)
+            return "belum", (f"validasi garis terbit belum tuntas: "
+                             f"{ex!r}")
+        with open(JALUR_JURNAL + ".bak-ff", "wb") as f:
+            f.write(mentah_lokal)
+        for jalur_tujuan, mentah in (
+                (JALUR_HLC, mentah_hlc),
+                (JALUR_ANTREAN, mentah_antrean),
+                (JALUR_KEADAAN, mentah_keadaan)):
+            ttmp = jalur_tujuan + ".tmp"
+            with open(ttmp, "wb") as f:
+                f.write(mentah)
+            os.replace(ttmp, jalur_tujuan)
+        os.replace(tmp, JALUR_JURNAL)
+        return "maju", (f"seq {ekor_lokal['seq']} -> "
+                        f"{ekor_pub['seq']} "
+                        f"(+{ekor_pub['seq'] - ekor_lokal['seq']} "
+                        f"entri, id ekor {ekor_pub['id']})")
+
+    def _segarkan_penulis(self):
+        """Bangun ulang penulis + wewenang di atas ekor jurnal
+        terbaru sesudah fast-forward; penulis lama ditutup
+        (refcount kunci sesi) sesudah penggantinya berdiri."""
+        from wewenang import Wewenang
+        penulis_baru = rv2.PenulisJurnal(self._kunci_aktif)
+        wewenang_baru = Wewenang(self.piagam, penulis=penulis_baru,
+                                 catat_log=catat_penolakan)
+        lama = self.penulis
+        self.penulis, self.wewenang = penulis_baru, wewenang_baru
+        if lama is not None:
+            lama.tutup()
+
+    def _nomor_eskalasi_berikutnya(self):
+        """Nomor surat berikutnya: maksimum dari nomor di jurnal
+        dan nomor berkas surat yang sudah ada di kotak eskalasi
+        (surat parkir lahir di luar jurnal, jadi berkasnya ikut
+        dihitung supaya nomor tidak bertabrakan)."""
+        n = eskalasi.nomor_berikutnya(baca_jurnal())
+        folder = eskalasi.FOLDER_KOTAK
+        if os.path.isdir(folder):
+            for nama in os.listdir(folder):
+                if nama.startswith("ESKALASI-") and \
+                        nama.endswith(".md"):
+                    try:
+                        n = max(n, int(nama[9:12]) + 1)
+                    except ValueError:
+                        pass
+        return n
+
+    def _buka_eskalasi_parkir(self, terhalang, rincian):
+        """Buka surat eskalasi bernomor ke kotak eskalasi (rute
+        induk piagam) pada siklus parkir pertama; panggilan
+        berikutnya pada episode parkir yang sama mengembalikan
+        nomor yang sama. Entri jurnal eskalasi-ke-induk tidak
+        dapat ditulis selagi berhenti-pertahanan — daemon menolak
+        menulis jurnal — jadi surat berkas ini adalah catatan
+        eskalasi yang berlaku, dan hal itu dinyatakan di suratnya."""
+        if self._eskalasi_parkir_nomor is not None:
+            return self._eskalasi_parkir_nomor
+        nomor = self._nomor_eskalasi_berikutnya()
+        butir = {
+            "terhalang": terhalang,
+            "layanan": "garis kanonis badan di repo (jangkar publik)",
+            "alamat": self._dir_garis_terbit()[1],
+            "langkah_dicoba": [
+                "membaca ekor garis terbit dari jangkar publik",
+                f"memeriksa awalan ketat + validasi rantai garis "
+                f"terbit: {rincian}",
+                "fast-forward layan-diri DITOLAK: garis yang "
+                "menyimpang tidak pernah diikuti",
+                "entri jurnal eskalasi-ke-induk tidak dapat "
+                "ditulis selagi berhenti-pertahanan (daemon "
+                "menolak menulis jurnal); surat berkas ini adalah "
+                "catatan eskalasi yang berlaku dan didaftarkan ke "
+                "jurnal pada tulisan pertama sesudah pemulihan",
+            ],
+            "dibutuhkan": "Induk/pemilik memeriksa dua garis yang "
+                          "menyimpang, memutuskan garis sah "
+                          "(sambung/karantina menurut mesin "
+                          "pemulihan), lalu menempatkan ulang "
+                          "daemon dari potret garis sah.",
+            "kapan": sekarang().isoformat(timespec="seconds"),
+            "sumber_jenis": "penjaga-jangkar-daemon",
+            "sumber_entri_id": (ekor_jurnal() or {}).get("id", ""),
+        }
+        teks, _ringkas = eskalasi.susun_surat(butir, nomor)
+        jalur = eskalasi.tulis_berkas_surat(nomor, teks)
+        self._eskalasi_parkir_nomor = nomor
+        catat_penolakan(
+            f"layanan 24 jam: ESKALASI #{nomor} dibuka ke kotak "
+            f"eskalasi ({jalur}) pada siklus parkir pertama: "
+            f"{terhalang}")
+        return nomor
+
     # ---------- satu siklus mikro ----------
     def siklus_mikro(self):
         self.siklus += 1
@@ -299,31 +500,76 @@ class Daemon:
         irama_checkpoint = int(cfg.get("irama_checkpoint_langkah", 3))
         irama_saklar = int(cfg.get("irama_periksa_saklar_langkah", 2))
 
-        # 0. PENJAGA JANGKAR (cap kesegaran, tiap siklus, sebelum
-        # tulisan jurnal apa pun): bila garis terbit sudah
-        # bergerak melewati ekor jurnal kerja daemon ini, epoch
-        # menulis sudah berpindah ke penulis lain. Daemon berhenti
-        # menulis dan parkir sebagai kehadiran berhenti-
-        # pertahanan sampai ditempatkan ulang dari potret segar;
-        # ia tidak pernah mengejar dengan menulis dari ekor basi.
-        if self.berhenti_pertahanan:
+        # 0. PENJAGA JANGKAR + MAJU LAYAN-DIRI (tiap siklus,
+        # sebelum tulisan jurnal apa pun): bila garis terbit
+        # bergerak melewati ekor daemon, epoch menulis sudah
+        # berpindah ke penulis lain. Daemon TIDAK menulis dari
+        # ekor basi — tetapi sejak perbaikan akar 24 Des 2026 ia
+        # juga tidak parkir menunggu penempatan ulang: ia mencoba
+        # memajukan salinan garisnya sendiri dari jangkar publik
+        # (awalan ketat + rantai sah penuh) lalu menyegarkan
+        # penulisnya dan melanjutkan. Hanya garis MENYIMPANG yang
+        # memarkirnya, dan parkir itu membuka eskalasi bernomor
+        # pada siklus pertama (parkir tidak boleh tunggu kosong).
+        if self.berhenti_pertahanan and not self._parkir_jangkar:
             tulis_denyut_daemon("berhenti-pertahanan")
             return
         seq_j, _ket_j = pertahanan.seq_jangkar()
-        if seq_j is not None:
-            ekor = ekor_jurnal()
-            if ekor is not None and seq_j > ekor["seq"]:
-                self.berhenti_pertahanan = True
-                catat_penolakan(
-                    f"layanan 24 jam: penjaga jangkar mendeteksi "
-                    f"garis terbit seq {seq_j} melewati ekor "
-                    f"jurnal kerja seq {ekor['seq']} pada siklus "
-                    f"{self.siklus}; daemon berhenti menulis "
-                    f"(berhenti-pertahanan) dan parkir sebagai "
-                    f"kehadiran sampai ditempatkan ulang dari "
-                    f"potret segar.")
+        if seq_j is None:
+            if self._parkir_jangkar:
                 tulis_denyut_daemon("berhenti-pertahanan")
                 return
+        else:
+            ekor = ekor_jurnal()
+            if ekor is not None and seq_j > ekor["seq"]:
+                hasil_ff, rincian_ff = self._coba_majukan_garis()
+                if hasil_ff == "maju":
+                    self._segarkan_penulis()
+                    self.berhenti_pertahanan = False
+                    self._parkir_jangkar = False
+                    self._eskalasi_parkir_nomor = None
+                    self.penulis.tulis(
+                        "checkpoint",
+                        f"Layanan 24 jam MAJU LAYAN-DIRI pada "
+                        f"siklus {self.siklus}: garis kerja "
+                        f"dimajukan mengikuti jangkar publik "
+                        f"({rincian_ff}); awalan ketat dan rantai "
+                        f"penuh terverifikasi sebelum berkas "
+                        f"diganti, penulis disegarkan di ekor "
+                        f"baru, pekerjaan dilanjutkan tanpa "
+                        f"penempatan ulang oleh meja.")
+                elif hasil_ff == "menyimpang":
+                    nomor = self._buka_eskalasi_parkir(
+                        "garis kerja daemon menyimpang dari "
+                        "garis terbit; fast-forward ditolak",
+                        rincian_ff)
+                    self.berhenti_pertahanan = True
+                    self._parkir_jangkar = True
+                    catat_penolakan(
+                        f"layanan 24 jam: penjaga jangkar "
+                        f"mendeteksi garis MENYIMPANG pada "
+                        f"siklus {self.siklus} ({rincian_ff}); "
+                        f"daemon berhenti menulis "
+                        f"(berhenti-pertahanan) dan eskalasi "
+                        f"#{nomor} terbuka di kotak eskalasi.")
+                    tulis_denyut_daemon("berhenti-pertahanan")
+                    return
+                else:  # belum: garis terbit belum terbaca utuh
+                    catat_penolakan(
+                        f"layanan 24 jam: siklus {self.siklus} "
+                        f"belum bisa memajukan garis "
+                        f"({rincian_ff}); tidak menulis siklus "
+                        f"ini, mencoba lagi siklus berikutnya "
+                        f"(mengejar-garis).")
+                    tulis_denyut_daemon("mengejar-garis")
+                    return
+            elif self._parkir_jangkar:
+                # Garis terbit tidak lagi melewati ekor kerja
+                # (tongkat kembali / garis sah dipulihkan):
+                # lepas parkir jangkar dan lanjut bekerja.
+                self.berhenti_pertahanan = False
+                self._parkir_jangkar = False
+                self._eskalasi_parkir_nomor = None
 
         # 1. KENDALI PEMILIK — setiap siklus, sebelum pekerjaan apa pun.
         alasan = rv2.penghenti()
@@ -499,6 +745,22 @@ class Daemon:
                 print("[layanan-24jam] berhenti-pertahanan: "
                       "pemeriksaan gagal; mode kehadiran.",
                       flush=True)
+                # Parkir menyala pun tidak boleh tunggu kosong:
+                # coba majukan garis dari jangkar (penyebab parkir
+                # tersering adalah garis tertinggal); bila garis
+                # menyimpang, buka eskalasi bernomor episode ini.
+                hasil_ff, rincian_ff = self._coba_majukan_garis()
+                if hasil_ff == "maju":
+                    catat_penolakan(
+                        "layanan 24 jam: garis dimajukan layan-"
+                        f"diri dari parkir menyala ({rincian_ff}); "
+                        "menyiapkan diri lagi.")
+                    self._eskalasi_parkir_nomor = None
+                elif hasil_ff == "menyimpang":
+                    self._buka_eskalasi_parkir(
+                        "pemeriksaan pertahanan gagal saat "
+                        "menyala dan garis kerja menyimpang dari "
+                        "garis terbit", rincian_ff)
                 self._tidur_teriris(INTERVAL)
                 self.berhenti_pertahanan = False
         if entri is None:

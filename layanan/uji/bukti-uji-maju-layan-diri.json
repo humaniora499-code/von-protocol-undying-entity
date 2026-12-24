@@ -1,0 +1,23 @@
+{
+  "a_maju": {
+    "hasil": "maju",
+    "rincian": "seq 5183 -> 5245 (+62 entri, id ekor 20261224T103940-vbi-v2-5245)",
+    "byte_jurnal_sama": true,
+    "penulis_baru_ekor_seq": 5245,
+    "penulis_lama_tertutup": true
+  },
+  "b_menyimpang": {
+    "hasil": "menyimpang",
+    "rincian": "garis kerja (seq 5183, 3693358 byte) BUKAN awalan ketat garis terbit (seq 5245, 3750172 byte)",
+    "jurnal_kerja_utuh": true,
+    "nomor_eskalasi": 11,
+    "nomor_kedua_sama": true,
+    "berkas_surat_ada": true
+  },
+  "c_belum": {
+    "hasil": "belum",
+    "rincian": "keadaan terbit belum konsisten dengan ekor jurnal terbit; coba lagi siklus berikutnya",
+    "jurnal_kerja_utuh": true
+  },
+  "semua_lolos": true
+}
