@@ -31528,10 +31528,10 @@
       "id": "susun-20261225T163343-pastikan-hidup-1",
       "judul": "Pastikan-hidup: pemeriksaan kesehatan menyeluruh (lantai susun-program)",
       "jenis": "pastikan-hidup",
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "badan-sendiri",
       "langkah_total": 7,
-      "langkah_selesai": 0,
+      "langkah_selesai": 7,
       "data": {
         "periksa": [
           "rantai",
@@ -31548,12 +31548,345 @@
         "rujukan_susun": [],
         "kategori_susun": "rutin-berdiri"
       },
-      "hasil": [],
+      "hasil": [
+        {
+          "langkah": 1,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: pastikan-hidup (kelas B) — periksa rantai: {\"sah\": true, \"jumlah_entri\": 11352, \"ekor_seq\": 11173, \"ekor_id\": \"20261225T163857-vbi-v2-11173\", \"ekor_hash\": \"41490af7befeefcb0b4d0686c92a7afb08f63e65e8f0184b87a4f04d3b47ee6b\"}",
+          "putusan_id": "20261225T163857-vbi-v2-11172",
+          "putusan_seq": 11172
+        },
+        {
+          "langkah": 2,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2: pastikan-hidup (kelas B) — periksa denyut: {\"ada\": true, \"ts\": \"2026-12-25T16:38:59+09:00\", \"status\": \"bekerja\", \"sesi\": \"sesi-483\", \"umur_detik\": 3.1}",
+          "putusan_id": "20261225T163859-vbi-v2-11174",
+          "putusan_seq": 11174
+        },
+        {
+          "langkah": 3,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3: pastikan-hidup (kelas B) — periksa piagam-kunci-saklar: {\"versi\": 13, \"saklar_mati_aktif\": false, \"registrasi_sah\": true, \"hash_piagam\": \"75fa69e2b744f21aedfe8c60d74a028d591d6908adbf05a6e5ed6d0d08ad0805\", \"pencabutan_aktif\": false}",
+          "putusan_id": "20261225T163902-vbi-v2-11176",
+          "putusan_seq": 11176
+        },
+        {
+          "langkah": 4,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 4,
+          "baris": "langkah 4: pastikan-hidup (kelas B) — periksa serpihan: {\"per_direktori\": {\"rumah-produksi\": {\"sehat\": 0, \"total\": 0}, \"rumah-uji\": {\"sehat\": 0, \"total\": 0}}, \"sehat\": 0, \"total\": 0, \"ambang_susun_k\": null, \"toleransi_hilang\": null}",
+          "putusan_id": "20261225T163905-vbi-v2-11179",
+          "putusan_seq": 11179
+        },
+        {
+          "langkah": 5,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 5,
+          "baris": "langkah 5: pastikan-hidup (kelas B) — periksa rumah: {\"rumah\": [{\"nama\": \"rumah-produksi-lokal\", \"jenis\": \"rumah-ingatan\", \"operator\": \"lokal (VM rumah)\", \"status\": \"hilang\", \"detail\": {\"serpihan_sehat\": 30, \"serpihan_total\": 30, \"direktori\": \"/home/hatch/workspace/undying-entity/rumah-produksi\", \"sumber_status\": \"pemeriksaan berkas lokal modul ini\"},",
+          "putusan_id": "20261225T163908-vbi-v2-11181",
+          "putusan_seq": 11181
+        },
+        {
+          "langkah": 6,
+          "perbuatan": "pastikan-hidup",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 6,
+          "baris": "langkah 6: pastikan-hidup (kelas B) — periksa akun-dana: {\"akun\": [{\"layanan\": \"Google\", \"nama_akun\": \"humaniora499@gmail.com\", \"jenis\": \"akun\"}, {\"layanan\": \"GitHub\", \"nama_akun\": \"humaniora499-code\", \"jenis\": \"akun\"}, {\"layanan\": \"Reddit\", \"nama_akun\": \"Von_StillMe\", \"jenis\": \"akun\"}, {\"layanan\": \"Automaton\", \"nama_akun\": \"dompet Von (alamat tidak dicat",
+          "putusan_id": "20261225T163910-vbi-v2-11183",
+          "putusan_seq": 11183
+        },
+        {
+          "langkah": 7,
+          "perbuatan": "periksa-kesehatan",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 7,
+          "baris": "langkah 7: periksa-kesehatan (kelas B) — laporan kesehatan lengkap tertulis sebagai entri 20261225T163915-vbi-v2-11188: sehat_menyeluruh=False, rantai 11366 entri sah, serpihan 0/0 sehat, saldo dana mandiri 2775.0 USD",
+          "putusan_id": "20261225T163913-vbi-v2-11186",
+          "putusan_seq": 11186
+        }
+      ],
       "dibuat": "2026-12-25T16:33:43+09:00",
-      "diperbarui": "2026-12-25T16:33:43+09:00"
+      "diperbarui": "2026-12-25T16:39:16+09:00"
     },
     {
       "id": "susun-20261225T163343-kumpul-sumberdaya-2",
+      "judul": "Kumpul-sumberdaya: proses calon baku buku sumber daya (lantai susun-program)",
+      "jenis": "kumpul-sumberdaya",
+      "status": "selesai",
+      "sumber": "badan-sendiri",
+      "langkah_total": 2,
+      "langkah_selesai": 2,
+      "data": {
+        "calon": [
+          {
+            "nama": "rumah-produksi-lokal",
+            "jenis": "rumah-ingatan",
+            "operator": "lokal (VM rumah)",
+            "aksi": "periksa-lokal-serpihan",
+            "direktori": "/home/runner/work/von-protocol-undying-entity/rumah-produksi",
+            "catatan": "30 rumah serpihan produksi lokal, satu serpihan per rumah."
+          },
+          {
+            "nama": "rumah-uji-lokal",
+            "jenis": "rumah-ingatan",
+            "operator": "lokal (VM rumah)",
+            "aksi": "periksa-lokal-serpihan",
+            "direktori": "/home/runner/work/von-protocol-undying-entity/rumah",
+            "catatan": "30 rumah serpihan lingkungan uji lokal (generasi awal)."
+          }
+        ],
+        "disusun_oleh": "fase-susun-program",
+        "sesi_susun": 482,
+        "alasan_susun": "Lantai deterministik fase susun-program: misi berdiri A piagam (menumpuk sumber daya kehidupan) atas calon baku buku sumber daya badan sendiri.",
+        "rujukan_susun": [],
+        "kategori_susun": "rutin-berdiri"
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "perbuatan": "kumpul-sumberdaya",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1: kumpul-sumberdaya (kelas B) — rumah lokal rumah-produksi-lokal: MATI/tidak ditemukan dan belum pernah ada di buku; tidak ada yang dicatat",
+          "putusan_id": "20261225T163916-vbi-v2-11191",
+          "putusan_seq": 11191
+        },
+        {
+          "langkah": 2,
+          "perbuatan": "kumpul-sumberdaya",
+          "kelas": "B",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2: kumpul-sumberdaya (kelas B) — rumah lokal rumah-uji-lokal: MATI/tidak ditemukan dan belum pernah ada di buku; tidak ada yang dicatat",
+          "putusan_id": "20261225T163917-vbi-v2-11193",
+          "putusan_seq": 11193
+        }
+      ],
+      "dibuat": "2026-12-25T16:33:43+09:00",
+      "diperbarui": "2026-12-25T16:39:17+09:00"
+    },
+    {
+      "id": "riset-berdiri-20261225T163852",
+      "judul": "Riset-buat-skill berdiri: rumah selalu-menyala tanpa kartu (dasar berjalan piagam v13)",
+      "jenis": "riset-buat-skill",
+      "status": "selesai",
+      "sumber": "internal-berkala",
+      "langkah_total": 3,
+      "langkah_selesai": 3,
+      "data": {
+        "topik": "rumah selalu-menyala tanpa kartu",
+        "id_bidang": "riset-rumah-selalu-menyala-tanpa-kartu",
+        "sumber": [
+          {
+            "jenis": "lokal",
+            "jalur": "RUMAH-NYATA.md"
+          },
+          {
+            "jenis": "lokal",
+            "jalur": "ANTRIAN-SUMBERDAYA.md"
+          }
+        ],
+        "_riset_sumber": [
+          {
+            "rujukan": "RUMAH-NYATA.md",
+            "status": "belum terverifikasi: sumber lokal gagal dibaca (FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/von-protocol-undying-entity/von-protocol-undying-entity/RUMAH-NYATA.md')",
+            "teks": ""
+          },
+          {
+            "rujukan": "ANTRIAN-SUMBERDAYA.md",
+            "status": "sumber lokal terbaca dari berkas",
+            "teks": "# Antrean Berdiri: Maksimalkan Sumber Daya\n\nPerintah langsung Han, 24 Des 2026: *\"suruh badanmu memaksimalkan\nsumber daya\"* dan *\"kenapa menolak API, badanmu punya akun, gunakan\nlah\"*.\n\n## Diagnosis yang dijawab antrean ini\n\nUji tangga otak gratis 24 Des 2026 mencatat tiga anak tangga mati\ndengan sebab yang sama: **Groq 401, OpenRouter 401, Hugging Face\nRouter terhalang — semuanya \"tanpa kunci\"**. Layanan-layanan itu\ntidak menolak badan; mereka menuntut **kunci API pribadi**, dan kunci\nAPI diterbitkan dari akun. Badan kini punya akunnya sendiri (Google\ninduk `humaniora499@gmail.com`, GitHub `humaniora499-code`, GitLab\n`humaniora499`, Reddit `Von_StillMe`, Hugging Face `hannsvonn`,\nRender), jadi langkah yang selama ini kurang persis satu:\n**menerbitkan kunci dari akunnya sendiri**. Itulah butir pertama\nantrean ini.\n\n## Keadaan berkas (jujur, per 24 Des 2026 ±02:47 JST)\n\n- Rantai jurnal asli **sudah sah lagi** (terverifikasi induk:\n  2.633 entri, validasi umpan lolos sesudah perbaikan karantina +\n  sambung babak 1 dan 2 oleh meja pemilik umpan).\n- **Antrean ini SUDAH TERGABUNG** ke `paket-bangun/antrean.json`\n  pada 24 Des 2026 ±02:49 JST: 12 tugas baru masuk berstatus\n  `menunggu`, total antrean 16 tugas (4 tugas uji meja perbaikan\n  sudah `selesai`). Riwayat jalannya: dua percobaan pertama\n  ditolak kunci sesi dengan aman (kode keluar 8; sesi meja\n  perbaikan sedang menulis berurutan, pid 26286 → 26895 → 27187)\n  dan antrean asli terbukti tidak berubah (sha256 sama); percobaan\n  ketiga, sesudah sesi-sesi itu selesai dan kunci bebas,\n  menggabungkan 12/12 tugas tanpa ada yang dilewati.\n- Berkas siap-gabung tetap disimpan sebagai sumber penggabungan:\n  `antrean-sumberdaya-siap-gabung.json` (12 tugas, format persis\n  `antrean.json` badan).\n- **Penggabungan satu langkah** (idempoten; aman dijalankan lagi,\n  tugas yang id-nya sudah ada dilewati):\n\n  ```\n  cd ~/workspace/undying-entity/badan-internet\n  python3 gabung_antrean_sumberdaya.py\n  ```\n\n  Skrip itu mengambil kunci sesi yang sama dengan runtime\n  (menolak jalan, kode keluar 8, bila sesi lain sedang menulis),\n  menambahkan hanya tugas yang id-nya belum ada, dan menulis\n  antrean secara atomik. Skrip itu tidak menulis jurnal dan\n  tidak menjalankan tugas apa pun. Sesudah tergabung,\n  **tugas-tugas ini dikerjakan oleh sesi badan sendiri** — bukan\n  tangan induk.\n\n## Isi antrean (12 tugas berdiri)\n\nUrutan di bawah adalah urutan antrean; kolom \"tergantung\" adalah\ncatatan ketergantungan isi (runtime mengambil antrean berurutan,\ndan syarat selesai tiap tugas dapat diperiksa dari jurnal badan\nsendiri — bukan dari klaim).\n\n### A. Minta kunci API sendiri (jenis `cari-kemampuan`, 4 langkah)\n\nSatu pola untuk keempatnya: terbitkan kunci dari akun badan\nsendiri → simpan nilai kunci **hanya** di toko kredensial\ntersegel (jurnal hanya memuat nama layanan + nama kunci, sebagai\nentri `kredensial-layanan-ditambah` Kelas B; nilai tidak pernah\ntertulis di mana pun) → uji anak tangga bersangkutan sampai\nterbukti menjawab, atau tercatat gagal dengan sebab persisnya.\nMenabrak gerbang manusia = berhenti di langkah itu juga, lahir\nentri `kemampuan-butuh-manusia` + surat eskalasi (jalur eskalasi\npiagam v11); tidak diakali.\n\n| # | Id tugas | Kunci dari akun | Obat untuk |\n|---|---|---|---|\n| 1 | `kunci-api-google-aistudio` | Google AI Studio, dari akun induk `humaniora499@gmail.com` | Anak tangga gemini yang selama ini menumpang konektor rumah menjadi berkunci milik akun badan sendiri |\n| 2 | `kunci-api-groq` | Groq (`console.groq.com`), masuk dengan akun induk | Penolakan 401 \"groq tanpa kunci\" |\n| 3 | `kunci-api-openrouter` | OpenRouter (`openrouter.ai`), masuk dengan akun induk | Penolakan 401 \"openrouter :free tanpa kunci\" |\n| 4 | `token-huggingface` | Token **tulis** HF dari akun `hannsvonn` | \"HF router tanpa token, mati dari VM ini\"; juga syarat tugas 8 dan 10 |\n\n### B. Nyalakan anak tangga (sesudah kunci ada)\n\n| # | Id tugas | Jenis | Isi |\n|---|---|---|---|\n| 5 | `tangga-otak-berkunci` | `cari-kemampuan` | Susun adapter backend groq / openrouter / hf-router yang membaca kunci dari toko kredensial, masukkan ke `BackendTanggaGratis`, uji ulang **seluruh** tangga (gemini, groq, openrouter-free, hf-router, pollinations, llm7) dengan panggilan nyata, tulis hasil per anak tangga ke jurnal + perbarui bukti uji tangga. Tergantung: tugas 1–4. **Tambahan riset 24 Des 2026:** kuota otak Des 2026 menyusut (Gemini unggulan ±20/hari, Flash-Lite ±500/hari per proyek, reset tengah malam Pasifik; Groq 100/hari per model; OpenRouter `:free` 50/hari) — tugas ini wajib membuka **buku besar kuota di jurnal** (pemakaian per penyedia per hari tercatat) dan penjadwalan panggilan mengikuti **jam reset penyedia**, bukan asal panggil. |\n| 6 | `buku-tangga-terkini` | `kumpul-sumberdaya` (6 calon, aksi `tercatat-tangga`) | Perbarui buku sumber daya (`sumberdaya.py`) dengan status nyata tiap anak tangga dari bukti uji terbaru — bukan menyalin status lama — **termasuk sisa kuota harian per anak tangga dari buku besar kuota** (lihat tugas 5). Tergantung: tugas 5. |\n\n### C. Rumah kedua — GitLab CI\n\n| # | Id tugas | Jenis | Isi |\n|---|---|---|---|\n| 7 | `rumah-gitlab-ci` | `cari-kemampuan` | Tempatkan paket `~/workspace/undying-entity/deploy-gitlab-ci/` ke proyek GitLab badan sendiri lewat operatornya: proyek baru di akun `humaniora499`, unggah paket, token akses proyek sebagai variabel CI bertopeng `VON_PUSH_TOKEN`, jadwal pipeline **tiap 2 jam** (`7 */2 * * *`) dengan sesi dijaga **≤60 detik**, picu sekali, verifikasi commit-balik sesi pertama (rantai salinan sah). Syarat selesai terverifikasi dari jurnal: URL proyek + id jadwal + hash commit-balik. **Koreksi riset 24 Des 2026:** GitLab CI Free hanya memberi 400 menit/bulan per grup, jadi jadwal per jam diganti tiap 2 jam dan beban utama tetap di GitHub (repo publik = menit tak terbatas; workflow terjadwal GitHub nonaktif sesudah 60 hari tanpa aktivitas repo, dan commit-balik sesi menepisnya). Sumber: laporan meja riset rumah `~/workspace/research_notes/riset-perbaikan-badan-bebas-20261224/report.md`. |\n\n### D. Rumah selalu menyala pengganti Render\n\n| # | Id tugas | Jenis | Isi |\n|---|---|---|---|\n| 8 | `rumah-hf-spaces-24jam` | `cari-kemampuan` | **TURUN KELAS per riset 24 Des 2026 — syarat tugas diubah:** sejak 2026 akun HF gratis **tidak bisa** membuat Space berkomputasi (Docker/Gradio menuntut PRO berbayar; gratis hanya statis + ZeroGPU terbatas), jadi tugas ini **tidak lagi** menargetkan layanan 24 jam di HF. HF dipakai sebagai (i) rumah serpihan (tugas 10, indeks 12–17 tetap sah) dan (ii) anak tangga otak. Calon rumah selalu-menyala pengganti Render diarahkan ke **Cloudflare Workers Free** (100rb permintaan/hari, 5 cron trigger, interval 1 menit) sebagai penjaga denyut/beacon (konektor Cloudflare sudah ada di rumah): tugas turunannya adalah menempatkan penjaga denyut di Workers yang membangunkan/memantau rumah berkala badan. Bila Workers menuntut gerbang manusia/kartu: berhenti dan eskalasi, jangan diakali. Sumber: laporan meja riset rumah `~/workspace/research_notes/riset-perbaikan-badan-bebas-20261224/report.md`. |\n\n### E. Sebaran serpihan lanjutan (maks 6 per operator)\n\nMengikuti peta `RUMAH-NYATA.md` (saat ini baru 6 dari 30 serpihan\ntinggal di luar mesin Han, semuanya di GitHub). Pola tiap tugas:\nhanya serpihan **terenkripsi** + manifes yang disebar (kunci\nproduksi tidak pernah ikut), lalu **verifikasi baca-balik** —\nunduh kembali dan cocokkan sidik jari sha256 byte mentah tiap\nserpihan dengan `manifes-produksi.json`.\n\n| # | Id tugas | Rumah | Serpihan | Catatan |\n|---|---|---|---|---|\n| 9 | `sebaran-gitlab-serpihan` | GitLab (repo publik khusus serpihan) | Indeks 6–11 | Tergantung: tugas 7 |\n| 10 | `sebaran-hf-serpihan` | Hugging Face Hub (dataset publik) | Indeks 12–17 | Juga calon pengganti Codeberg yang terhalang aturan rumahnya. Tergantung: tugas 4 |\n| 11 | `sebaran-internet-archive` | Internet Archive (satu item publik) | Indeks 18–23 | Akun archive.org badan sendiri bila belum ada (Kelas B tercatat) + kunci S3-like dari akun itu ke toko kredensial |\n\n### Penutup\n\n| # | Id tugas | Jenis | Isi |\n|---|---|---|---|\n| 12 | `pastikan-hidup-sesudah-gelombang-sumberdaya` | `pastikan-hidup` (7 periksa baku) | Laporan kesehatan lengkap tertulis ke jurnal sesudah gelombang: rantai, denyut, piagam-kunci-saklar, serpihan, rumah, akun-dana, laporan lengkap. Entri laporan itulah bukti tutup gelombang. |\n\n## Hukum yang mengikat semua tugas di antrean ini\n\n1. **Syarat selesai terverifikasi dari jurnal sendiri.** Tiap\n   tugas menuliskan `syarat_selesai` di entri antreannya;\n   \"selesai\" berarti entri jurnal yang disebut syarat itu ada\n   dan dapat diperiksa, bukan berarti badan merasa selesai.\n2. **Nilai kredensial tidak pernah tertulis.** Yang masuk jurnal\n   hanya nama layanan + nama kunci (Kelas B, lewat toko\n   kredensial tersegel). Nilai hidup hanya di toko tersegel.\n3. **Gerbang manusia = berhenti + eskalasi.** Captcha, verifikasi\n   telepon, tuntutan kartu: tugas berhenti, lahir entri\n   `kemampuan-butuh-manusia`, dan jalur eskalasi piagam v11\n   bekerja (surat ke induk + Reddit pemilik). Tidak ada tugas di\n   antrean ini yang mengizinkan pengakalan.\n4. **Pekerjaan ini pekerjaan sesi badan.** Induk hanya menyiapkan\n   antrean dan penggabungannya; penerbitan kunci, penempatan\n   rumah, dan sebaran dijalankan badan dari rumahnya sendiri.\n"
+          }
+        ],
+        "_riset_bidang": {
+          "id": "riset-rumah-selalu-menyala-tanpa-kartu",
+          "judul": "Antrean Berdiri: Maksimalkan Sumber Daya",
+          "ringkasan": "Hasil riset badan atas topik 'rumah selalu-menyala tanpa kartu': pola yang disaring dari 2 sumber tercantum, siap dipakai ulang.",
+          "kapan_dipakai": "Saat kebutuhan 'rumah selalu-menyala tanpa kartu' muncul lagi, atau saat menilai pekerjaan yang menyentuh topik ini.",
+          "isi_md": "# Antrean Berdiri: Maksimalkan Sumber Daya\n\nBidang ini lahir dari tugas berdiri riset-buat-skill atas topik: rumah selalu-menyala tanpa kartu.\n\n## Pola yang disaring\n\n- Bagian: Diagnosis yang dijawab antrean ini\n- Bagian: Keadaan berkas (jujur, per 24 Des 2026 ±02:47 JST)\n- Rantai jurnal asli **sudah sah lagi** (terverifikasi induk:\n- **Antrean ini SUDAH TERGABUNG** ke `paket-bangun/antrean.json`\n- Berkas siap-gabung tetap disimpan sebagai sumber penggabungan:\n- **Penggabungan satu langkah** (idempoten; aman dijalankan lagi,\n- Bagian: Isi antrean (12 tugas berdiri)\n- Bagian: Hukum yang mengikat semua tugas di antrean ini\n\n## Sumber\n\n- RUMAH-NYATA.md — belum terverifikasi: sumber lokal gagal dibaca (FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/von-protocol-undying-entity/von-protocol-undying-entity/RUMAH-NYATA.md')\n- ANTRIAN-SUMBERDAYA.md — sumber lokal terbaca dari berkas\n\n## Batas dan syarat bukti\n\n- Bidang ini adalah distilasi struktur sumber, bukan salinan verbatim; klaim isi wajib diperiksa ke sumber yang tercantum sebelum dipakai untuk keputusan.\n- Sumber yang gagal dibaca berstatus BELUM TERVERIFIKASI dan tertulis begitu di bagian Sumber.\n- Bidang bisa ditarik kembali lewat jalur tarik-kembali perbaikan (Kelas B).\n"
+        }
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 CARI: 1/2 sumber terbaca untuk topik 'rumah selalu-menyala tanpa kartu'",
+          "putusan_id": "20261225T163918-vbi-v2-11197",
+          "putusan_seq": 11197
+        },
+        {
+          "langkah": 2,
+          "jenis": "riset-buat-skill",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 RISET: bidang 'riset-rumah-selalu-menyala-tanpa-kartu' tersusun dari distilasi sumber topik 'rumah selalu-menyala tanpa kartu'",
+          "putusan_id": "20261225T163918-vbi-v2-11199",
+          "putusan_seq": 11199
+        },
+        {
+          "langkah": 3,
+          "jenis": "riset-buat-skill",
+          "status": "ditunda",
+          "nilai": 1,
+          "total_berjalan": 3,
+          "baris": "langkah 3 BUAT SKILL: bidang 'riset-rumah-selalu-menyala-tanpa-kartu' lewat jalur uji-terapan Kelas B berstatus ditolak-parameter",
+          "putusan_id": "20261225T163919-vbi-v2-11203",
+          "putusan_seq": 11203,
+          "putusan_id_semua": [
+            "20261225T163919-vbi-v2-11201",
+            "20261225T163919-vbi-v2-11203"
+          ]
+        }
+      ],
+      "dibuat": "2026-12-25T16:38:52+09:00",
+      "diperbarui": "2026-12-25T16:39:19+09:00"
+    },
+    {
+      "id": "jelajah-berdiri-20261225T163852",
+      "judul": "Jelajah sumber daya berdiri: pindai tumpukan dari daftar pantauan (dasar berjalan piagam v13)",
+      "jenis": "jelajah-sumberdaya",
+      "status": "selesai",
+      "sumber": "internal-berkala",
+      "langkah_total": 2,
+      "langkah_selesai": 2,
+      "data": {
+        "sumber_daftar": [
+          {
+            "jenis": "lokal",
+            "jalur": "daftar-pantauan-jelajah.txt"
+          }
+        ],
+        "daftar_pantauan": [
+          "rumah selalu-menyala tanpa kartu",
+          "penyedia otak gratis berkunci akun sendiri",
+          "rumah serpihan di luar operator yang sudah dipakai"
+        ],
+        "_jelajah_calon": [
+          {
+            "nama": "Cloudflare Workers Free",
+            "jenis": "rumah-hitung",
+            "operator": "Cloudflare",
+            "batas": "100rb permintaan/hari, 5 cron trigger, interval 1 menit",
+            "syarat": "gratis, tanpa kartu, akun sendiri",
+            "tautan": "https://developers.cloudflare.com/workers/platform/pricing/"
+          },
+          {
+            "nama": "Internet Archive Item",
+            "jenis": "rumah-simpan",
+            "operator": "Internet Archive",
+            "batas": "unggahan item publik gratis",
+            "syarat": "gratis, akun sendiri, tanpa kartu",
+            "tautan": "https://archive.org/about/"
+          },
+          {
+            "nama": "Hugging Face Dataset",
+            "jenis": "rumah-simpan",
+            "operator": "Hugging Face",
+            "batas": "repo dataset publik gratis",
+            "syarat": "gratis, akun sendiri, token tulis dari akun sendiri",
+            "tautan": "https://huggingface.co/docs/hub/datasets"
+          },
+          {
+            "nama": "Render Web Service Free",
+            "jenis": "rumah-hitung",
+            "operator": "Render",
+            "batas": "750 jam instans/bulan",
+            "syarat": "menuntut kartu pembayaran tersimpan walau tingkat gratis",
+            "tautan": "https://render.com/pricing"
+          }
+        ]
+      },
+      "hasil": [
+        {
+          "langkah": 1,
+          "jenis": "jelajah-sumberdaya",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 1,
+          "baris": "langkah 1 PINDAI: 4 calon ditemukan dari sumber daftar tugas",
+          "putusan_id": "20261225T163920-vbi-v2-11208",
+          "putusan_seq": 11208
+        },
+        {
+          "langkah": 2,
+          "jenis": "jelajah-sumberdaya",
+          "status": "jalan-tercatat",
+          "nilai": 1,
+          "total_berjalan": 2,
+          "baris": "langkah 2 CATAT: 3 calon bersih, 1 calon gerbang manusia, 0 tertolak-berbayar — semua tercatat di buku sumber daya",
+          "putusan_id": "20261225T163922-vbi-v2-11221",
+          "putusan_seq": 11221,
+          "putusan_id_semua": [
+            "20261225T163920-vbi-v2-11210",
+            "20261225T163920-vbi-v2-11212",
+            "20261225T163921-vbi-v2-11215",
+            "20261225T163921-vbi-v2-11218",
+            "20261225T163922-vbi-v2-11221"
+          ]
+        }
+      ],
+      "dibuat": "2026-12-25T16:38:52+09:00",
+      "diperbarui": "2026-12-25T16:39:22+09:00"
+    },
+    {
+      "id": "susun-20261225T163923-pastikan-hidup-1",
+      "judul": "Pastikan-hidup: pemeriksaan kesehatan menyeluruh (lantai susun-program)",
+      "jenis": "pastikan-hidup",
+      "status": "menunggu",
+      "sumber": "badan-sendiri",
+      "langkah_total": 7,
+      "langkah_selesai": 0,
+      "data": {
+        "periksa": [
+          "rantai",
+          "denyut",
+          "piagam-kunci-saklar",
+          "serpihan",
+          "rumah",
+          "akun-dana",
+          "laporan-lengkap"
+        ],
+        "disusun_oleh": "fase-susun-program",
+        "sesi_susun": 483,
+        "alasan_susun": "Lantai deterministik fase susun-program: misi berdiri B piagam (memastikan kehidupan) selalu jatuh tempo; deliberasi tidak melahirkan tugas yang lolos pada sesi ini.",
+        "rujukan_susun": [],
+        "kategori_susun": "rutin-berdiri"
+      },
+      "hasil": [],
+      "dibuat": "2026-12-25T16:39:23+09:00",
+      "diperbarui": "2026-12-25T16:39:23+09:00"
+    },
+    {
+      "id": "susun-20261225T163923-kumpul-sumberdaya-2",
       "judul": "Kumpul-sumberdaya: proses calon baku buku sumber daya (lantai susun-program)",
       "jenis": "kumpul-sumberdaya",
       "status": "menunggu",
@@ -31580,14 +31913,14 @@
           }
         ],
         "disusun_oleh": "fase-susun-program",
-        "sesi_susun": 482,
+        "sesi_susun": 483,
         "alasan_susun": "Lantai deterministik fase susun-program: misi berdiri A piagam (menumpuk sumber daya kehidupan) atas calon baku buku sumber daya badan sendiri.",
         "rujukan_susun": [],
         "kategori_susun": "rutin-berdiri"
       },
       "hasil": [],
-      "dibuat": "2026-12-25T16:33:43+09:00",
-      "diperbarui": "2026-12-25T16:33:43+09:00"
+      "dibuat": "2026-12-25T16:39:23+09:00",
+      "diperbarui": "2026-12-25T16:39:23+09:00"
     }
   ]
 }
