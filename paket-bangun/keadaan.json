@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 476,
-  "entri_terakhir_id": "20261225T125348-vbi-v2-10488",
-  "entri_terakhir_hash": "2ec32156152d74f863a19fdeb675d0da666b13f8092d0d6a3f854d0990fe540c",
-  "waktu_bangun_terakhir": "2026-12-25T12:53:48+09:00",
+  "siklus_selesai": 477,
+  "entri_terakhir_id": "20261225T131421-vbi-v2-10550",
+  "entri_terakhir_hash": "92542b62f360ee63e7bb04144070351b749175f2e21b0e7130cd50cf7a83c130",
+  "waktu_bangun_terakhir": "2026-12-25T13:14:21+09:00",
   "status": "tidur",
-  "sesi_selesai": 471,
+  "sesi_selesai": 472,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -220,10 +220,10 @@
           "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
           "tanggal_ditemukan": "2026-12-25",
           "penanda_gerbang_manusia": false,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261225T125320"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261225T131354"
         },
-        "sejak_entri": "20261225T125346-vbi-v2-10470",
-        "diperbarui_entri": "20261225T125346-vbi-v2-10470"
+        "sejak_entri": "20261225T131419-vbi-v2-10532",
+        "diperbarui_entri": "20261225T131419-vbi-v2-10532"
       },
       {
         "nama": "Render Web Service Free",
@@ -236,10 +236,10 @@
           "tautan_sumber_resmi": "https://render.com/pricing",
           "tanggal_ditemukan": "2026-12-25",
           "penanda_gerbang_manusia": true,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261225T125320"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261225T131354"
         },
-        "sejak_entri": "20261225T125347-vbi-v2-10479",
-        "diperbarui_entri": "20261225T125347-vbi-v2-10479"
+        "sejak_entri": "20261225T131420-vbi-v2-10541",
+        "diperbarui_entri": "20261225T131420-vbi-v2-10541"
       }
     ],
     "anak_tangga_otak_tercatat_jurnal": [
@@ -365,33 +365,33 @@
     },
     "jumlah_sumber_daya_di_buku": 24,
     "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
-    "seq_ekor_jurnal": 10479
+    "seq_ekor_jurnal": 10541
   },
-  "dasar_jalan_putaran_riset": 125,
-  "riset_buat_skill_terakhir_ts": "2026-12-25T12:53:44+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261225T125320",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-25T12:53:47+09:00",
-  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261225T125320",
+  "dasar_jalan_putaran_riset": 126,
+  "riset_buat_skill_terakhir_ts": "2026-12-25T13:14:17+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261225T131354",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-25T13:14:20+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261225T131354",
   "pertahanan_terakhir": {
     "lolos": true,
-    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 10426 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 6936, jangkar seq 10426). Cap kesegaran disegarkan ke seq 10426.",
-    "ts": "2026-12-25T12:53:48+09:00"
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 10488 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 6936, jangkar seq 10488). Cap kesegaran disegarkan ke seq 10488.",
+    "ts": "2026-12-25T13:14:21+09:00"
   },
   "nilai_model_terakhir_ts": "2026-12-24T15:38:28+09:00",
   "nilai_model_terakhir_id": "nilai-model-20261224T153706",
   "usulan_kode_terakhir_ts": "2026-12-24T15:59:02+09:00",
   "usulan_kode_terakhir_id": "usulan-kode-20261224T155848",
   "susun_program_terakhir": {
-    "ts": "2026-12-25T12:53:48+09:00",
-    "entri_id": "20261225T125348-vbi-v2-10487",
+    "ts": "2026-12-25T13:14:21+09:00",
+    "entri_id": "20261225T131421-vbi-v2-10549",
     "mode": "lantai-deterministik",
     "tugas_lahir": 2,
     "rasio_antrean": {
       "pemilik": 37,
-      "badan-sendiri": 144,
-      "warisan": 177,
-      "total": 358,
-      "fraksi_badan_sendiri": 0.402
+      "badan-sendiri": 146,
+      "warisan": 179,
+      "total": 362,
+      "fraksi_badan_sendiri": 0.403
     }
   },
   "siklus_daemon_terakhir": 2
