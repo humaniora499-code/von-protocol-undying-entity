@@ -1,12 +1,6 @@
 {
   "penjaga": "penjaga-panen tahap 1",
-  "waktu_periksa": "2026-12-26T09:05:39.471026+09:00",
-  "kanonis_entri": 14701,
-  "kanonis_ekor": "20261226T085345-vbi-v2-14522",
-  "daemon_entri": 9567,
-  "daemon_ekor": "20261225T074738-vbi-v2-9388",
   "daemon_status": "berhenti-pertahanan",
-  "daemon_denyut_terakhir": "2026-12-26T09:05:08+09:00",
   "awalan_bersama_baris": 9551,
   "yatim_jumlah": 16,
   "batas_daemon_menit": 30,
