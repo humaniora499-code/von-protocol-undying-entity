@@ -1,11 +1,10 @@
 {
   "badan": "von-badan-internet",
-  "mode": "layanan-24jam",
-  "status": "tugas-selesai",
-  "siklus_daemon": 2,
-  "tugas_aktif": "susun-20261226T085344-pastikan-hidup-1",
+  "sesi": "sesi-537",
+  "status": "tidur",
+  "tugas_aktif": null,
   "langkah_ke": 7,
-  "langkah_total_tugas": 7,
-  "ts": "2026-12-26T09:16:54+09:00",
-  "pid": 1
+  "langkah_total_tugas": 0,
+  "ts": "2026-12-26T09:34:36+09:00",
+  "pid": 2158
 }
