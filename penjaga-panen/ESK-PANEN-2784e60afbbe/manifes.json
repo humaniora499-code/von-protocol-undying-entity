@@ -1,6 +1,6 @@
 {
   "penjaga": "penjaga-panen tahap 1",
-  "daemon_status": "mengejar-garis",
+  "daemon_status": "berhenti-pertahanan",
   "awalan_bersama_baris": 14730,
   "yatim_jumlah": 4,
   "batas_daemon_menit": 30,
