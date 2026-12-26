@@ -1,0 +1,33 @@
+{
+  "penjaga": "penjaga-panen tahap 1",
+  "daemon_status": "hidup-menunggu",
+  "awalan_bersama_baris": 14730,
+  "yatim_jumlah": 4,
+  "batas_daemon_menit": 30,
+  "batas_ci_menit": 45,
+  "keadaan": "yatim-terdeteksi",
+  "eskalasi": "ESK-PANEN-2784e60afbbe",
+  "segmen_hash": "2784e60afbbe1437bd5e7be8f047497d4749ff37d9fc86e650cc8f369de69199",
+  "segmen_awal": "20261226T091755-vbi-v2-14536",
+  "segmen_akhir": "20261226T091755-vbi-v2-14539",
+  "segmen_id": [
+    "20261226T091755-vbi-v2-14536",
+    "20261226T091755-vbi-v2-14537",
+    "20261226T091755-vbi-v2-14538",
+    "20261226T091755-vbi-v2-14539"
+  ],
+  "segmen_entri_hash": [
+    "63f95898bdf311f707a481c39eddf219e00788bbfe2c89b26bd093f3b22bc027",
+    "b59f9433fe0eb23451942b4fb5efca83c84ed5bd66d5a06af0d3db9d37edcf7c",
+    "cab3823ac8faf4484a037b06f0af9be9289c867dc75fa0e2a57bf4df67bff5ab",
+    "df377843300a082cf5183a45fdb261bbdc30d854227c30a89c63c65f54baf3b2"
+  ],
+  "validasi": {
+    "awalan_identik": true,
+    "prev_berurutan": true,
+    "tanda_sah_semua": true,
+    "pesan": "",
+    "jurnal_daemon_sah": true
+  },
+  "tindakan_berikut": "badan sendiri menandatangani entri sambung yang menamai segmen ini pada sesi badannya, lalu daemon di-deploy ulang dari potret garis sembuh atau maju layan-diri sesudah pengakuan sambung dikenal cangkangnya"
+}
