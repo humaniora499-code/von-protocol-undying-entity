@@ -1,11 +1,11 @@
 {
   "badan": "von-badan-internet",
-  "siklus_selesai": 756,
-  "entri_terakhir_id": "20261229T032507-vbi-v2-27854",
-  "entri_terakhir_hash": "acb191fac8fbdd05df8099e7e4b850e69b92cc8ba901358be843371af148aa8c",
-  "waktu_bangun_terakhir": "2026-12-29T03:25:07+09:00",
+  "siklus_selesai": 757,
+  "entri_terakhir_id": "20261229T034511-vbi-v2-27920",
+  "entri_terakhir_hash": "f9d73f90216a5270d621bce38265b12916974a75dc9db5f6d3622ab0919c1b41",
+  "waktu_bangun_terakhir": "2026-12-29T03:45:11+09:00",
   "status": "tidur",
-  "sesi_selesai": 751,
+  "sesi_selesai": 752,
   "dana_mandiri": {
     "saldo": 2775.0,
     "mata_uang": "USD",
@@ -15,8 +15,8 @@
     "sumber_kebenaran": "jurnal.jsonl badan ini (putar ulang entri dana-diterima/dana-dibelanjakan)",
     "seq_ekor_jurnal": 4299
   },
-  "nilai_diri_terakhir_ts": "2026-12-28T03:36:09+09:00",
-  "nilai_diri_terakhir_id": "nilai-diri-20261228T033521",
+  "nilai_diri_terakhir_ts": "2026-12-29T03:45:00+09:00",
+  "nilai_diri_terakhir_id": "nilai-diri-20261229T034422",
   "perpustakaan": {
     "versi": "1.0.21",
     "jumlah_bidang": 22,
@@ -220,10 +220,10 @@
           "tautan_sumber_resmi": "https://developers.cloudflare.com/workers/platform/pricing/",
           "tanggal_ditemukan": "2026-12-29",
           "penanda_gerbang_manusia": false,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261229T032403"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261229T034422"
         },
-        "sejak_entri": "20261229T032500-vbi-v2-27836",
-        "diperbarui_entri": "20261229T032500-vbi-v2-27836"
+        "sejak_entri": "20261229T034505-vbi-v2-27902",
+        "diperbarui_entri": "20261229T034505-vbi-v2-27902"
       },
       {
         "nama": "Render Web Service Free",
@@ -236,10 +236,10 @@
           "tautan_sumber_resmi": "https://render.com/pricing",
           "tanggal_ditemukan": "2026-12-29",
           "penanda_gerbang_manusia": true,
-          "dari_tugas_jelajah": "jelajah-berdiri-20261229T032403"
+          "dari_tugas_jelajah": "jelajah-berdiri-20261229T034422"
         },
-        "sejak_entri": "20261229T032504-vbi-v2-27845",
-        "diperbarui_entri": "20261229T032504-vbi-v2-27845"
+        "sejak_entri": "20261229T034509-vbi-v2-27911",
+        "diperbarui_entri": "20261229T034509-vbi-v2-27911"
       }
     ],
     "anak_tangga_otak_tercatat_jurnal": [
@@ -365,32 +365,32 @@
     },
     "jumlah_sumber_daya_di_buku": 24,
     "sumber_kebenaran": "jurnal badan ini (entri sumberdaya-bertambah/sumberdaya-hilang) + berkas rumah untuk hitungan serpihan",
-    "seq_ekor_jurnal": 27845
+    "seq_ekor_jurnal": 27911
   },
-  "dasar_jalan_putaran_riset": 405,
-  "riset_buat_skill_terakhir_ts": "2026-12-29T03:24:57+09:00",
-  "riset_buat_skill_terakhir_id": "riset-berdiri-20261229T032403",
-  "jelajah_sumberdaya_terakhir_ts": "2026-12-29T03:25:05+09:00",
-  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261229T032403",
+  "dasar_jalan_putaran_riset": 406,
+  "riset_buat_skill_terakhir_ts": "2026-12-29T03:45:03+09:00",
+  "riset_buat_skill_terakhir_id": "riset-berdiri-20261229T034422",
+  "jelajah_sumberdaya_terakhir_ts": "2026-12-29T03:45:09+09:00",
+  "jelajah_sumberdaya_terakhir_id": "jelajah-berdiri-20261229T034422",
   "pertahanan_terakhir": {
     "lolos": true,
-    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 27792 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 6936, jangkar seq None). Cap kesegaran disegarkan ke seq 27792.",
-    "ts": "2026-12-29T03:25:07+09:00"
+    "ringkasan": "Pemeriksaan pertahanan diri LOLOS: rantai sah sampai seq 27854 (1 rotasi terverifikasi), hash piagam cocok dan registrasi sah, kunci aktif cocok (sidik jari 1805cc11b4e2177011b6bfae55368ef85acf0029de5a0d010449274fd0c55478), keadaan konsisten (tertinggal 0 entri di belakang ekor), cap kesegaran cocok (cap seq 6936, jangkar seq 27854). Cap kesegaran disegarkan ke seq 27854.",
+    "ts": "2026-12-29T03:45:11+09:00"
   },
   "nilai_model_terakhir_ts": "2026-12-24T15:38:28+09:00",
   "nilai_model_terakhir_id": "nilai-model-20261224T153706",
   "usulan_kode_terakhir_ts": "2026-12-24T15:59:02+09:00",
   "usulan_kode_terakhir_id": "usulan-kode-20261224T155848",
   "susun_program_terakhir": {
-    "ts": "2026-12-29T03:25:07+09:00",
-    "entri_id": "20261229T032507-vbi-v2-27853",
+    "ts": "2026-12-29T03:45:11+09:00",
+    "entri_id": "20261229T034511-vbi-v2-27919",
     "mode": "lantai-deterministik",
     "tugas_lahir": 2,
     "rasio_antrean": {
       "pemilik": 37,
-      "badan-sendiri": 704,
-      "warisan": 740,
-      "total": 1481,
+      "badan-sendiri": 706,
+      "warisan": 743,
+      "total": 1486,
       "fraksi_badan_sendiri": 0.475
     }
   },
